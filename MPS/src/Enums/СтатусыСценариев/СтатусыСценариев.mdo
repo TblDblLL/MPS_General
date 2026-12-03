@@ -41,4 +41,12 @@
     </synonym>
     <comment>Остановлена по дате окончания</comment>
   </enumValues>
+  <enumValues uuid="17e01660-874f-4750-bf13-0494912d3fc2">
+    <name>Отключено</name>
+    <synonym>
+      <key>ru</key>
+      <value>Отключена</value>
+    </synonym>
+    <comment>Остановлено вручную</comment>
+  </enumValues>
 </mdclass:Enum>

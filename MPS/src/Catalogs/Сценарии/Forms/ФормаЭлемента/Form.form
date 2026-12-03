@@ -2169,5 +2169,9 @@
       <event>BeforeWriteAtServer</event>
       <name>ПередЗаписьюНаСервере</name>
     </handlers>
+    <handlers>
+      <event>AfterWrite</event>
+      <name>ПослеЗаписи</name>
+    </handlers>
   </extInfo>
 </form:Form>
