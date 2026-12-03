@@ -46,6 +46,7 @@
       <key>ru</key>
       <value>Остановлено</value>
     </synonym>
+    <comment>Остановлена по дате окончания</comment>
   </enumValues>
   <enumValues uuid="0e6dce11-8afd-48a7-a88a-2a30b6b090d5">
     <name>Отключено</name>
@@ -53,5 +54,6 @@
       <key>ru</key>
       <value>Отключено</value>
     </synonym>
+    <comment>Остановлено вручную</comment>
   </enumValues>
 </mdclass:Enum>

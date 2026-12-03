@@ -23,21 +23,22 @@
     <name>ГотовоКЗапуску</name>
     <synonym>
       <key>ru</key>
-      <value>Готово к запуску</value>
+      <value>Готов к запуску</value>
     </synonym>
   </enumValues>
   <enumValues uuid="1bab5693-1781-43e7-8608-54bb2b636a73">
     <name>Запущено</name>
     <synonym>
       <key>ru</key>
-      <value>Запущено</value>
+      <value>Запущен</value>
     </synonym>
   </enumValues>
   <enumValues uuid="43449aca-ebe1-4ea7-9674-ce25e82ffa57">
     <name>Остановлено</name>
     <synonym>
       <key>ru</key>
-      <value>Остановлено</value>
+      <value>Остановлен</value>
     </synonym>
+    <comment>Остановлена по дате окончания</comment>
   </enumValues>
 </mdclass:Enum>
