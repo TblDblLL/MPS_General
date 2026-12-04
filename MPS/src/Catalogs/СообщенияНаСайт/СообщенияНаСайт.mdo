@@ -112,7 +112,7 @@
     <name>ОграничитьПоВремени</name>
     <synonym>
       <key>ru</key>
-      <value>Ограничить доступность по времени</value>
+      <value>Ограничить выдачу по времени</value>
     </synonym>
     <type>
       <types>Boolean</types>
