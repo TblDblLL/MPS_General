@@ -249,30 +249,17 @@
         </font>
       </extInfo>
     </items>
-    <items xsi:type="form:FormField">
-      <name>ДополнениеСтатуса</name>
-      <id>195</id>
-      <titleTextColor xsi:type="core:ColorDef">
-        <red>51</red>
-        <green>153</green>
-        <blue>102</blue>
-      </titleTextColor>
-      <titleFont xsi:type="core:FontRef">
-        <font>Style.NormalTextFont</font>
-        <bold>true</bold>
-      </titleFont>
+    <items xsi:type="form:Decoration">
+      <name>ДекорацияДополнениеСтатуса</name>
+      <id>198</id>
       <visible>true</visible>
       <enabled>true</enabled>
       <userVisible>
         <common>true</common>
       </userVisible>
-      <dataPath xsi:type="form:DataPath">
-        <segments>ДополнениеСтатуса</segments>
-      </dataPath>
-      <titleLocation>None</titleLocation>
       <extendedTooltip>
-        <name>ДополнениеСтатусаРасширеннаяПодсказка</name>
-        <id>197</id>
+        <name>ДекорацияДополнениеСтатусаРасширеннаяПодсказка</name>
+        <id>200</id>
         <type>Label</type>
         <autoMaxWidth>true</autoMaxWidth>
         <autoMaxHeight>true</autoMaxHeight>
@@ -281,23 +268,16 @@
         </extInfo>
       </extendedTooltip>
       <contextMenu>
-        <name>ДополнениеСтатусаКонтекстноеМеню</name>
-        <id>196</id>
+        <name>ДекорацияДополнениеСтатусаКонтекстноеМеню</name>
+        <id>199</id>
         <autoFill>true</autoFill>
       </contextMenu>
-      <type>LabelField</type>
-      <horizontalAlign>Center</horizontalAlign>
-      <editMode>Enter</editMode>
-      <showInHeader>true</showInHeader>
-      <headerHorizontalAlign>Left</headerHorizontalAlign>
-      <showInFooter>true</showInFooter>
-      <extInfo xsi:type="form:LabelFieldExtInfo">
-        <autoMaxHeight>true</autoMaxHeight>
-        <horizontalStretch>false</horizontalStretch>
-        <font xsi:type="core:FontRef">
-          <font>Style.NormalTextFont</font>
-          <bold>true</bold>
-        </font>
+      <type>Label</type>
+      <autoMaxWidth>true</autoMaxWidth>
+      <autoMaxHeight>true</autoMaxHeight>
+      <horizontalStretch>false</horizontalStretch>
+      <extInfo xsi:type="form:LabelDecorationExtInfo">
+        <horizontalAlign>Left</horizontalAlign>
       </extInfo>
     </items>
     <visible>true</visible>
@@ -2171,26 +2151,6 @@
         <common>true</common>
       </edit>
     </columns>
-  </attributes>
-  <attributes>
-    <name>ДополнениеСтатуса</name>
-    <title>
-      <key>ru</key>
-      <value>Дополнение статуса</value>
-    </title>
-    <id>37</id>
-    <valueType>
-      <types>String</types>
-      <stringQualifiers>
-        <length>50</length>
-      </stringQualifiers>
-    </valueType>
-    <view>
-      <common>true</common>
-    </view>
-    <edit>
-      <common>true</common>
-    </edit>
   </attributes>
   <formCommands>
     <name>Запустить</name>
