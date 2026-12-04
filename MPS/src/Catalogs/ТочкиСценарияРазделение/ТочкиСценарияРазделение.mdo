@@ -91,7 +91,7 @@
       <name>Вероятность</name>
       <synonym>
         <key>ru</key>
-        <value>Вероятность</value>
+        <value>Вероятность, %</value>
       </synonym>
       <type>
         <types>Number</types>
