@@ -1175,7 +1175,7 @@
             <id>1007</id>
             <title>
               <key>ru</key>
-              <value>Поиск настроек</value>
+              <value>🔍</value>
             </title>
             <visible>true</visible>
             <enabled>true</enabled>
