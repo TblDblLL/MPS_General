@@ -2033,14 +2033,11 @@
               </contextMenu>
               <width>42</width>
               <maxWidth>42</maxWidth>
-              <height>3</height>
-              <heightInTableRows>3</heightInTableRows>
-              <heightControlVariant>InTableRows</heightControlVariant>
-              <maxRowsCount>3</maxRowsCount>
-              <headerHeight>1</headerHeight>
-              <footerHeight>1</footerHeight>
-              <horizontalLines>true</horizontalLines>
-              <verticalLines>true</verticalLines>
+              <height>6</height>
+              <maxHeight>6</maxHeight>
+              <heightInTableRows>6</heightInTableRows>
+              <heightControlVariant>ByContent</heightControlVariant>
+              <maxRowsCount>6</maxRowsCount>
               <autoAddIncomplete>false</autoAddIncomplete>
               <autoMarkIncomplete>false</autoMarkIncomplete>
               <searchOnInput>DontUse</searchOnInput>

@@ -2031,9 +2031,7 @@
               <maxWidth>42</maxWidth>
               <height>6</height>
               <maxHeight>6</maxHeight>
-              <heightControlVariant>InFormRows</heightControlVariant>
-              <headerHeight>1</headerHeight>
-              <footerHeight>1</footerHeight>
+              <heightControlVariant>ByContent</heightControlVariant>
               <horizontalLines>true</horizontalLines>
               <verticalLines>true</verticalLines>
               <autoAddIncomplete>false</autoAddIncomplete>
