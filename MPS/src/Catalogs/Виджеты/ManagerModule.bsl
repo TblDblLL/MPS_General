@@ -3,7 +3,8 @@
 // Принимает объект справочника, в том числе полученный из данных формы.
 Функция Сформировать(Виджет) Экспорт
     ПроверитьНастройки(Виджет);
-    КорневойИД = "pw-" + Строка(Новый УникальныйИдентификатор);
+    КлючВиджета = КлючОбъекта(Виджет);
+    КорневойИД = "pw-" + ?(ПустаяСтрока(КлючВиджета), "preview", КлючВиджета);
     Группы = Новый Соответствие;
     Количество = 0;
     Карточки = "";
@@ -21,7 +22,7 @@
     Стиль = ПеременныеОформления(Виджет);
     Начертание = СообщенияИнтерфейсаПКМП.ОформлениеШрифтаCSS(Виджет.ШрифтПолужирный,
         Виджет.ШрифтКурсив, Виджет.ШрифтПодчеркивание);
-    HTML = "<section class=""pw"" id=""" + КорневойИД + """ data-widget-key=""" + Экранировать(Виджет.Код)
+    HTML = "<section class=""pw"" id=""" + КорневойИД + """ data-widget-key=""" + Экранировать(КлючОбъекта(Виджет))
         + """ data-cart-after=""" + Экранировать(Виджет.ТекстПослеДобавления) + """ style=""" + Экранировать(Стиль + Начертание) + """ aria-label=""Товары"">";
     Если Не ПустаяСтрока(Виджет.Заголовок) Тогда
         HTML = HTML + "<h2 class=""pw-heading"">" + Экранировать(Виджет.Заголовок) + "</h2>";
@@ -227,8 +228,8 @@
         Или ПустаяСтрока(Виджет.МестоРазмещения) Тогда
         ВызватьИсключение "Выберите место вставки виджета.";
     КонецЕсли;
-    Если Виджет.Опубликован И ПустаяСтрока(Виджет.Код) Тогда
-        ВызватьИсключение "Для публикации запишите виджет и назначьте ему код.";
+    Если Виджет.Опубликован И Виджет.ОбъектныйИД <= 0 Тогда
+        ВызватьИсключение "Для публикации запишите виджет и получите ОбъектныйИД.";
     КонецЕсли;
     Если Виджет.КолонокКомпьютер < 1 Или Виджет.КолонокКомпьютер > 8 Тогда
         ВызватьИсключение "Карточек на компьютере: допустимо от 1 до 8";
@@ -501,27 +502,33 @@
     Возврат CSS;
 КонецФункции
 
+Функция КлючОбъекта(Виджет)
+    Возврат ?(Виджет.ОбъектныйИД > 0, Формат(Виджет.ОбъектныйИД, "ЧГ=0"), "");
+КонецФункции
+
 Функция КодРазмещения(Виджет) Экспорт
-    Если ПустаяСтрока(Виджет.Код) Тогда
+    Если Виджет.ОбъектныйИД <= 0 Тогда
         Возврат "Запишите виджет, чтобы получить код размещения.";
     КонецЕсли;
-    Возврат "<div data-popmechanic-embed=""" + Экранировать(Виджет.Код) + """></div>";
+    Возврат "<div data-mps-processing-embed=""" + Экранировать(КлючОбъекта(Виджет)) + """></div>";
 КонецФункции
 
 Функция СкриптРазмещения(Виджет, Комплект) Экспорт
     Если Виджет.СпособРазмещения = "selector" И ПустаяСтрока(Виджет.СелекторРазмещения) Тогда
         ВызватьИсключение "Укажите CSS-селектор места размещения.";
     КонецЕсли;
-    Если ПустаяСтрока(Виджет.Код) Тогда
-        ВызватьИсключение "Не задан код виджета.";
+    Если Виджет.ОбъектныйИД <= 0 Тогда
+        ВызватьИсключение "У виджета отсутствует ОбъектныйИД.";
     КонецЕсли;
     Размещение = Новый Структура("mode,selector,position", Виджет.СпособРазмещения,
         Виджет.СелекторРазмещения, Виджет.МестоРазмещения);
-    Данные = Новый Структура("key,placement,html,css", Виджет.Код, Размещение, Комплект.HTML, Комплект.CSS);
+    Таргетинг = СообщенияИнтерфейсаПКМП.ПравилаТаргетинга(Виджет.ТаргетингJSON, "web");
+    Данные = Новый Структура("key,placement,html,css,targeting", КлючОбъекта(Виджет), Размещение, Комплект.HTML, Комплект.CSS, Таргетинг);
     Запись = Новый ЗаписьJSON;
     Запись.УстановитьСтроку();
     ЗаписатьJSON(Запись, Данные);
-    Возврат СтрЗаменить(ШаблонСкриптаРазмещения(), "__WIDGET_DATA__", Запись.Закрыть());
+    Возврат СообщенияИнтерфейсаПКМП.КодОбработчикаТаргетинга() + Символы.ПС
+        + СтрЗаменить(ШаблонСкриптаРазмещения(), "__WIDGET_DATA__", Запись.Закрыть());
 КонецФункции
 
 Функция ШаблонСкриптаРазмещения()
@@ -561,23 +568,31 @@
 |  }
 |  function target() {
 |    const candidates = data.placement.mode === 'marker'
-|      ? Array.from(document.querySelectorAll('[data-popmechanic-embed]')).filter(node => node.getAttribute('data-popmechanic-embed') === data.key)
+|      ? Array.from(document.querySelectorAll('[data-mps-processing-embed]')).filter(node => node.getAttribute('data-mps-processing-embed') === data.key)
 |      : Array.from(document.querySelectorAll(data.placement.selector));
 |    return candidates.find(node => !node.closest('[data-product-widget-host]')
 |      && !['HTML', 'HEAD', 'BODY', 'SCRIPT', 'STYLE', 'LINK', 'META', 'TITLE', 'IFRAME', 'OBJECT'].includes(node.tagName));
 |  }
-|  let observer, deadline, scheduled, pending = false, stopped = false;
+|  const processing = window.MPSProcessing;
+|  let observer, deadline, scheduled, poll, pending = false, stopped = false, restore;
+|  const allowed = () => processing.eligible(data.targeting, undefined, 'widget:' + data.key);
+|  function update() {
+|    if (record.host && (!record.host.isConnected || !allowed())) {
+|      restore?.(); record.host = null; restore = undefined;
+|    }
+|    mount();
+|  }
 |  function stop() {
 |    stopped = true;
-|    observer?.disconnect(); clearTimeout(deadline); clearTimeout(scheduled);
+|    observer?.disconnect(); clearTimeout(deadline); clearTimeout(scheduled); clearInterval(poll);
 |  }
 |  async function mount() {
 |    if (pending || stopped || record.host?.isConnected) return;
-|    if (!target()) return;
+|    if (!target() || !allowed()) return;
 |    pending = true;
 |    try {
 |      const api = await runtime();
-|      if (stopped) return;
+|      if (stopped || !allowed()) return;
 |      const anchor = target();
 |      if (!anchor) return;
 |      const host = document.createElement('div');
@@ -605,19 +620,25 @@
 |        throw error;
 |      }
 |      record.host = host;
+|      restore = () => {
+|        if (!host.isConnected) return;
+|        if (position === 'replace') host.replaceWith(anchor);
+|        else { host.remove(); if (previous && anchor.isConnected) anchor.append(previous); }
+|      };
 |    } catch (_) {
 |      stop(); state.delete(data.key); fail('runtime_unavailable');
 |    } finally { pending = false; }
 |  }
 |  observer = new MutationObserver(() => {
 |    if (scheduled) return;
-|    scheduled = setTimeout(() => { scheduled = null; mount(); }, 100);
+|    scheduled = setTimeout(() => { scheduled = null; update(); }, 100);
 |  });
-|  observer.observe(document.documentElement, {childList: true, subtree: true, attributes: true, attributeFilter: ['id', 'class', 'data-popmechanic-embed']});
-|  deadline = setTimeout(() => {
+|  observer.observe(document.documentElement, {childList: true, subtree: true, attributes: true, attributeFilter: ['id', 'class', 'data-mps-processing-embed']});
+|  if (data.targeting.length) poll = setInterval(update, 500);
+|  else deadline = setTimeout(() => {
 |    stop();
 |    if (!record.host?.isConnected) { state.delete(data.key); fail('target_unavailable'); }
 |  }, 30000);
-|  mount();
+|  update();
 |})(__WIDGET_DATA__);";
 КонецФункции

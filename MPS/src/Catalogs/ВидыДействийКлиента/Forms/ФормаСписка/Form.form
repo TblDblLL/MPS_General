@@ -121,7 +121,7 @@
       </extInfo>
     </items>
     <items xsi:type="form:FormField">
-      <name>КодДействияMindBox</name>
+      <name>ВнешнийКодДействия</name>
       <id>30</id>
       <visible>true</visible>
       <enabled>true</enabled>
@@ -129,10 +129,10 @@
         <common>true</common>
       </userVisible>
       <dataPath xsi:type="form:DataPath">
-        <segments>Список.КодДействияMindBox</segments>
+        <segments>Список.ВнешнийКодДействия</segments>
       </dataPath>
       <extendedTooltip>
-        <name>КодДействияMindBoxРасширеннаяПодсказка</name>
+        <name>ВнешнийКодДействияРасширеннаяПодсказка</name>
         <id>32</id>
         <type>Label</type>
         <autoMaxWidth>true</autoMaxWidth>
@@ -142,7 +142,7 @@
         </extInfo>
       </extendedTooltip>
       <contextMenu>
-        <name>КодДействияMindBoxКонтекстноеМеню</name>
+        <name>ВнешнийКодДействияКонтекстноеМеню</name>
         <id>31</id>
         <autoFill>true</autoFill>
       </contextMenu>
@@ -165,7 +165,7 @@
         <common>true</common>
       </userVisible>
       <dataPath xsi:type="form:DataPath">
-        <segments>Список.ДополнительныеКодыMindBox</segments>
+        <segments>Список.ДополнительныеВнешниеКоды</segments>
       </dataPath>
       <extendedTooltip>
         <name>ДополнительныеКодыРасширеннаяПодсказка</name>

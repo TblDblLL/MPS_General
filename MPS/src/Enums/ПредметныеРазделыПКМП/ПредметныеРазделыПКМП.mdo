@@ -56,4 +56,18 @@
       <value>Регламентные задания</value>
     </synonym>
   </enumValues>
+  <enumValues uuid="e9340459-4226-4afc-9cd6-88b9bebf3c23">
+    <name>ОперацииAPI</name>
+    <synonym>
+      <key>ru</key>
+      <value>Операцииapi</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="0257053e-d526-4b2d-a254-fbc98d639e53">
+    <name>Вебхуки</name>
+    <synonym>
+      <key>ru</key>
+      <value>Вебхуки</value>
+    </synonym>
+  </enumValues>
 </mdclass:Enum>

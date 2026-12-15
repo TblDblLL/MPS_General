@@ -7,7 +7,7 @@
   <name>МВ_ПанельИнтеграции</name>
   <synonym>
     <key>ru</key>
-    <value>Замена Mindbox</value>
+    <value>Интеграция MPS</value>
   </synonym>
   <useStandardCommands>true</useStandardCommands>
   <defaultForm>DataProcessor.МВ_ПанельИнтеграции.Form.Форма</defaultForm>
@@ -15,7 +15,7 @@
     <name>Форма</name>
     <synonym>
       <key>ru</key>
-      <value>Замена Mindbox</value>
+      <value>Интеграция MPS</value>
     </synonym>
     <usePurposes>PersonalComputer</usePurposes>
   </forms>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:EventSubscription xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="79683657-0b9a-44ca-beea-f2c6113d6a70">
+  <name>ОчиститьОбъектныйИДДляКлиентов</name>
+  <synonym>
+    <key>ru</key>
+    <value>Очистить объектный ИД при копировании клиентов</value>
+  </synonym>
+  <source>
+    <types>CatalogObject.Клиенты</types>
+  </source>
+  <event>OnCopy</event>
+  <handler>CommonModule.СлужебныйПКМП.ОчиститьОбъектныйИДПриКопировании</handler>
+</mdclass:EventSubscription>

@@ -134,6 +134,10 @@
     <dataPath xsi:type="form:DataPath">
       <segments>Объект.Настройка</segments>
     </dataPath>
+    <handlers>
+      <event>OnChange</event>
+      <name>АдресПриИзменении</name>
+    </handlers>
     <extendedTooltip>
       <name>НастройкаРасширеннаяПодсказка</name>
       <id>12</id>
@@ -219,6 +223,10 @@
     <dataPath xsi:type="form:DataPath">
       <segments>Объект.URL</segments>
     </dataPath>
+    <handlers>
+      <event>OnChange</event>
+      <name>АдресПриИзменении</name>
+    </handlers>
     <extendedTooltip>
       <name>URLРасширеннаяПодсказка</name>
       <id>15</id>
@@ -322,10 +330,15 @@
     <headerHorizontalAlign>Left</headerHorizontalAlign>
     <showInFooter>true</showInFooter>
     <extInfo xsi:type="form:InputFieldExtInfo">
+      <handlers>
+        <event>StartChoice</event>
+        <name>ТелоНачалоВыбора</name>
+      </handlers>
       <autoMaxHeight>true</autoMaxHeight>
       <wrap>true</wrap>
       <multiLine>true</multiLine>
       <extendedEditMultipleValues>true</extendedEditMultipleValues>
+      <choiceButton>true</choiceButton>
       <chooseType>true</chooseType>
       <typeDomainEnabled>true</typeDomainEnabled>
       <textEdit>true</textEdit>
@@ -546,6 +559,10 @@
     <horizontalAlign>Left</horizontalAlign>
     <autoFill>true</autoFill>
   </autoCommandBar>
+  <handlers>
+    <event>OnCreateAtServer</event>
+    <name>ПриСозданииНаСервере</name>
+  </handlers>
   <windowOpeningMode>LockOwnerWindow</windowOpeningMode>
   <saveWindowSettings>true</saveWindowSettings>
   <autoTitle>true</autoTitle>

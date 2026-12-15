@@ -345,17 +345,17 @@
     КодУстройстваCSS = УстройстваОтображенияПКМП.КодCSS(Устройство);
     Если Режим = "simple" Тогда
         ГотовыйHTML = Шаблон_simple_html(СостояниеНастроек.profiles.simple);
-        ГотовыйCSS = Шаблон_simple_css(СостояниеНастроек.profiles.simple) + Символы.ПС + "#popmechanic-form { position: relative; }";
+        ГотовыйCSS = Шаблон_simple_css(СостояниеНастроек.profiles.simple) + Символы.ПС + "#mps-processing-form { position: relative; }";
     Иначе
         ГотовыйHTML = Шаблон_full_html(СостояниеНастроек.profiles.full);
-        ГотовыйCSS = Шаблон_full_css(СостояниеНастроек.profiles.full) + Символы.ПС + "#popmechanic-form .popmechanic-image { background-size:contain; background-repeat:no-repeat; }";
+        ГотовыйCSS = Шаблон_full_css(СостояниеНастроек.profiles.full) + Символы.ПС + "#mps-processing-form .mps-processing-image { background-size:contain; background-repeat:no-repeat; }";
     КонецЕсли;
     ТекстПросмотра = ГотовыйHTML;
     Для Каждого Единица Из СтрРазделить("days,hours,minutes,seconds", ",") Цикл
         Цифры = ?(Единица = "days", "02", ?(Единица = "hours", "12", ?(Единица = "minutes", "34", "56")));
-        ТекстПросмотра = СтрЗаменить(ТекстПросмотра, "data-popmechanic-timer=""timer:" + Единица + """></div>", "data-popmechanic-timer=""timer:" + Единица + """><span class=""popmechanic-timer-digit"">" + Цифры + "</span></div>");
+        ТекстПросмотра = СтрЗаменить(ТекстПросмотра, "data-mps-processing-timer=""timer:" + Единица + """></div>", "data-mps-processing-timer=""timer:" + Единица + """><span class=""mps-processing-timer-digit"">" + Цифры + "</span></div>");
     КонецЦикла;
-    HTMLРезультат = "<!doctype html><html lang=""ru""><head><meta charset=""utf-8""><style>" + ГотовыйCSS + "html,body{margin:0;font-family:Arial;background:#e8edf4}body{padding:20px}.preview{width:" + Формат(ШиринаОкна, "ЧГ=0;ЧРД=.;ЧН=0") + "px;position:relative}</style></head><body><div class=""preview popmechanic-" + КодУстройстваCSS + """>" + ТекстПросмотра + "</div><p style=""color:#64748b;font-size:12px"">Предпросмотр. Таймер демонстрационный; действия подключаются скриптами сайта.</p></body></html>";
+    HTMLРезультат = "<!doctype html><html lang=""ru""><head><meta charset=""utf-8""><style>" + ГотовыйCSS + "html,body{margin:0;font-family:Arial;background:#e8edf4}body{padding:20px}.preview{width:" + Формат(ШиринаОкна, "ЧГ=0;ЧРД=.;ЧН=0") + "px;position:relative}</style></head><body><div class=""preview mps-processing-" + КодУстройстваCSS + """>" + ТекстПросмотра + "</div><p style=""color:#64748b;font-size:12px"">Предпросмотр. Таймер демонстрационный; действия подключаются скриптами сайта.</p></body></html>";
     HTMLПредпросмотраДляВыгрузки = HTMLРезультат;
     ВерсияВизуальногоПредпросмотра = Строка(Новый УникальныйИдентификатор);
     РежимВизуальногоПредпросмотра = Режим;
@@ -1380,32 +1380,32 @@
     Если РежимШаблона = "simple" Тогда
         Суффикс = ?(КодУстройства = "mobile", "_mob", "");
         ШиринаИзображения = ?(КодУстройства = "mobile", "S_width_mobile", "S_width");
-        ДобавитьВизуальныйЭлемент(ЭлементыРедактора, "window", "Окно сообщения", "#popmechanic-form",
+        ДобавитьВизуальныйЭлемент(ЭлементыРедактора, "window", "Окно сообщения", "#mps-processing-form",
             "S_form_offset_x" + Суффикс, "S_form_offset_y" + Суффикс, ШиринаИзображения, "S_height" + Суффикс);
-        ДобавитьВизуальныйЭлемент(ЭлементыРедактора, "image", "Изображение", "#popmechanic-form img",
+        ДобавитьВизуальныйЭлемент(ЭлементыРедактора, "image", "Изображение", "#mps-processing-form img",
             "S_image_offset_x" + Суффикс, "S_image_offset_y" + Суффикс, ШиринаИзображения, "S_height" + Суффикс);
-        ЭлементКрестика = ДобавитьВизуальныйЭлемент(ЭлементыРедактора, "close", "Крестик", "#popmechanic-form .popmechanic-close",
+        ЭлементКрестика = ДобавитьВизуальныйЭлемент(ЭлементыРедактора, "close", "Крестик", "#mps-processing-form .mps-processing-close",
             "S_otstup2", "S_otstup1", "S_cl_size", "S_cl_size");
         ЭлементКрестика.x.factor = -1;
         ЭлементКрестика.square = Истина;
     Иначе
         Суффикс = ?(КодУстройства = "desktop", "", "_mob");
-        ДобавитьВизуальныйЭлемент(ЭлементыРедактора, "window", "Окно сообщения", "#popmechanic-form",
+        ДобавитьВизуальныйЭлемент(ЭлементыРедактора, "window", "Окно сообщения", "#mps-processing-form",
             "F_form_offset_x" + Суффикс, "F_form_offset_y" + Суффикс, "F_form_width" + Суффикс, "F_form_height" + Суффикс);
-        ДобавитьВизуальныйЭлемент(ЭлементыРедактора, "image", "Изображение", "#popmechanic-form .popmechanic-image",
+        ДобавитьВизуальныйЭлемент(ЭлементыРедактора, "image", "Изображение", "#mps-processing-form .mps-processing-image",
             "F_img_top_left" + Суффикс, "F_img_top_top" + Суффикс, "F_img_top_width" + Суффикс, "F_img_top_height" + Суффикс);
-        ДобавитьВизуальныйЭлемент(ЭлементыРедактора, "subtitle", "Подзаголовок", "#popmechanic-form .popmechanic-sub-title",
+        ДобавитьВизуальныйЭлемент(ЭлементыРедактора, "subtitle", "Подзаголовок", "#mps-processing-form .mps-processing-sub-title",
             "F_sub_title_offset_x" + Суффикс, "F_sub_title_offset_y" + Суффикс, "F_sub_title_box_width" + Суффикс, "F_sub_title_box_height" + Суффикс);
-        ДобавитьВизуальныйЭлемент(ЭлементыРедактора, "title", "Заголовок", "#popmechanic-form .popmechanic-title",
+        ДобавитьВизуальныйЭлемент(ЭлементыРедактора, "title", "Заголовок", "#mps-processing-form .mps-processing-title",
             "F_title_offset_x" + Суффикс, "F_title_offset_y" + Суффикс, "F_title_box_width" + Суффикс, "F_title_box_height" + Суффикс);
-        ДобавитьВизуальныйЭлемент(ЭлементыРедактора, "timer", "Таймер целиком", "#popmechanic-form .popmechanic-timer",
+        ДобавитьВизуальныйЭлемент(ЭлементыРедактора, "timer", "Таймер целиком", "#mps-processing-form .mps-processing-timer",
             "F_timer_offset_x" + Суффикс, "F_timer_offset_y" + Суффикс, "F_timer_width" + Суффикс, "F_timer_height" + Суффикс);
-        ДобавитьВизуальныйЭлемент(ЭлементыРедактора, "button", "Кнопка действия", "#popmechanic-form .popmechanic-button",
+        ДобавитьВизуальныйЭлемент(ЭлементыРедактора, "button", "Кнопка действия", "#mps-processing-form .mps-processing-button",
             "F_btn_offset_x" + Суффикс, "F_btn_offset_y" + Суффикс, "F_btn_width" + Суффикс, "F_btn_height" + Суффикс);
-        ЭлементКрестика = ДобавитьВизуальныйЭлемент(ЭлементыРедактора, "close", "Крестик", "#popmechanic-form .popmechanic-close",
+        ЭлементКрестика = ДобавитьВизуальныйЭлемент(ЭлементыРедактора, "close", "Крестик", "#mps-processing-form .mps-processing-close",
             "F_close_offset_x" + Суффикс, "F_close_offset_y" + Суффикс, "F_close_size" + Суффикс, "F_close_size" + Суффикс);
         ЭлементКрестика.square = Истина;
-        ФоновыйЭлемент = ДобавитьВизуальныйЭлемент(ЭлементыРедактора, "background", "Фоновое изображение · положение", "#popmechanic-form",
+        ФоновыйЭлемент = ДобавитьВизуальныйЭлемент(ЭлементыРедактора, "background", "Фоновое изображение · положение", "#mps-processing-form",
             "F_form_bg_offset_x" + Суффикс, "F_form_bg_offset_y" + Суффикс, "", "");
         ФоновыйЭлемент.ghost = Истина;
     КонецЕсли;

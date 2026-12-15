@@ -32,6 +32,132 @@
     <dataHistory>Use</dataHistory>
     <fillValue xsi:type="core:UndefinedValue"/>
   </resources>
+  <resources uuid="042ad4f2-da5d-4b72-8030-d9e7e20806f0">
+    <name>СтараяЦена</name>
+    <synonym>
+      <key>ru</key>
+      <value>Старая цена</value>
+    </synonym>
+    <type>
+      <types>DefinedType.ДенежнаяСуммаНеотрицательная</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="3b76d3d8-9075-4666-a4a0-909baa4dabec">
+    <name>СтараяЦенаУказана</name>
+    <synonym>
+      <key>ru</key>
+      <value>Старая цена указана</value>
+    </synonym>
+    <type>
+      <types>Boolean</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="6424ae45-d18f-4dc7-b9e0-66679772ace4">
+    <name>ДоступенНаСайте</name>
+    <synonym>
+      <key>ru</key>
+      <value>Доступен на сайте</value>
+    </synonym>
+    <type>
+      <types>Boolean</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="2094052a-5ba7-4125-a7f0-fea07ca2115b">
+    <name>ДанныеСайтаЗагружены</name>
+    <synonym>
+      <key>ru</key>
+      <value>Данные сайта загружены</value>
+    </synonym>
+    <type>
+      <types>Boolean</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="2732f5a8-cd76-4c58-b7a8-3024cffd736e">
+    <name>НаименованиеНаСайте</name>
+    <synonym>
+      <key>ru</key>
+      <value>Наименование на сайте</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>250</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="17965e36-a2ac-4635-aa2b-90ff1291b9d6">
+    <name>ОписаниеНаСайте</name>
+    <synonym>
+      <key>ru</key>
+      <value>Описание на сайте</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers/>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="b13c0c96-4ec8-4956-a80d-737977ef5e66">
+    <name>URLПродуктаНаСайте</name>
+    <synonym>
+      <key>ru</key>
+      <value>Urlпродукта на сайте</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers/>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="cade64c4-46f8-45a2-9608-1c14d676889d">
+    <name>URLКартинкиНаСайте</name>
+    <synonym>
+      <key>ru</key>
+      <value>Urlкартинки на сайте</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers/>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
   <dimensions uuid="63f29cb7-cd1b-47e1-a795-de5e042c6edd">
     <name>Номенклатура</name>
     <synonym>

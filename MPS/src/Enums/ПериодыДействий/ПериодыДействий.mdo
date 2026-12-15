@@ -54,4 +54,11 @@
       <value>Минута</value>
     </synonym>
   </enumValues>
+  <enumValues uuid="1e2ff7d7-8575-4704-8f99-a188bf0b8551">
+    <name>Секунда</name>
+    <synonym>
+      <key>ru</key>
+      <value>Секунда</value>
+    </synonym>
+  </enumValues>
 </mdclass:Enum>

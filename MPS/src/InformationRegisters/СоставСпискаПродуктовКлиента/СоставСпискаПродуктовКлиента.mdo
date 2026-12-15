@@ -81,7 +81,11 @@
       <value>Клиент</value>
     </synonym>
     <type>
+      <types>String</types>
       <types>CatalogRef.Клиенты</types>
+      <stringQualifiers>
+        <length>36</length>
+      </stringQualifiers>
     </type>
     <minValue xsi:type="core:UndefinedValue"/>
     <maxValue xsi:type="core:UndefinedValue"/>

@@ -284,99 +284,11 @@
     <fillValue xsi:type="core:StringValue"/>
     <dataHistory>Use</dataHistory>
   </attributes>
-  <attributes uuid="6e204def-b690-58e3-ac63-2caa6b051d38">
-    <name>ПутьПоказа</name>
-    <synonym>
-      <key>ru</key>
-      <value>Префикс пути страницы</value>
-    </synonym>
-    <type>
-      <types>String</types>
-      <stringQualifiers>
-        <length>300</length>
-      </stringQualifiers>
-    </type>
-    <minValue xsi:type="core:UndefinedValue"/>
-    <maxValue xsi:type="core:UndefinedValue"/>
-    <fillValue xsi:type="core:UndefinedValue"/>
-    <dataHistory>Use</dataHistory>
-  </attributes>
-  <attributes uuid="79e40eab-6411-5f48-a696-fab7a513c1c2">
-    <name>СобытиеЗапуска</name>
-    <synonym>
-      <key>ru</key>
-      <value>Событие запуска (пусто — открытие страницы)</value>
-    </synonym>
-    <type>
-      <types>String</types>
-      <stringQualifiers>
-        <length>100</length>
-      </stringQualifiers>
-    </type>
-    <minValue xsi:type="core:UndefinedValue"/>
-    <maxValue xsi:type="core:UndefinedValue"/>
-    <fillValue xsi:type="core:UndefinedValue"/>
-    <dataHistory>Use</dataHistory>
-  </attributes>
-  <attributes uuid="a10459e2-e0f7-5d34-ae6d-87ca3b734535">
-    <name>ЗадержкаПоказа</name>
-    <synonym>
-      <key>ru</key>
-      <value>Задержка, секунд</value>
-    </synonym>
-    <type>
-      <types>Number</types>
-      <numberQualifiers>
-        <precision>10</precision>
-        <nonNegative>true</nonNegative>
-      </numberQualifiers>
-    </type>
-    <minValue xsi:type="core:UndefinedValue"/>
-    <maxValue xsi:type="core:UndefinedValue"/>
-    <fillValue xsi:type="core:UndefinedValue"/>
-    <dataHistory>Use</dataHistory>
-  </attributes>
   <attributes uuid="8b300715-9d5a-5067-aefa-e14d89108f08">
     <name>ПриоритетПоказа</name>
     <synonym>
       <key>ru</key>
       <value>Приоритет (больше — раньше)</value>
-    </synonym>
-    <type>
-      <types>Number</types>
-      <numberQualifiers>
-        <precision>10</precision>
-        <nonNegative>true</nonNegative>
-      </numberQualifiers>
-    </type>
-    <minValue xsi:type="core:UndefinedValue"/>
-    <maxValue xsi:type="core:UndefinedValue"/>
-    <fillValue xsi:type="core:UndefinedValue"/>
-    <dataHistory>Use</dataHistory>
-  </attributes>
-  <attributes uuid="079dde19-7d9a-5f19-a462-eaf8dcd4b6e5">
-    <name>ИнтервалПоказа</name>
-    <synonym>
-      <key>ru</key>
-      <value>Минимальный интервал, секунд</value>
-    </synonym>
-    <type>
-      <types>Number</types>
-      <numberQualifiers>
-        <precision>10</precision>
-        <nonNegative>true</nonNegative>
-      </numberQualifiers>
-    </type>
-    <minValue xsi:type="core:UndefinedValue"/>
-    <maxValue xsi:type="core:UndefinedValue"/>
-    <fillValue xsi:type="core:UndefinedValue"/>
-    <dataHistory>Use</dataHistory>
-  </attributes>
-  <attributes uuid="9f5d5d65-25db-5c41-a08e-1b4aebd61d3d">
-    <name>ЛимитПоказов</name>
-    <synonym>
-      <key>ru</key>
-      <value>Лимит показов на браузер</value>
     </synonym>
     <type>
       <types>Number</types>
@@ -443,20 +355,6 @@
     <fillValue xsi:type="core:UndefinedValue"/>
     <dataHistory>Use</dataHistory>
   </attributes>
-  <attributes uuid="99470827-58be-5611-a3c1-402e3800c322">
-    <name>Опубликован</name>
-    <synonym>
-      <key>ru</key>
-      <value>Опубликован</value>
-    </synonym>
-    <type>
-      <types>Boolean</types>
-    </type>
-    <minValue xsi:type="core:UndefinedValue"/>
-    <maxValue xsi:type="core:UndefinedValue"/>
-    <fillValue xsi:type="core:UndefinedValue"/>
-    <dataHistory>Use</dataHistory>
-  </attributes>
   <attributes uuid="68dcc437-3b25-56e9-a30f-dea486dd6278">
     <name>ПубликацияИдентификатор</name>
     <synonym>
@@ -472,6 +370,75 @@
     <minValue xsi:type="core:UndefinedValue"/>
     <maxValue xsi:type="core:UndefinedValue"/>
     <fillValue xsi:type="core:UndefinedValue"/>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <attributes uuid="ffc8f93a-d427-4014-9ea9-b9c2a3b27635">
+    <name>ТаргетингJSON</name>
+    <synonym>
+      <key>ru</key>
+      <value>Настройки таргетинга</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers/>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:StringValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <attributes uuid="b0f819ce-46c4-47e8-9a1f-c7db7594b8e7">
+    <name>РежимЧастотыПоказа</name>
+    <synonym>
+      <key>ru</key>
+      <value>Режим частоты показа</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>12</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:StringValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <attributes uuid="01407909-6d30-42c5-9146-53220edfb706">
+    <name>КоличествоПериодовПоказа</name>
+    <synonym>
+      <key>ru</key>
+      <value>Количество периодов показа</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>9</precision>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:NumberValue">
+      <value>0</value>
+    </fillValue>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <attributes uuid="b1fb461a-1e3a-408d-ac1f-cd7c77e658a3">
+    <name>ПериодЧастотыПоказа</name>
+    <synonym>
+      <key>ru</key>
+      <value>Период частоты показа</value>
+    </synonym>
+    <type>
+      <types>EnumRef.ПериодыДействий</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
     <dataHistory>Use</dataHistory>
   </attributes>
   <forms uuid="67418f15-3678-512d-a803-f7907fa29f30">

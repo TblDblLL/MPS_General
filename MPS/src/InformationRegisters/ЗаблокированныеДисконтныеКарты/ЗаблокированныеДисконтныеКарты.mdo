@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:InformationRegister xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="c11e2622-f93e-4240-b358-641580a39326">
+  <producedTypes>
+    <selectionType typeId="60cf7f81-e821-4a90-adb5-38e5580d3474" valueTypeId="603c9e3d-7ea2-48b1-a630-7df590eae8e1"/>
+    <listType typeId="bc5472b3-e5f8-4539-8f29-04e729b25fef" valueTypeId="e5354171-decf-445b-bbe7-02dc09effbaf"/>
+    <managerType typeId="cf255d0a-ad82-413a-8d0b-41363033a49d" valueTypeId="269e61ad-65d7-4043-9c03-97e5f1d45559"/>
+    <recordSetType typeId="62bb2017-b098-4465-a6f8-94a1087c0cda" valueTypeId="60657d54-aa88-4f6e-a6d6-988d7e0cdaa3"/>
+    <recordKeyType typeId="069d4b98-6108-4810-9816-e9b16bd6d4b5" valueTypeId="6b246e7b-be2b-4a64-b8b3-f9782d800751"/>
+    <recordType typeId="e89129b4-9f78-4499-b267-aa9de0c75424" valueTypeId="a472b13e-c8dc-4c4a-b074-f3618969998c"/>
+    <recordManagerType typeId="029f23e1-8e0a-4bbf-8a87-3d4f388b7f5a" valueTypeId="65945471-87aa-43fd-a8f1-392058e63fa4"/>
+  </producedTypes>
+  <name>ЗаблокированныеДисконтныеКарты</name>
+  <synonym>
+    <key>ru</key>
+    <value>Заблокированные дисконтные карты</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <editType>InDialog</editType>
+  <standardAttributes>
+    <dataHistory>Use</dataHistory>
+    <name>Active</name>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+  </standardAttributes>
+  <standardAttributes>
+    <dataHistory>Use</dataHistory>
+    <name>LineNumber</name>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+  </standardAttributes>
+  <standardAttributes>
+    <dataHistory>Use</dataHistory>
+    <name>Recorder</name>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+  </standardAttributes>
+  <standardAttributes>
+    <dataHistory>Use</dataHistory>
+    <name>Period</name>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+  </standardAttributes>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <fullTextSearch>Use</fullTextSearch>
+  <resources uuid="0f9b8191-f31f-498e-9c44-ba63d15fdf55">
+    <name>Клиент</name>
+    <synonym>
+      <key>ru</key>
+      <value>Клиент</value>
+    </synonym>
+    <type>
+      <types>CatalogRef.Клиенты</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="1b3b144c-bac5-4d83-ab13-924388d8525b">
+    <name>ИдентификаторКарты</name>
+    <synonym>
+      <key>ru</key>
+      <value>Идентификатор карты</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>15</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:NumberValue">
+      <value>0</value>
+    </fillValue>
+  </resources>
+  <resources uuid="bcfbbcdf-6273-45a2-a268-5758c92d1dac">
+    <name>НомерНовойКарты</name>
+    <synonym>
+      <key>ru</key>
+      <value>Номер новой карты</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>13</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:StringValue"/>
+  </resources>
+  <resources uuid="b3e30624-dee0-4979-bdcb-396feed8ff9f">
+    <name>ИдентификаторНовойКарты</name>
+    <synonym>
+      <key>ru</key>
+      <value>Идентификатор новой карты</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>15</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:NumberValue">
+      <value>0</value>
+    </fillValue>
+  </resources>
+  <dimensions uuid="71c1f7bf-b8c8-4622-baa0-db9609af7c3e">
+    <name>НомерКарты</name>
+    <synonym>
+      <key>ru</key>
+      <value>Номер карты</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>13</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <denyIncompleteValues>true</denyIncompleteValues>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:StringValue"/>
+    <mainFilter>true</mainFilter>
+  </dimensions>
+</mdclass:InformationRegister>

@@ -12,5 +12,6 @@
   </synonym>
   <tables>ExternalDataSource.ВнешниеЛоги.Table.СМСОтправка</tables>
   <tables>ExternalDataSource.ВнешниеЛоги.Table.PushОтправка</tables>
+  <tables>ExternalDataSource.ВнешниеЛоги.Table.ОперацииAPI</tables>
   <tables>ExternalDataSource.ВнешниеЛоги.Table.РегламентныеЗаданияПКМП</tables>
 </mdclass:ExternalDataSource>

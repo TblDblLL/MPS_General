@@ -1002,6 +1002,37 @@
     </fillValue>
     <dataHistory>Use</dataHistory>
   </attributes>
+  <attributes uuid="28c70f08-eb30-4a1a-8a4d-f5f26a2a949b">
+    <name>ТаргетингJSON</name>
+    <synonym>
+      <key>ru</key>
+      <value>Настройки таргетинга</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers/>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:StringValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <attributes uuid="d88eb2de-72f9-4d2a-b719-7ac8bb2826d2">
+    <name>ПродуктоваяРекомендация</name>
+    <synonym>
+      <key>ru</key>
+      <value>Продуктовая рекомендация</value>
+    </synonym>
+    <type>
+      <types>CatalogRef.ПродуктовыеРекомендации</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
   <tabularSections uuid="ce6875a4-c988-4dff-aac1-d69633699d62">
     <producedTypes>
       <objectType typeId="971535de-734b-4a69-a320-abddb313e575" valueTypeId="91c36ec5-43d7-49fa-9cbe-bc66939de27f"/>

@@ -127,6 +127,8 @@
   <content>CommonAttribute.ОбъектныйИД</content>
   <content>DefinedType.КампанииОбъект</content>
   <content>EventSubscription.УстановкаОбъектногоИДДляКампаний</content>
+  <content>EventSubscription.ОчиститьОбъектныйИДДляКампаний</content>
+  <content>EventSubscription.ОчиститьОбъектныйИДДляКлиентов</content>
   <content>EventSubscription.УстановкаОбъектногоИДДляКлиентов</content>
   <content>InformationRegister.СостоянияРассылок</content>
   <content>CommonAttribute.ЗаполненоКорректно</content>

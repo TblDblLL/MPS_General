@@ -6,6 +6,6 @@
     <value>Интеграция магазина</value>
   </synonym>
   <includeInCommandInterface>true</includeInCommandInterface>
-  <useOneCommand>true</useOneCommand>
   <content>DataProcessor.МВ_ПанельИнтеграции</content>
+  <content>Catalog.Каналы</content>
 </mdclass:Subsystem>

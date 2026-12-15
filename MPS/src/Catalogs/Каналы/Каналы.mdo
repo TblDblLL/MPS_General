@@ -20,8 +20,8 @@
   <fullTextSearch>Use</fullTextSearch>
   <levelCount>2</levelCount>
   <foldersOnTop>true</foldersOnTop>
-  <codeLength>9</codeLength>
-  <descriptionLength>25</descriptionLength>
+  <codeLength>10</codeLength>
+  <descriptionLength>150</descriptionLength>
   <codeType>String</codeType>
   <codeAllowedLength>Variable</codeAllowedLength>
   <checkUnique>true</checkUnique>
@@ -43,4 +43,154 @@
     <fullTextSearch>Use</fullTextSearch>
     <dataHistory>Use</dataHistory>
   </attributes>
+  <attributes uuid="3c31d947-03b2-4af2-a476-e4b240f31445">
+    <name>ИдентификаторПодключения</name>
+    <synonym>
+      <key>ru</key>
+      <value>Идентификатор подключения</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>200</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:StringValue"/>
+    <indexing>Index</indexing>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <attributes uuid="859cb938-9de5-4188-8eb8-f78402c4760b">
+    <name>ДоступAPIРазрешен</name>
+    <synonym>
+      <key>ru</key>
+      <value>Доступapiразрешен</value>
+    </synonym>
+    <type>
+      <types>Boolean</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:BooleanValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <attributes uuid="1245af6c-69ba-40b9-8032-d8cd6715ac39">
+    <name>ЭмуляцияСМС</name>
+    <synonym>
+      <key>ru</key>
+      <value>Эмуляция смс</value>
+    </synonym>
+    <type>
+      <types>Boolean</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:BooleanValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <attributes uuid="cc2fe3c8-fd95-4f08-9d34-5e742bd79828">
+    <name>РазрешитьСерверноеПодтверждениеТелефона</name>
+    <synonym>
+      <key>ru</key>
+      <value>Разрешить серверное подтверждение телефона</value>
+    </synonym>
+    <type>
+      <types>Boolean</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:BooleanValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <attributes uuid="ef17ead4-50b9-4f19-9687-9d75f8f4ca17">
+    <name>ВнешнийИдентификаторИмпорта</name>
+    <synonym>
+      <key>ru</key>
+      <value>Внешний идентификатор импорта</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>200</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:StringValue"/>
+    <indexing>Index</indexing>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <attributes uuid="516efd43-12e7-471c-8d9e-2b80c40f3a6c">
+    <name>РодительИмпорта</name>
+    <synonym>
+      <key>ru</key>
+      <value>Родитель импорта</value>
+    </synonym>
+    <type>
+      <types>CatalogRef.Каналы</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <attributes uuid="1a741898-c5f4-435b-805e-85f2445a9630">
+    <name>КомментарийИмпорта</name>
+    <synonym>
+      <key>ru</key>
+      <value>Комментарий импорта</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>256</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:StringValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <tabularSections uuid="ba3293a9-6b4c-47f1-9cc1-c57b14bd3e24">
+    <producedTypes>
+      <objectType typeId="183768b8-a26b-4fff-85ec-8ac2a3d1f38b" valueTypeId="62f22b23-ac93-496d-8c27-d772f4105436"/>
+      <rowType typeId="b279cff5-f9bf-4e2d-97e1-8e6a9506d273" valueTypeId="584c398f-3b4b-4803-85bf-967283be92ac"/>
+    </producedTypes>
+    <name>БалльныеСчета</name>
+    <synonym>
+      <key>ru</key>
+      <value>Балльные счета</value>
+    </synonym>
+    <standardAttributes>
+      <dataHistory>Use</dataHistory>
+      <name>LineNumber</name>
+      <fillValue xsi:type="core:UndefinedValue"/>
+      <fullTextSearch>Use</fullTextSearch>
+      <minValue xsi:type="core:UndefinedValue"/>
+      <maxValue xsi:type="core:UndefinedValue"/>
+    </standardAttributes>
+    <attributes uuid="8f91dce7-b6d7-44f5-bb2a-026e27b01681">
+      <name>ВидСчета</name>
+      <synonym>
+        <key>ru</key>
+        <value>Вид счета</value>
+      </synonym>
+      <type>
+        <types>CatalogRef.ВидыБалльныхСчетов</types>
+      </type>
+      <minValue xsi:type="core:UndefinedValue"/>
+      <maxValue xsi:type="core:UndefinedValue"/>
+      <dataHistory>Use</dataHistory>
+      <fullTextSearch>Use</fullTextSearch>
+    </attributes>
+    <lineNumberLength>9</lineNumberLength>
+  </tabularSections>
 </mdclass:Catalog>

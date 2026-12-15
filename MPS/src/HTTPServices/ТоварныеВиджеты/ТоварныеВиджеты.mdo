@@ -13,7 +13,7 @@
       <key>ru</key>
       <value>Файлы</value>
     </synonym>
-    <template>/{code}/{file}</template>
+    <template>/{objectId}/{file}</template>
     <methods uuid="761626f4-3b51-4d97-97ff-8834203cf6ee">
       <name>GET</name>
       <synonym>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:ScheduledJob xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="835ce329-e63c-4794-808f-ab5d072df270">
+  <name>ОтправкаВебхуков</name>
+  <synonym>
+    <key>ru</key>
+    <value>ОтправкаВебхуков</value>
+  </synonym>
+  <methodName>CommonModule.СообщенияВПриложениеПКМП.ОтправитьВебхуки</methodName>
+  <description>ОтправкаВебхуков</description>
+</mdclass:ScheduledJob>

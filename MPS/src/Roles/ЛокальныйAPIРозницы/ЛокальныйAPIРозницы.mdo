@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Role xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="ca123a1c-126a-406d-b651-2b2306f8e114">
+  <name>ЛокальныйAPIРозницы</name>
+  <synonym>
+    <key>ru</key>
+    <value>Локальный API Розницы</value>
+  </synonym>
+</mdclass:Role>

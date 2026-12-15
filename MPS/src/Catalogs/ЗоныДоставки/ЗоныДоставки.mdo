@@ -47,6 +47,110 @@
     <fullTextSearch>Use</fullTextSearch>
     <dataHistory>Use</dataHistory>
   </attributes>
+  <attributes uuid="aa9c5cbe-bd02-4573-a7b5-bcac4387273a">
+    <name>ВнешнийИдентификаторГорода</name>
+    <synonym>
+      <key>ru</key>
+      <value>Внешний идентификатор города</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>100</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:StringValue"/>
+    <indexing>Index</indexing>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <tabularSections uuid="40146387-cb40-4146-9ce2-4ad97abd3415">
+    <producedTypes>
+      <objectType typeId="96c47427-289b-4a70-9dfc-01b56522dc30" valueTypeId="948c03aa-7751-4342-b54d-36886c8d4b68"/>
+      <rowType typeId="a4f9f726-e9f4-485e-86b1-4ac2804ef52f" valueTypeId="32981ec8-c032-4002-a77b-c51ff3953c00"/>
+    </producedTypes>
+    <name>ТочкиКонтактаИмпорта</name>
+    <synonym>
+      <key>ru</key>
+      <value>Точки контакта импорта</value>
+    </synonym>
+    <standardAttributes>
+      <dataHistory>Use</dataHistory>
+      <name>LineNumber</name>
+      <fillValue xsi:type="core:UndefinedValue"/>
+      <fullTextSearch>Use</fullTextSearch>
+      <minValue xsi:type="core:UndefinedValue"/>
+      <maxValue xsi:type="core:UndefinedValue"/>
+    </standardAttributes>
+    <attributes uuid="493a51d7-b094-4fa8-9cb1-911c0af0e51f">
+      <name>ВнешнийИдентификатор</name>
+      <synonym>
+        <key>ru</key>
+        <value>Внешний идентификатор</value>
+      </synonym>
+      <type>
+        <types>String</types>
+        <stringQualifiers>
+          <length>200</length>
+        </stringQualifiers>
+      </type>
+      <minValue xsi:type="core:UndefinedValue"/>
+      <maxValue xsi:type="core:UndefinedValue"/>
+      <dataHistory>Use</dataHistory>
+      <fullTextSearch>Use</fullTextSearch>
+    </attributes>
+    <attributes uuid="fd4e6a44-a727-40f4-b34f-fdbf20f771e9">
+      <name>ИмяТочки</name>
+      <synonym>
+        <key>ru</key>
+        <value>Имя точки</value>
+      </synonym>
+      <type>
+        <types>String</types>
+        <stringQualifiers>
+          <length>150</length>
+        </stringQualifiers>
+      </type>
+      <minValue xsi:type="core:UndefinedValue"/>
+      <maxValue xsi:type="core:UndefinedValue"/>
+      <dataHistory>Use</dataHistory>
+      <fullTextSearch>Use</fullTextSearch>
+    </attributes>
+    <attributes uuid="8a54af6f-72c9-4789-9eb2-23c021253cd7">
+      <name>Комментарий</name>
+      <synonym>
+        <key>ru</key>
+        <value>Комментарий</value>
+      </synonym>
+      <type>
+        <types>String</types>
+        <stringQualifiers>
+          <length>256</length>
+        </stringQualifiers>
+      </type>
+      <minValue xsi:type="core:UndefinedValue"/>
+      <maxValue xsi:type="core:UndefinedValue"/>
+      <dataHistory>Use</dataHistory>
+      <fullTextSearch>Use</fullTextSearch>
+    </attributes>
+    <attributes uuid="818fad85-a3d3-475c-98f0-108a7f6b548d">
+      <name>РодительскийКанал</name>
+      <synonym>
+        <key>ru</key>
+        <value>Родительский канал</value>
+      </synonym>
+      <type>
+        <types>CatalogRef.Каналы</types>
+      </type>
+      <minValue xsi:type="core:UndefinedValue"/>
+      <maxValue xsi:type="core:UndefinedValue"/>
+      <dataHistory>Use</dataHistory>
+      <fullTextSearch>Use</fullTextSearch>
+    </attributes>
+    <lineNumberLength>9</lineNumberLength>
+  </tabularSections>
   <forms uuid="d8d307f2-ff69-419f-a995-476a093e7a1e">
     <name>ФормаЭлемента</name>
     <synonym>

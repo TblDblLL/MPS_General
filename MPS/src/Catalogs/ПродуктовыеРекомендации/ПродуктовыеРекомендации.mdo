@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<mdclass:Catalog xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="11668961-6b30-4479-8f67-209255fe6dc3">
+<mdclass:Catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="11668961-6b30-4479-8f67-209255fe6dc3">
   <producedTypes>
     <objectType typeId="dbd33b8d-4b9e-4972-a5f2-580e74a83bdb" valueTypeId="338f74b6-ce50-4b49-b221-8cce918b2281"/>
     <refType typeId="93a472a5-32e9-45de-b4f9-659747f74b6b" valueTypeId="1a7393f0-4917-425b-9f0f-1e80a033f38a"/>
@@ -22,12 +22,129 @@
   <levelCount>2</levelCount>
   <foldersOnTop>true</foldersOnTop>
   <codeLength>9</codeLength>
-  <descriptionLength>25</descriptionLength>
+  <descriptionLength>100</descriptionLength>
   <codeType>String</codeType>
   <codeAllowedLength>Variable</codeAllowedLength>
   <checkUnique>true</checkUnique>
   <autonumbering>true</autonumbering>
   <defaultPresentation>AsDescription</defaultPresentation>
+  <predefined>
+    <items id="ed7cd9c3-b007-5db9-8607-a3783b121714">
+      <name>ПопулярныеПродукты</name>
+      <description>Популярные продукты</description>
+      <code xsi:type="core:StringValue">
+        <value>000000001</value>
+      </code>
+    </items>
+    <items id="eed9434d-e394-53af-a814-89246a96d852">
+      <name>ПопулярныеПродуктыПоКатегориям</name>
+      <description>Популярные продукты по категориям</description>
+      <code xsi:type="core:StringValue">
+        <value>000000002</value>
+      </code>
+    </items>
+    <items id="51085105-5a6b-5d9d-81cd-44c12c99fa7d">
+      <name>ПопулярныеВКатегорияхПоследнейСессии</name>
+      <description>Популярные продукты в просмотренных категориях в последней сессии</description>
+      <code xsi:type="core:StringValue">
+        <value>000000003</value>
+      </code>
+    </items>
+    <items id="0226d55e-e57a-5723-b568-841a272e72a8">
+      <name>ПохожиеПродукты</name>
+      <description>Похожие продукты</description>
+      <code xsi:type="core:StringValue">
+        <value>000000004</value>
+      </code>
+    </items>
+    <items id="355005a5-9df2-5e3c-b635-2280ee694e8b">
+      <name>СоответствиеКатегорий</name>
+      <description>Соответствие категорий</description>
+      <code xsi:type="core:StringValue">
+        <value>000000005</value>
+      </code>
+    </items>
+    <items id="49e3267d-ff3c-5fe2-a33e-e9465ed997bf">
+      <name>ПоследниеПросмотренныеПродукты</name>
+      <description>Последние просмотренные продукты</description>
+      <code xsi:type="core:StringValue">
+        <value>000000006</value>
+      </code>
+    </items>
+    <items id="4ac4efc7-97dd-5ad5-8428-8eb00d66fac2">
+      <name>ФиксированныйСписок</name>
+      <description>Фиксированный список</description>
+      <code xsi:type="core:StringValue">
+        <value>000000007</value>
+      </code>
+    </items>
+  </predefined>
   <editType>InDialog</editType>
   <choiceMode>BothWays</choiceMode>
+  <tabularSections uuid="ee8a06e0-124c-44a5-8c6a-b029639a6cd1">
+    <producedTypes>
+      <objectType typeId="f070bd58-b712-40a4-bf1e-25134e6813ff" valueTypeId="8985894a-999a-4f9a-8130-c525ae092a6b"/>
+      <rowType typeId="3d972ddf-499e-4570-ac4d-4d5ac39d8bcb" valueTypeId="d0773c21-0f27-4143-936a-1e79a25899b9"/>
+    </producedTypes>
+    <name>СоответствияКатегорий</name>
+    <synonym>
+      <key>ru</key>
+      <value>Соответствия категорий</value>
+    </synonym>
+    <standardAttributes>
+      <dataHistory>Use</dataHistory>
+      <name>LineNumber</name>
+      <fillValue xsi:type="core:UndefinedValue"/>
+      <fullTextSearch>Use</fullTextSearch>
+      <minValue xsi:type="core:UndefinedValue"/>
+      <maxValue xsi:type="core:UndefinedValue"/>
+    </standardAttributes>
+    <attributes uuid="c75af704-b1a0-4eee-869b-6c83debb010d">
+      <name>ИсходнаяКатегория</name>
+      <synonym>
+        <key>ru</key>
+        <value>Исходная категория</value>
+      </synonym>
+      <type>
+        <types>CatalogRef.ТоварныеКатегории</types>
+      </type>
+      <minValue xsi:type="core:UndefinedValue"/>
+      <maxValue xsi:type="core:UndefinedValue"/>
+      <dataHistory>Use</dataHistory>
+      <fullTextSearch>Use</fullTextSearch>
+    </attributes>
+    <attributes uuid="187a8b16-b625-4e32-8e01-dc5f74c2fb0c">
+      <name>ЦелеваяКатегория</name>
+      <synonym>
+        <key>ru</key>
+        <value>Целевая категория</value>
+      </synonym>
+      <type>
+        <types>CatalogRef.ТоварныеКатегории</types>
+      </type>
+      <minValue xsi:type="core:UndefinedValue"/>
+      <maxValue xsi:type="core:UndefinedValue"/>
+      <dataHistory>Use</dataHistory>
+      <fullTextSearch>Use</fullTextSearch>
+    </attributes>
+    <attributes uuid="01fc7db3-502a-4ce0-8e61-a00054420212">
+      <name>Лимит</name>
+      <synonym>
+        <key>ru</key>
+        <value>Лимит</value>
+      </synonym>
+      <type>
+        <types>Number</types>
+        <numberQualifiers>
+          <precision>5</precision>
+          <nonNegative>true</nonNegative>
+        </numberQualifiers>
+      </type>
+      <minValue xsi:type="core:UndefinedValue"/>
+      <maxValue xsi:type="core:UndefinedValue"/>
+      <dataHistory>Use</dataHistory>
+      <fullTextSearch>Use</fullTextSearch>
+    </attributes>
+    <lineNumberLength>9</lineNumberLength>
+  </tabularSections>
 </mdclass:Catalog>

@@ -14,6 +14,7 @@
     <types>CatalogObject.АвтоматическиеРассылки</types>
     <types>CatalogObject.СообщенияНаСайт</types>
     <types>CatalogObject.ПрограммыАкций</types>
+    <types>CatalogObject.МассовыеРассылки</types>
     <types>CatalogObject.СообщенияВПриложение</types>
     <types>CatalogObject.ПродуктовыеРекомендации</types>
     <types>CatalogObject.Виджеты</types>

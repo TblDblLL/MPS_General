@@ -425,6 +425,47 @@
     <fullTextSearch>Use</fullTextSearch>
     <dataHistory>Use</dataHistory>
   </attributes>
+  <attributes uuid="69e82841-18fd-4002-b1bb-d16a3d4fa3af">
+    <name>ВнешнийИдентификаторПрофиля</name>
+    <synonym>
+      <key>ru</key>
+      <value>Внешний идентификатор профиля</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>15</precision>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:NumberValue">
+      <value>0</value>
+    </fillValue>
+    <indexing>Index</indexing>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <attributes uuid="7feb66f0-88b7-47fc-a7b1-0e89e5e37cae">
+    <name>ВнешнийИдентификаторКарты</name>
+    <synonym>
+      <key>ru</key>
+      <value>Внешний идентификатор карты</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>15</precision>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:NumberValue">
+      <value>0</value>
+    </fillValue>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
   <tabularSections uuid="a78b3f82-bd68-4398-a0f8-877b14d90e82">
     <producedTypes>
       <objectType typeId="ec4cf097-5b2e-4cb6-a878-7e094e26ef19" valueTypeId="42d0b66c-338f-4834-af3b-5d1d2364b37a"/>

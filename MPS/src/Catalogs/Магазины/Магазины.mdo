@@ -22,7 +22,7 @@
   <levelCount>2</levelCount>
   <foldersOnTop>true</foldersOnTop>
   <codeLength>9</codeLength>
-  <descriptionLength>25</descriptionLength>
+  <descriptionLength>60</descriptionLength>
   <codeType>String</codeType>
   <codeAllowedLength>Variable</codeAllowedLength>
   <checkUnique>true</checkUnique>
@@ -45,4 +45,109 @@
     <fullTextSearch>Use</fullTextSearch>
     <dataHistory>Use</dataHistory>
   </attributes>
+  <attributes uuid="d10716ec-7fcc-4539-9247-8bb071de080c">
+    <name>КодСинхронизацииБК</name>
+    <synonym>
+      <key>ru</key>
+      <value>Код синхронизации БК</value>
+    </synonym>
+    <comment>Код торговой точки из Розницы без префикса OFF_storage_.</comment>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>100</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:StringValue"/>
+    <indexing>Index</indexing>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <tabularSections uuid="9f1fe82c-5208-4dc6-89bb-975b0743cd2b">
+    <producedTypes>
+      <objectType typeId="39aa9228-7dde-487c-96c0-8555d4ec4e7c" valueTypeId="ed465dc1-8413-4777-b585-de153e34a621"/>
+      <rowType typeId="ad2b2cb3-b511-4caf-a2c6-1e2784d5a667" valueTypeId="e82e4c80-5f7b-4748-b739-74baa7ea3e19"/>
+    </producedTypes>
+    <name>ТочкиКонтактаИмпорта</name>
+    <synonym>
+      <key>ru</key>
+      <value>Точки контакта импорта</value>
+    </synonym>
+    <standardAttributes>
+      <dataHistory>Use</dataHistory>
+      <name>LineNumber</name>
+      <fillValue xsi:type="core:UndefinedValue"/>
+      <fullTextSearch>Use</fullTextSearch>
+      <minValue xsi:type="core:UndefinedValue"/>
+      <maxValue xsi:type="core:UndefinedValue"/>
+    </standardAttributes>
+    <attributes uuid="d02776f2-6196-422a-a4f2-cc74bd9b71c7">
+      <name>ВнешнийИдентификатор</name>
+      <synonym>
+        <key>ru</key>
+        <value>Внешний идентификатор</value>
+      </synonym>
+      <type>
+        <types>String</types>
+        <stringQualifiers>
+          <length>200</length>
+        </stringQualifiers>
+      </type>
+      <minValue xsi:type="core:UndefinedValue"/>
+      <maxValue xsi:type="core:UndefinedValue"/>
+      <dataHistory>Use</dataHistory>
+      <fullTextSearch>Use</fullTextSearch>
+    </attributes>
+    <attributes uuid="c9e8900a-6546-4d7c-8600-12d11dae25e4">
+      <name>ИмяТочки</name>
+      <synonym>
+        <key>ru</key>
+        <value>Имя точки</value>
+      </synonym>
+      <type>
+        <types>String</types>
+        <stringQualifiers>
+          <length>150</length>
+        </stringQualifiers>
+      </type>
+      <minValue xsi:type="core:UndefinedValue"/>
+      <maxValue xsi:type="core:UndefinedValue"/>
+      <dataHistory>Use</dataHistory>
+      <fullTextSearch>Use</fullTextSearch>
+    </attributes>
+    <attributes uuid="041bbbe8-e92d-4be1-8e39-45acdb46bf89">
+      <name>Комментарий</name>
+      <synonym>
+        <key>ru</key>
+        <value>Комментарий</value>
+      </synonym>
+      <type>
+        <types>String</types>
+        <stringQualifiers>
+          <length>256</length>
+        </stringQualifiers>
+      </type>
+      <minValue xsi:type="core:UndefinedValue"/>
+      <maxValue xsi:type="core:UndefinedValue"/>
+      <dataHistory>Use</dataHistory>
+      <fullTextSearch>Use</fullTextSearch>
+    </attributes>
+    <attributes uuid="1defa9ca-0ae5-4d34-89ee-84f232cf620c">
+      <name>РодительскийКанал</name>
+      <synonym>
+        <key>ru</key>
+        <value>Родительский канал</value>
+      </synonym>
+      <type>
+        <types>CatalogRef.Каналы</types>
+      </type>
+      <minValue xsi:type="core:UndefinedValue"/>
+      <maxValue xsi:type="core:UndefinedValue"/>
+      <dataHistory>Use</dataHistory>
+      <fullTextSearch>Use</fullTextSearch>
+    </attributes>
+    <lineNumberLength>9</lineNumberLength>
+  </tabularSections>
 </mdclass:Catalog>

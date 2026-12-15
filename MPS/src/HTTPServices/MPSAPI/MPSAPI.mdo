@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:HTTPService xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="8bc0230c-4e19-48a4-8dbf-6a75ce2c9130">
+  <name>MPSAPI</name>
+  <synonym>
+    <key>ru</key>
+    <value>MPSAPI</value>
+  </synonym>
+  <rootURL>mps-api</rootURL>
+  <sessionMaxAge>20</sessionMaxAge>
+  <urlTemplates uuid="e1cdada6-18fb-47a4-b6df-01ae85f68236">
+    <name>Sync</name>
+    <synonym>
+      <key>ru</key>
+      <value>Sync</value>
+    </synonym>
+    <template>/v3/operations/sync</template>
+    <methods uuid="9443ca65-cff3-4d76-90a8-4fcb8894f855">
+      <name>Post</name>
+      <synonym>
+        <key>ru</key>
+        <value>Post</value>
+      </synonym>
+      <httpMethod>POST</httpMethod>
+      <handler>ВыполнитьСинхронно</handler>
+    </methods>
+  </urlTemplates>
+  <urlTemplates uuid="c5c54992-31fd-4d37-be8d-a4d16b042aeb">
+    <name>Bulk</name>
+    <synonym>
+      <key>ru</key>
+      <value>Bulk</value>
+    </synonym>
+    <template>/v3/operations/bulk</template>
+    <methods uuid="476fbfcb-cdd5-4462-a368-92ab52161d6e">
+      <name>Post</name>
+      <synonym>
+        <key>ru</key>
+        <value>Post</value>
+      </synonym>
+      <httpMethod>POST</httpMethod>
+      <handler>ВыполнитьПакетно</handler>
+    </methods>
+  </urlTemplates>
+</mdclass:HTTPService>

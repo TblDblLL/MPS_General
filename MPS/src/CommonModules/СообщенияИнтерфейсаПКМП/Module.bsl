@@ -25,13 +25,13 @@
 
 Функция Шаблон_simple_html(ПараметрыШаблона) Экспорт
     Результат = "";
-    Результат = Результат + "<div id=""popmechanic-form"">" + Символы.ПС +
+    Результат = Результат + "<div id=""mps-processing-form"">" + Символы.ПС +
     "    ";
     Если ПараметрыШаблона.showurl <> 0 Тогда
         Результат = Результат + "" + Символы.ПС +
-        "    <a class=""popmechanic-link"" href=""";
+        "    <a class=""mps-processing-link"" href=""";
         Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "url", Ложь);
-        Результат = Результат + """ target=""_blank"" data-popmechanic-submit>" + Символы.ПС +
+        Результат = Результат + """ target=""_blank"" data-mps-processing-submit>" + Символы.ПС +
         "    ";
     КонецЕсли;
     Результат = Результат + "" + Символы.ПС +
@@ -44,14 +44,14 @@
     КонецЕсли;
     Результат = Результат + "" + Символы.ПС +
     "    " + Символы.ПС +
-    "    <div class=""popmechanic-close"" data-popmechanic-close>&times;</div>" + Символы.ПС +
+    "    <div class=""mps-processing-close"" data-mps-processing-close>&times;</div>" + Символы.ПС +
     "</div>";
     Возврат Результат;
 КонецФункции
 
 Функция Шаблон_simple_css(ПараметрыШаблона) Экспорт
     Результат = "";
-    Результат = Результат + "#popmechanic-form {" + Символы.ПС +
+    Результат = Результат + "#mps-processing-form {" + Символы.ПС +
     "    width: ";
     Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "width", Истина);
     Результат = Результат + "px;" + Символы.ПС +
@@ -61,7 +61,7 @@
     Если ПараметрыШаблона.showtransform <> 0 Тогда
         Результат = Результат + "" + Символы.ПС +
         "" + Символы.ПС +
-        "#popmechanic-form:hover {" + Символы.ПС +
+        "#mps-processing-form:hover {" + Символы.ПС +
         "      -webkit-transform: scale(1.03);" + Символы.ПС +
         "  -ms-transform: scale(1.03);" + Символы.ПС +
         "  transform: scale(1.03);" + Символы.ПС +
@@ -70,10 +70,10 @@
     КонецЕсли;
     Результат = Результат + "" + Символы.ПС +
     "" + Символы.ПС +
-    "#popmechanic-form .popmechanic-link {" + Символы.ПС +
+    "#mps-processing-form .mps-processing-link {" + Символы.ПС +
     "    display: block;" + Символы.ПС +
     "}" + Символы.ПС +
-    "#popmechanic-form img {" + Символы.ПС +
+    "#mps-processing-form img {" + Символы.ПС +
     "    display: block;" + Символы.ПС +
     "    width: ";
     Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "width", Истина);
@@ -91,7 +91,7 @@
     "}" + Символы.ПС +
     "" + Символы.ПС +
     "" + Символы.ПС +
-    "#popmechanic-form .popmechanic-close {" + Символы.ПС +
+    "#mps-processing-form .mps-processing-close {" + Символы.ПС +
     "    font-size: ";
     Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "cl_size", Истина);
     Результат = Результат + "px;" + Символы.ПС +
@@ -110,13 +110,13 @@
     Результат = Результат + ";" + Символы.ПС +
     "}" + Символы.ПС +
     "" + Символы.ПС +
-    ".popmechanic-mobile #popmechanic-form {" + Символы.ПС +
+    ".mps-processing-mobile #mps-processing-form {" + Символы.ПС +
     "    width: ";
     Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "width_mobile", Истина);
     Результат = Результат + "px;" + Символы.ПС +
     "    " + Символы.ПС +
     "}" + Символы.ПС +
-    ".popmechanic-mobile #popmechanic-form img {" + Символы.ПС +
+    ".mps-processing-mobile #mps-processing-form img {" + Символы.ПС +
     "    width: ";
     Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "width_mobile", Истина);
     Результат = Результат + "px;" + Символы.ПС +
@@ -134,13 +134,13 @@
 
 Функция Шаблон_full_html(ПараметрыШаблона) Экспорт
     Результат = "";
-    Результат = Результат + "<div class=""popmechanic-reset""" + Символы.ПС +
-    "		 id=""popmechanic-form"">" + Символы.ПС +
-    "	<div class=""popmechanic-main"">" + Символы.ПС +
+    Результат = Результат + "<div class=""mps-processing-reset""" + Символы.ПС +
+    "		 id=""mps-processing-form"">" + Символы.ПС +
+    "	<div class=""mps-processing-main"">" + Символы.ПС +
     "" + Символы.ПС +
     "		";
     Если ПараметрыШаблона.show_img_top <> 0 Или ПараметрыШаблона.show_img_mobile <> 0 Тогда
-        Результат = Результат + "<div class=""popmechanic-image"">";
+        Результат = Результат + "<div class=""mps-processing-image"">";
         Если ПараметрыШаблона.show_img_top <> 0 Тогда
             Результат = Результат + "<img src=""" + ЗначениеШаблона(ПараметрыШаблона, "img_top", Ложь) + """ alt="""" />";
         КонецЕсли;
@@ -148,13 +148,13 @@
     КонецЕсли;
     Результат = Результат + "" + Символы.ПС +
     "" + Символы.ПС +
-    "		<div class=""popmechanic-content"">" + Символы.ПС +
+    "		<div class=""mps-processing-content"">" + Символы.ПС +
     "" + Символы.ПС +
     "			<div class=""text-wrapper"">" + Символы.ПС +
     "				";
     Если ПараметрыШаблона.show_sub_title <> 0 Тогда
         Результат = Результат + "" + Символы.ПС +
-        "				<div class=""popmechanic-sub-title"">" + Символы.ПС +
+        "				<div class=""mps-processing-sub-title"">" + Символы.ПС +
         "					";
         Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "sub_title_text", Ложь);
         Результат = Результат + "" + Символы.ПС +
@@ -166,7 +166,7 @@
     "				";
     Если ПараметрыШаблона.show_title <> 0 Тогда
         Результат = Результат + "" + Символы.ПС +
-        "				<div class=""popmechanic-title"">" + Символы.ПС +
+        "				<div class=""mps-processing-title"">" + Символы.ПС +
         "					";
         Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "title_text_pre_bold", Ложь);
         Результат = Результат + "" + Символы.ПС +
@@ -192,8 +192,8 @@
             Результат = Результат + "" + Символы.ПС +
             "			<button type=""button""" + Символы.ПС +
             "							name=""button""" + Символы.ПС +
-            "							class=""popmechanic-button""" + Символы.ПС +
-            "							data-popmechanic-close>" + Символы.ПС +
+            "							class=""mps-processing-button""" + Символы.ПС +
+            "							data-mps-processing-close>" + Символы.ПС +
             "				";
             Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "btn_text", Ложь);
             Результат = Результат + "" + Символы.ПС +
@@ -209,8 +209,8 @@
             Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "link_url", Ложь);
             Результат = Результат + """" + Символы.ПС +
             "				 target=""_blank""" + Символы.ПС +
-            "				 class=""popmechanic-button""" + Символы.ПС +
-            "				 data-popmechanic-link>" + Символы.ПС +
+            "				 class=""mps-processing-button""" + Символы.ПС +
+            "				 data-mps-processing-link>" + Символы.ПС +
             "				";
             Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "btn_text", Ложь);
             Результат = Результат + "" + Символы.ПС +
@@ -224,8 +224,8 @@
             Результат = Результат + "" + Символы.ПС +
             "			<button type=""button""" + Символы.ПС +
             "							name=""button""" + Символы.ПС +
-            "							class=""popmechanic-button popmechanic-form-open""" + Символы.ПС +
-            "							data-popmechanic-close>" + Символы.ПС +
+            "							class=""mps-processing-button mps-processing-form-open""" + Символы.ПС +
+            "							data-mps-processing-close>" + Символы.ПС +
             "				";
             Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "btn_text", Ложь);
             Результат = Результат + "" + Символы.ПС +
@@ -240,8 +240,8 @@
     "		</div>" + Символы.ПС +
     "	</div>" + Символы.ПС +
     "" + Символы.ПС +
-    "	<div class=""popmechanic-close""" + Символы.ПС +
-    "			 data-popmechanic-close>&times;</div>" + Символы.ПС +
+    "	<div class=""mps-processing-close""" + Символы.ПС +
+    "			 data-mps-processing-close>&times;</div>" + Символы.ПС +
     "</div>";
     Возврат Результат;
 КонецФункции
@@ -251,10 +251,10 @@
 
     Результат = Результат + "" + Символы.ПС +
     "" + Символы.ПС +
-    "#popmechanic-form * {" + Символы.ПС +
+    "#mps-processing-form * {" + Символы.ПС +
     "  box-sizing: border-box;" + Символы.ПС +
     "}" + Символы.ПС +
-    "#popmechanic-form {" + Символы.ПС +
+    "#mps-processing-form {" + Символы.ПС +
     "  width: 100%;" + Символы.ПС +
     "  height: ";
     Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "form_height", Истина);
@@ -285,7 +285,7 @@
     Результат = Результат + "font-family:" + ЗначениеШаблона(ПараметрыШаблона, "form_font", Истина) + ";";
     Результат = Результат + "" + Символы.ПС +
     "}" + Символы.ПС +
-    "#popmechanic-form::before {" + Символы.ПС +
+    "#mps-processing-form::before {" + Символы.ПС +
     "  content: """";" + Символы.ПС +
     "  display: block;" + Символы.ПС +
     "  width: 100%;" + Символы.ПС +
@@ -316,7 +316,7 @@
     КонецЕсли;
     Результат = Результат + "" + Символы.ПС +
     "  }" + Символы.ПС +
-    "#popmechanic-form .popmechanic-content {" + Символы.ПС +
+    "#mps-processing-form .mps-processing-content {" + Символы.ПС +
     "  text-align: center;" + Символы.ПС +
     "  position: relative;" + Символы.ПС +
     "  display: flex;" + Символы.ПС +
@@ -327,20 +327,20 @@
     Результат = Результат + "px;" + Символы.ПС +
     "  z-index: 2;" + Символы.ПС +
     "}" + Символы.ПС +
-    ".popmechanic-desktop #popmechanic-form {" + Символы.ПС +
+    ".mps-processing-desktop #mps-processing-form {" + Символы.ПС +
     "  text-align: center;" + Символы.ПС +
     "}" + Символы.ПС +
-    ".popmechanic-desktop #popmechanic-form .popmechanic-main {" + Символы.ПС +
+    ".mps-processing-desktop #mps-processing-form .mps-processing-main {" + Символы.ПС +
     "  display: inline-block;" + Символы.ПС +
     "  position: relative;" + Символы.ПС +
     "}" + Символы.ПС +
-    "#popmechanic-form .text-wrapper {" + Символы.ПС +
+    "#mps-processing-form .text-wrapper {" + Символы.ПС +
     "  display: flex;" + Символы.ПС +
     "  flex-direction: column;" + Символы.ПС +
     "  align-items: center;" + Символы.ПС +
     "  margin-right: 40px;" + Символы.ПС +
     "}" + Символы.ПС +
-    "#popmechanic-form .popmechanic-image {" + Символы.ПС +
+    "#mps-processing-form .mps-processing-image {" + Символы.ПС +
     "  display: block;" + Символы.ПС +
     "  position: absolute;" + Символы.ПС +
     "  top: ";
@@ -358,11 +358,11 @@
     Результат = Результат + "px;" + Символы.ПС +
     "  z-index: 2;" + Символы.ПС +
     "}" + Символы.ПС +
-    "#popmechanic-form .popmechanic-image img {" + Символы.ПС +
+    "#mps-processing-form .mps-processing-image img {" + Символы.ПС +
     "  max-width: 100%;" + Символы.ПС +
     "  width: 100%;" + Символы.ПС +
     "}" + Символы.ПС +
-    "#popmechanic-form .popmechanic-close {" + Символы.ПС +
+    "#mps-processing-form .mps-processing-close {" + Символы.ПС +
     "  color: ";
     Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "close_color", Истина);
     Результат = Результат + ";" + Символы.ПС +
@@ -379,13 +379,13 @@
     "  font-size: 35px;" + Символы.ПС +
     "  z-index: 2;" + Символы.ПС +
     "}" + Символы.ПС +
-    "#popmechanic-form .popmechanic-close:hover {" + Символы.ПС +
+    "#mps-processing-form .mps-processing-close:hover {" + Символы.ПС +
     "  color: ";
     Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "close_color2", Истина);
     Результат = Результат + ";" + Символы.ПС +
     "  cursor: pointer;" + Символы.ПС +
     "}" + Символы.ПС +
-    "#popmechanic-form .popmechanic-sub-title {" + Символы.ПС +
+    "#mps-processing-form .mps-processing-sub-title {" + Символы.ПС +
     "  font-size: ";
     Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "sub_title_fontsize", Истина);
     Результат = Результат + "px;" + Символы.ПС +
@@ -395,7 +395,7 @@
     Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "sub_title_color", Истина);
     Результат = Результат + ";" + Символы.ПС +
     "}" + Символы.ПС +
-    "#popmechanic-form .popmechanic-title {" + Символы.ПС +
+    "#mps-processing-form .mps-processing-title {" + Символы.ПС +
     "  font-size: ";
     Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "title_fontsize", Истина);
     Результат = Результат + "px;" + Символы.ПС +
@@ -405,13 +405,13 @@
     Результат = Результат + ";" + Символы.ПС +
     "  font-weight: 300;" + Символы.ПС +
     "}" + Символы.ПС +
-    "#popmechanic-form .popmechanic-title span {" + Символы.ПС +
+    "#mps-processing-form .mps-processing-title span {" + Символы.ПС +
     "  font-size: ";
     Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "title_bold_fontsize", Истина);
     Результат = Результат + "px;" + Символы.ПС +
     "  font-weight: 300;" + Символы.ПС +
     "}" + Символы.ПС +
-    "#popmechanic-form .popmechanic-button {" + Символы.ПС +
+    "#mps-processing-form .mps-processing-button {" + Символы.ПС +
     "  display: block;" + Символы.ПС +
     "  width: ";
     Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "btn_width", Истина);
@@ -443,7 +443,7 @@
     "  -webkit-transition: all 0.3s;" + Символы.ПС +
     "  transition: all 0.3s;" + Символы.ПС +
     "}" + Символы.ПС +
-    "#popmechanic-form .popmechanic-button:hover {" + Символы.ПС +
+    "#mps-processing-form .mps-processing-button:hover {" + Символы.ПС +
     "  color: ";
     Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "btn_hover_color", Истина);
     Результат = Результат + ";" + Символы.ПС +
@@ -451,13 +451,13 @@
     Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "btn_bg_hover_color", Истина);
     Результат = Результат + ";" + Символы.ПС +
     "}" + Символы.ПС +
-    "#popmechanic-form .close-button {" + Символы.ПС +
+    "#mps-processing-form .close-button {" + Символы.ПС +
     "  display: inline-block;" + Символы.ПС +
     "  font-weight: 300;" + Символы.ПС +
     "  position: relative;" + Символы.ПС +
     "  cursor: pointer;" + Символы.ПС +
     "}" + Символы.ПС +
-    "#popmechanic-form .close-button::after {" + Символы.ПС +
+    "#mps-processing-form .close-button::after {" + Символы.ПС +
     "  content: """";" + Символы.ПС +
     "  display: block;" + Символы.ПС +
     "  width: 100%;" + Символы.ПС +
@@ -468,23 +468,23 @@
     "}" + Символы.ПС +
     "" + Символы.ПС +
     "/* MOBILE */" + Символы.ПС +
-    ".popmechanic-mobile #popmechanic-form .popmechanic-main," + Символы.ПС +
-    ".popmechanic-tablet #popmechanic-form .popmechanic-main {" + Символы.ПС +
+    ".mps-processing-mobile #mps-processing-form .mps-processing-main," + Символы.ПС +
+    ".mps-processing-tablet #mps-processing-form .mps-processing-main {" + Символы.ПС +
     "  display: flex;" + Символы.ПС +
     "  flex-direction: column;" + Символы.ПС +
     "  align-items: center;" + Символы.ПС +
     "}" + Символы.ПС +
-    ".popmechanic-mobile #popmechanic-form .popmechanic-content," + Символы.ПС +
-    ".popmechanic-tablet #popmechanic-form .popmechanic-content {" + Символы.ПС +
+    ".mps-processing-mobile #mps-processing-form .mps-processing-content," + Символы.ПС +
+    ".mps-processing-tablet #mps-processing-form .mps-processing-content {" + Символы.ПС +
     "  padding-left: 11px;" + Символы.ПС +
     "  flex-direction: column;" + Символы.ПС +
     "}" + Символы.ПС +
-    ".popmechanic-mobile #popmechanic-form .text-wrapper," + Символы.ПС +
-    ".popmechanic-tablet #popmechanic-form .text-wrapper {" + Символы.ПС +
+    ".mps-processing-mobile #mps-processing-form .text-wrapper," + Символы.ПС +
+    ".mps-processing-tablet #mps-processing-form .text-wrapper {" + Символы.ПС +
     "  margin-right: 0;" + Символы.ПС +
     "}" + Символы.ПС +
-    ".popmechanic-mobile #popmechanic-form," + Символы.ПС +
-    ".popmechanic-tablet #popmechanic-form {" + Символы.ПС +
+    ".mps-processing-mobile #mps-processing-form," + Символы.ПС +
+    ".mps-processing-tablet #mps-processing-form {" + Символы.ПС +
     "  width: ";
     Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "form_width_mob", Истина);
     Результат = Результат + "px;" + Символы.ПС +
@@ -507,8 +507,8 @@
     Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "pad_right_mob", Истина);
     Результат = Результат + "px;" + Символы.ПС +
     "}" + Символы.ПС +
-    ".popmechanic-mobile #popmechanic-form .popmechanic-image," + Символы.ПС +
-    ".popmechanic-tablet #popmechanic-form .popmechanic-image {" + Символы.ПС +
+    ".mps-processing-mobile #mps-processing-form .mps-processing-image," + Символы.ПС +
+    ".mps-processing-tablet #mps-processing-form .mps-processing-image {" + Символы.ПС +
     "  top: ";
     Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "img_top_top_mob", Истина);
     Результат = Результат + "px;" + Символы.ПС +
@@ -531,19 +531,19 @@
     КонецЕсли;
     Результат = Результат + "" + Символы.ПС +
     "}" + Символы.ПС +
-    ".popmechanic-mobile #popmechanic-form .popmechanic-image img," + Символы.ПС +
-    ".popmechanic-tablet #popmechanic-form .popmechanic-image img {" + Символы.ПС +
+    ".mps-processing-mobile #mps-processing-form .mps-processing-image img," + Символы.ПС +
+    ".mps-processing-tablet #mps-processing-form .mps-processing-image img {" + Символы.ПС +
     "  display:none;" + Символы.ПС +
     "}" + Символы.ПС +
-    ".popmechanic-mobile #popmechanic-form .popmechanic-sub-title," + Символы.ПС +
-    ".popmechanic-tablet #popmechanic-form .popmechanic-sub-title {" + Символы.ПС +
+    ".mps-processing-mobile #mps-processing-form .mps-processing-sub-title," + Символы.ПС +
+    ".mps-processing-tablet #mps-processing-form .mps-processing-sub-title {" + Символы.ПС +
     "  font-size: ";
     Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "sub_title_fontsize_mob", Истина);
     Результат = Результат + "px;" + Символы.ПС +
     "  margin-bottom: 0px;" + Символы.ПС +
     "}" + Символы.ПС +
-    ".popmechanic-mobile #popmechanic-form .popmechanic-title," + Символы.ПС +
-    ".popmechanic-tablet #popmechanic-form .popmechanic-title {" + Символы.ПС +
+    ".mps-processing-mobile #mps-processing-form .mps-processing-title," + Символы.ПС +
+    ".mps-processing-tablet #mps-processing-form .mps-processing-title {" + Символы.ПС +
     "  font-size: ";
     Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "title_fontsize_mob", Истина);
     Результат = Результат + "px;" + Символы.ПС +
@@ -551,14 +551,14 @@
     "  align-self: center;" + Символы.ПС +
     "  margin-bottom: 5px;" + Символы.ПС +
     "}" + Символы.ПС +
-    ".popmechanic-mobile #popmechanic-form .popmechanic-title span," + Символы.ПС +
-    ".popmechanic-tablet #popmechanic-form .popmechanic-title span {" + Символы.ПС +
+    ".mps-processing-mobile #mps-processing-form .mps-processing-title span," + Символы.ПС +
+    ".mps-processing-tablet #mps-processing-form .mps-processing-title span {" + Символы.ПС +
     "  font-size: ";
     Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "title_bold_fontsize_mob", Истина);
     Результат = Результат + "px;" + Символы.ПС +
     "}" + Символы.ПС +
-    ".popmechanic-mobile #popmechanic-form .popmechanic-button," + Символы.ПС +
-    ".popmechanic-tablet #popmechanic-form .popmechanic-button {" + Символы.ПС +
+    ".mps-processing-mobile #mps-processing-form .mps-processing-button," + Символы.ПС +
+    ".mps-processing-tablet #mps-processing-form .mps-processing-button {" + Символы.ПС +
     "  width: ";
     Результат = Результат + ЗначениеШаблона(ПараметрыШаблона, "btn_width_mob", Истина);
     Результат = Результат + "px;" + Символы.ПС +
@@ -573,31 +573,31 @@
     Результат = Результат + "px;" + Символы.ПС +
     "  margin-bottom: 32px;" + Символы.ПС +
     "}" + Символы.ПС +
-    ".popmechanic-mobile #popmechanic-form .close-button::after," + Символы.ПС +
-    ".popmechanic-tablet #popmechanic-form .close-button::after {" + Символы.ПС +
+    ".mps-processing-mobile #mps-processing-form .close-button::after," + Символы.ПС +
+    ".mps-processing-tablet #mps-processing-form .close-button::after {" + Символы.ПС +
     "  height: 1px;" + Символы.ПС +
     "}" + Символы.ПС +
-    ".popmechanic-mobile #popmechanic-form .popmechanic-close {" + Символы.ПС +
+    ".mps-processing-mobile #mps-processing-form .mps-processing-close {" + Символы.ПС +
     "  right: 2px;" + Символы.ПС +
     "  font-size: 30px;" + Символы.ПС +
     "  top: 100px;" + Символы.ПС +
     "}" + Символы.ПС +
-    ".popmechanic-tablet #popmechanic-form .popmechanic-close {" + Символы.ПС +
+    ".mps-processing-tablet #mps-processing-form .mps-processing-close {" + Символы.ПС +
     "  left: 285px;" + Символы.ПС +
     "  font-size: 30px;" + Символы.ПС +
     "  top: 100px;" + Символы.ПС +
     "}";
     Результат = Результат + ШрифтСообщенияCSS(ПараметрыШаблона);
     Если ПараметрыШаблона.show_img_top = 0 И ПараметрыШаблона.show_img_mobile <> 0 Тогда
-        Результат = Результат + Символы.ПС + "#popmechanic-form .popmechanic-image{display:none}"
-            + ".popmechanic-mobile #popmechanic-form .popmechanic-image,.popmechanic-tablet #popmechanic-form .popmechanic-image{display:block}";
+        Результат = Результат + Символы.ПС + "#mps-processing-form .mps-processing-image{display:none}"
+            + ".mps-processing-mobile #mps-processing-form .mps-processing-image,.mps-processing-tablet #mps-processing-form .mps-processing-image{display:block}";
     КонецЕсли;
     Результат = Результат + СмещениеЭлементаCSS(ПараметрыШаблона, "form_bg", "::before", "background", "full");
-    Результат = Результат + СмещениеЭлементаCSS(ПараметрыШаблона, "sub_title", " .popmechanic-sub-title", "relative", "full");
-    Результат = Результат + СмещениеЭлементаCSS(ПараметрыШаблона, "title", " .popmechanic-title", "relative", "full");
-    Результат = Результат + СмещениеЭлементаCSS(ПараметрыШаблона, "timer", " .popmechanic-timer", "relative", "full");
-    Результат = Результат + СмещениеЭлементаCSS(ПараметрыШаблона, "btn", " .popmechanic-button", "relative", "full");
-    Результат = Результат + СмещениеЭлементаCSS(ПараметрыШаблона, "close", " .popmechanic-close", "absolute", "full");
+    Результат = Результат + СмещениеЭлементаCSS(ПараметрыШаблона, "sub_title", " .mps-processing-sub-title", "relative", "full");
+    Результат = Результат + СмещениеЭлементаCSS(ПараметрыШаблона, "title", " .mps-processing-title", "relative", "full");
+    Результат = Результат + СмещениеЭлементаCSS(ПараметрыШаблона, "timer", " .mps-processing-timer", "relative", "full");
+    Результат = Результат + СмещениеЭлементаCSS(ПараметрыШаблона, "btn", " .mps-processing-button", "relative", "full");
+    Результат = Результат + СмещениеЭлементаCSS(ПараметрыШаблона, "close", " .mps-processing-close", "absolute", "full");
     Результат = Результат + ГеометрияСообщенияCSS(ПараметрыШаблона, "full");
     Возврат Результат;
 КонецФункции
@@ -622,17 +622,18 @@
 
 Функция JSONУсловий(ОбъектСообщения) Экспорт
     Правила = Новый Структура;
-    Для Каждого ИмяРеквизита Из СтрРазделить("ПутьПоказа,СобытиеЗапуска,ЗадержкаПоказа,ПриоритетПоказа,ИнтервалПоказа,ЛимитПоказов,ПоказыватьAndroid,ПоказыватьIOS,ПоложениеОкна", ",") Цикл
+    Для Каждого ИмяРеквизита Из СтрРазделить("ТаргетингJSON,ПриоритетПоказа,РежимЧастотыПоказа,КоличествоПериодовПоказа,ПоказыватьAndroid,ПоказыватьIOS,ПоложениеОкна", ",") Цикл
         Правила.Вставить(ИмяРеквизита, ОбъектСообщения[ИмяРеквизита]);
     КонецЦикла;
+    Если ТипЗнч(ОбъектСообщения) = Тип("СправочникОбъект.СообщенияНаСайт") Тогда
+        Правила.Вставить("УсловияВсплыванияJSON", ОбъектСообщения.УсловияВсплыванияJSON);
+    КонецЕсли;
+    Правила.Вставить("ПериодЧастотыПоказа", ИмяПериода(ОбъектСообщения.ПериодЧастотыПоказа));
     Возврат ВJSON(Правила);
 КонецФункции
 
 Процедура ПроверитьУсловия(ОбъектСообщения) Экспорт
-    Если Лев(ОбъектСообщения.ПутьПоказа, 1) <> "/" Или СтрДлина(ОбъектСообщения.ПутьПоказа) > 300 Тогда
-        ВызватьИсключение "Путь показа должен начинаться с / и содержать не более 300 символов.";
-    КонецЕсли;
-    Для Каждого ИмяРеквизита Из СтрРазделить("ЗадержкаПоказа,ПриоритетПоказа,ИнтервалПоказа,ЛимитПоказов", ",") Цикл
+    Для Каждого ИмяРеквизита Из СтрРазделить("ПриоритетПоказа", ",") Цикл
         ЗначениеРеквизита = ОбъектСообщения[ИмяРеквизита];
         Если ЗначениеРеквизита < 0 Или ЗначениеРеквизита > 31536000 Или Цел(ЗначениеРеквизита) <> ЗначениеРеквизита Тогда
             ВызватьИсключение "Недопустимое значение условия: " + ИмяРеквизита;
@@ -641,9 +642,7 @@
     Если ОбъектСообщения.ПоложениеОкна < 1 Или ОбъектСообщения.ПоложениеОкна > 9 Или Цел(ОбъектСообщения.ПоложениеОкна) <> ОбъектСообщения.ПоложениеОкна Тогда
         ВызватьИсключение "Выберите положение окна от 1 до 9.";
     КонецЕсли;
-    Если ОбъектСообщения.ЛимитПоказов < 1 Тогда
-        ВызватьИсключение "Лимит показов должен быть не меньше 1.";
-    КонецЕсли;
+    ЧастотаПоказа(ОбъектСообщения);
     Если ТипЗнч(ОбъектСообщения) = Тип("СправочникОбъект.СообщенияВПриложение") Тогда
         Если Не ОбъектСообщения.ПоказыватьAndroid И Не ОбъектСообщения.ПоказыватьIOS Тогда
             ВызватьИсключение "Выберите хотя бы одну платформу приложения.";
@@ -668,78 +667,90 @@
     Блокировка.Заблокировать();
 КонецПроцедуры
 
-Функция Опубликовать(Ссылка, ОжидаемыйJSON, ОжидаемыеУсловия) Экспорт
-    НачатьТранзакцию();
-    Попытка
-        ЗаблокироватьСообщение(Ссылка);
-        ОбъектСообщения = Ссылка.ПолучитьОбъект();
-        Если ОбъектСообщения.ПометкаУдаления Тогда
-            ВызватьИсключение "Нельзя публиковать помеченное на удаление сообщение.";
-        КонецЕсли;
-        Если ОбъектСообщения.PopupПараметрыJSON <> ОжидаемыйJSON Или JSONУсловий(ОбъектСообщения) <> ОжидаемыеУсловия Тогда
-            ВызватьИсключение "Черновик изменён другим пользователем. Загрузите его заново.";
-        КонецЕсли;
-        ПроверитьУсловия(ОбъектСообщения);
-        ТекстHTML = НРег(ОбъектСообщения.PopupHTML);
-        Если ПустаяСтрока(ТекстHTML) Тогда
-            ВызватьИсключение "Сначала сформируйте и сохраните шаблон.";
-        КонецЕсли;
-        Для Каждого ЗапрещенныйФрагмент Из СтрРазделить("<script|<iframe|<input|<form|<select|<textarea|data-popmechanic-submit|data-popmechanic-timer|javascript:", "|") Цикл
-            Если СтрНайти(ТекстHTML, ЗапрещенныйФрагмент) > 0 Тогда
-                ВызватьИсключение "Первая версия показа не поддерживает формы, таймеры и произвольный JS. Отключите эти возможности в шаблоне.";
-            КонецЕсли;
-        КонецЦикла;
-        НастройкиШаблона = ИзJSON(ОбъектСообщения.PopupПараметрыJSON);
-        ДействиеКнопки = "";
-        Если НастройкиШаблона.profiles[НастройкиШаблона.mode].Свойство("btn_action", ДействиеКнопки) И ДействиеКнопки = "form" Тогда
-            ВызватьИсключение "Действие открытия формы пока не поддерживается. Выберите ссылку или закрытие.";
-        КонецЕсли;
-        ИдентификаторВерсии = Строка(Новый УникальныйИдентификатор);
-        Каналы = Новый Массив;
-        Если КаналСообщения(Ссылка) = "web" Тогда
-            Каналы.Добавить("web");
-        Иначе
-            Если ОбъектСообщения.ПоказыватьAndroid Тогда
-                Каналы.Добавить("android");
-            КонецЕсли;
-            Если ОбъектСообщения.ПоказыватьIOS Тогда
-                Каналы.Добавить("ios");
-            КонецЕсли;
-        КонецЕсли;
-        Правила = Новый Структура("pathPrefix,event,delaySeconds,priority,intervalSeconds,maxShows,windowPosition",
-            ОбъектСообщения.ПутьПоказа, ОбъектСообщения.СобытиеЗапуска,
-            ОбъектСообщения.ЗадержкаПоказа, ОбъектСообщения.ПриоритетПоказа,
-            ОбъектСообщения.ИнтервалПоказа, ОбъектСообщения.ЛимитПоказов, ОбъектСообщения.ПоложениеОкна);
-        ДанныеПубликации = Новый Структура("id,publicationId,channels,html,css,rules",
-            КаналСообщения(Ссылка) + ":" + Строка(Ссылка.УникальныйИдентификатор()),
-            ИдентификаторВерсии, Каналы, ОбъектСообщения.PopupHTML, ОбъектСообщения.PopupCSS, Правила);
-        Запись = РегистрыСведений.ПубликацииСообщенийПКМП.СоздатьМенеджерЗаписи();
-        Запись.Идентификатор = ИдентификаторВерсии;
-        Запись.ДанныеJSON = ВJSON(ДанныеПубликации);
-        Запись.Записать();
-        ОбъектСообщения.ПубликацияИдентификатор = ИдентификаторВерсии;
-        ОбъектСообщения.Опубликован = Истина;
-        ОбъектСообщения.Записать();
-        ЗафиксироватьТранзакцию();
-        Возврат ИдентификаторВерсии;
-    Исключение
-        ОтменитьТранзакцию();
-        ВызватьИсключение;
-    КонецПопытки;
-КонецФункции
+// Проверяет снимок редактора под блокировкой в транзакции стандартной записи формы.
+Процедура ПроверитьРедактированиеСообщения(Ссылка, ОжидаемыйJSON, ОжидаемыеУсловия) Экспорт
+    ЗаблокироватьСообщение(Ссылка);
+    СохраненноеСообщение = Ссылка.ПолучитьОбъект();
+    Если СохраненноеСообщение.PopupПараметрыJSON <> ОжидаемыйJSON
+        Или JSONУсловий(СохраненноеСообщение) <> ОжидаемыеУсловия Тогда
+        ВызватьИсключение "Карточка изменена в другом окне. Загрузите актуальные настройки.";
+    КонецЕсли;
+    Если СостоянияПроцессовПКМП.ПолучитьДанныеСтатуса(Ссылка).МожноОстановить Тогда
+        ВызватьИсключение "Сначала остановите показ сообщения.";
+    КонецЕсли;
+КонецПроцедуры
 
-Процедура СнятьСПубликации(Ссылка) Экспорт
-    НачатьТранзакцию();
-    Попытка
-        ЗаблокироватьСообщение(Ссылка);
-        ОбъектСообщения = Ссылка.ПолучитьОбъект();
-        ОбъектСообщения.Опубликован = Ложь;
-        ОбъектСообщения.Записать();
-        ЗафиксироватьТранзакцию();
-    Исключение
-        ОтменитьТранзакцию();
-        ВызватьИсключение;
-    КонецПопытки;
+// Вызывается после записи перехода, до фиксации транзакции смены статуса.
+Процедура ПриСменеСтатусаСообщения(Ссылка, НовыйСтатус) Экспорт
+    Если НовыйСтатус <> Перечисления.СтатусыПрограммПерсонализации.Запущено Тогда
+        // При остановке манифест исключает сообщение по срезу статусов.
+        Возврат;
+    КонецЕсли;
+    ЗаблокироватьСообщение(Ссылка);
+    ОбъектСообщения = Ссылка.ПолучитьОбъект();
+    Если ОбъектСообщения.ПометкаУдаления Тогда
+        ВызватьИсключение "Нельзя публиковать помеченное на удаление сообщение.";
+    КонецЕсли;
+    Если Не ОбъектСообщения.ПроверитьЗаполнение() Или Не ОбъектСообщения.ЗаполненоКорректно Тогда
+        ВызватьИсключение "Исправьте заполнение сообщения и сохраните его перед запуском.";
+    КонецЕсли;
+    ОпциональныйОтказ = Ложь;
+    ОбъектСообщения.ДополнительныеСвойства.Свойство("ОпциональныйОтказ", ОпциональныйОтказ);
+    Если ОпциональныйОтказ Тогда
+        ВызватьИсключение "Исправьте заполнение сообщения перед запуском.";
+    КонецЕсли;
+    Если ПустаяСтрока(ОбъектСообщения.PopupПараметрыJSON) Тогда
+        ВызватьИсключение "Сначала сформируйте и сохраните шаблон.";
+    КонецЕсли;
+    ПроверитьУсловия(ОбъектСообщения);
+    ТекстHTML = НРег(ОбъектСообщения.PopupHTML);
+    Если ПустаяСтрока(ТекстHTML) Тогда
+        ВызватьИсключение "Сначала сформируйте и сохраните шаблон.";
+    КонецЕсли;
+    Для Каждого ЗапрещенныйФрагмент Из СтрРазделить("<script|<iframe|<input|<form|<select|<textarea|data-mps-processing-submit|data-mps-processing-timer|javascript:", "|") Цикл
+        Если СтрНайти(ТекстHTML, ЗапрещенныйФрагмент) > 0 Тогда
+            ВызватьИсключение "Первая версия показа не поддерживает формы, таймеры и произвольный JS. Отключите эти возможности в шаблоне.";
+        КонецЕсли;
+    КонецЦикла;
+    НастройкиШаблона = ИзJSON(ОбъектСообщения.PopupПараметрыJSON);
+    ДействиеКнопки = "";
+    Если НастройкиШаблона.profiles[НастройкиШаблона.mode].Свойство("btn_action", ДействиеКнопки) И ДействиеКнопки = "form" Тогда
+        ВызватьИсключение "Действие открытия формы пока не поддерживается. Выберите ссылку или закрытие.";
+    КонецЕсли;
+    Если ОбъектСообщения.ОбъектныйИД <= 0 Тогда
+        ВызватьИсключение "У сообщения отсутствует ОбъектныйИД. Запишите сообщение перед публикацией.";
+    КонецЕсли;
+    ИдентификаторВерсии = Строка(Новый УникальныйИдентификатор);
+    Каналы = Новый Массив;
+    Если КаналСообщения(Ссылка) = "web" Тогда
+        Каналы.Добавить("web");
+    Иначе
+        Если ОбъектСообщения.ПоказыватьAndroid Тогда
+            Каналы.Добавить("android");
+        КонецЕсли;
+        Если ОбъектСообщения.ПоказыватьIOS Тогда
+            Каналы.Добавить("ios");
+        КонецЕсли;
+    КонецЕсли;
+    Механика = ?(КаналСообщения(Ссылка) = "web", "web", "app");
+    Правила = Новый Структура("priority,frequency,windowPosition,targeting",
+        ОбъектСообщения.ПриоритетПоказа, ЧастотаПоказа(ОбъектСообщения),
+        ОбъектСообщения.ПоложениеОкна, ПравилаТаргетинга(ОбъектСообщения.ТаргетингJSON, Механика));
+    Если Механика = "web" Тогда
+        Поведение = ПравилаВсплывания(ОбъектСообщения.УсловияВсплыванияJSON);
+        Если Поведение <> Неопределено Тогда
+            Правила.Вставить("behavior", Поведение);
+        КонецЕсли;
+    КонецЕсли;
+    ДанныеПубликации = Новый Структура("id,publicationId,channels,html,css,rules",
+        Формат(ОбъектСообщения.ОбъектныйИД, "ЧГ=0"),
+        ИдентификаторВерсии, Каналы, ОбъектСообщения.PopupHTML, ОбъектСообщения.PopupCSS, Правила);
+    Запись = РегистрыСведений.ПубликацииСообщенийПКМП.СоздатьМенеджерЗаписи();
+    Запись.Идентификатор = ИдентификаторВерсии;
+    Запись.ДанныеJSON = ВJSON(ДанныеПубликации);
+    Запись.Записать();
+    ОбъектСообщения.ПубликацияИдентификатор = ИдентификаторВерсии;
+    ОбъектСообщения.Записать();
 КонецПроцедуры
 
 Функция Манифест(Канал) Экспорт
@@ -752,7 +763,10 @@
     |ИЗ Справочник." + ИмяСправочника + " КАК Сообщения
     |ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.ПубликацииСообщенийПКМП КАК Публикации
     |ПО Сообщения.ПубликацияИдентификатор = Публикации.Идентификатор
-    |ГДЕ Сообщения.Опубликован И НЕ Сообщения.ПометкаУдаления";
+    |ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.СостоянияПерсонализаций.СрезПоследних КАК Состояния
+    |ПО Сообщения.Ссылка = Состояния.Персонализация
+    |ГДЕ Состояния.Статус = &Запущено И НЕ Сообщения.ПометкаУдаления";
+    Запрос.УстановитьПараметр("Запущено", Перечисления.СтатусыПрограммПерсонализации.Запущено);
     Сообщения = Новый Массив;
     Выборка = Запрос.Выполнить().Выбрать();
     Пока Выборка.Следующий() Цикл
@@ -761,7 +775,7 @@
             Сообщения.Добавить(Публикация);
         КонецЕсли;
     КонецЦикла;
-    Возврат Новый Структура("version,messages", 1, Сообщения);
+    Возврат Новый Структура("version,messages", 3, Сообщения);
 КонецФункции
 
 Функция ПроверитьUUID(ЗначениеUUID) Экспорт
@@ -916,7 +930,7 @@
 КонецФункции
 
 Функция КодКлиента() Экспорт
-    Возврат "/* Shared popup/in-app runtime. No Mindbox secrets, SDK or PopMechanic dependency. */
+    Возврат КодОбработчикаТаргетинга() + Символы.ПС + "/* MPS Popup и InApp */
 |(function () {
 |  'use strict';
 |  if (window.MPSMessages) return;
@@ -926,7 +940,8 @@
 |  const safeTags = new Set('DIV SPAN P A BUTTON IMG STRONG EM B I BR H1 H2 H3 H4 UL OL LI SECTION'.split(' '));
 |  let running = false, generation = 0, refreshSequence = 0, options, base, controller, messages = [], active = null;
 |  let timer, refreshTimer, flushTimer, events = [], flushing = false, retry = 1000;
-|  let pathname = location.pathname, triggers = new Map(), encountered = new Map();
+|  let pathname = location.href, encounter = 0, unsubscribe, evaluating = false;
+|  const encountered = new Map();
 |  const report = code => document.dispatchEvent(new CustomEvent('mpsmessages:error', {detail: {code}}));
 |  const context = () => {
 |    const ua = navigator.userAgent;
@@ -949,21 +964,22 @@
 |  }
 |  function eligible(message, now) {
 |    const rule = message.rules;
-|    if (!location.pathname.startsWith(rule.pathPrefix)) return false;
-|    const triggered = triggers.get(rule.event || '');
-|    if (encountered.get(message.id) === triggered) return false;
-|    if (triggered === undefined || now - triggered < rule.delaySeconds * 1000) return false;
+|    if (encountered.get(message.id) === encounter) return false;
+|    if (!window.MPSProcessing.eligible(rule.targeting, rule.behavior, message.publicationId)) return false;
 |    const count = readCount(message.id);
-|    return count.count < rule.maxShows && (!count.count || now - count.last >= rule.intervalSeconds * 1000);
+|    if (rule.frequency.mode === 'once') return count.count === 0;
+|    if (rule.frequency.mode === 'session') return count.session !== window.MPSProcessing.sessionIdentity();
+|    return !count.count || now - count.last >= rule.frequency.seconds * 1000;
 |  }
 |  function validate(message, channel) {
-|    if (!message || typeof message.id !== 'string' || !/^(web|app):[0-9a-f-]{36}$/i.test(message.id)
+|    if (!message || typeof message.id !== 'string' || !/^[1-9][0-9]{0,31}$/.test(message.id)
 |      || !uuidPattern.test(message.publicationId) || !Array.isArray(message.channels) || !message.channels.includes(channel)
 |      || typeof message.html !== 'string' || typeof message.css !== 'string' || !message.rules) return false;
 |    const rule = message.rules;
-|    return typeof rule.pathPrefix === 'string' && rule.pathPrefix.startsWith('/') && typeof rule.event === 'string'
-|      && ['delaySeconds', 'priority', 'intervalSeconds', 'maxShows'].every(key => Number.isSafeInteger(rule[key]) && rule[key] >= 0 && rule[key] <= 31536000)
-|      && rule.maxShows >= 1;
+|    return Array.isArray(rule.targeting) && (!rule.behavior || Array.isArray(rule.behavior.items))
+|      && Number.isSafeInteger(rule.priority) && rule.priority >= 0
+|      && ['once', 'session', 'interval'].includes(rule.frequency?.mode)
+|      && Number.isFinite(rule.frequency.seconds) && rule.frequency.seconds >= 0;
 |  }
 |  function safeURL(value) {
 |    try { const url = new URL(value, location.href); return /^https?:$/.test(url.protocol) && !url.username && !url.password ? url : null; }
@@ -976,7 +992,7 @@
 |      if (!safeTags.has(element.tagName)) { element.remove(); continue; }
 |      for (const attribute of [...element.attributes]) {
 |        const name = attribute.name;
-|        if (['class', 'id', 'alt', 'title', 'role', 'aria-label', 'type', 'data-popmechanic-close', 'data-popmechanic-link'].includes(name)) continue;
+|        if (['class', 'id', 'alt', 'title', 'role', 'aria-label', 'type', 'data-mps-processing-close', 'data-mps-processing-link'].includes(name)) continue;
 |        if (name === 'href' && element.tagName === 'A' && safeURL(attribute.value)) continue;
 |        if (name === 'src' && element.tagName === 'IMG' && (safeURL(attribute.value) || /^data:image\/(png|jpeg|gif|webp|svg\+xml);base64,[a-z0-9+/=\s]+$/i.test(attribute.value))) continue;
 |        element.removeAttribute(name);
@@ -1030,9 +1046,9 @@
 |    document.dispatchEvent(new CustomEvent('mpsmessages:closed', {detail: {id: previous.message.id}}));
 |  }
 |  async function show(message) {
-|    const epoch = generation;
+|    const epoch = generation, page = encounter;
 |    const render = async () => {
-|      if (epoch !== generation || !running || active || document.visibilityState !== 'visible' || !eligible(message, Date.now())) return;
+|      if (epoch !== generation || page !== encounter || !running || active || document.visibilityState !== 'visible' || !eligible(message, Date.now())) return;
 |      const host = document.createElement('div');
 |      host.dataset.mpsMessages = message.id;
 |      const shadow = host.attachShadow({mode: 'open'});
@@ -1042,16 +1058,16 @@
 |        :host{all:initial!important;position:fixed!important;inset:0!important;z-index:2147483000!important;display:block!important}
 |        .mps-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.45);overflow:auto;display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));box-sizing:border-box}
 |        .mps-dialog{position:relative;max-width:100%;max-height:100%;overflow:auto;outline:none}
-|        .mps-dialog #popmechanic-form{max-width:100%;box-sizing:border-box}
+|        .mps-dialog #mps-processing-form{max-width:100%;box-sizing:border-box}
 |        .mps-close{position:absolute;right:4px;top:4px;z-index:100;background:#fff;color:#111;border:1px solid #777;border-radius:50%;width:32px;height:32px;cursor:pointer;font:24px Arial}
 |      `;
 |      const backdrop = document.createElement('div'); backdrop.className = 'mps-backdrop';
 |      const dialog = document.createElement('div');
-|      dialog.className = 'mps-dialog popmechanic-' + (innerWidth < 600 ? 'mobile' : innerWidth < 1024 ? 'tablet' : 'desktop');
+|      dialog.className = 'mps-dialog mps-processing-' + (innerWidth < 600 ? 'mobile' : innerWidth < 1024 ? 'tablet' : 'desktop');
 |      dialog.setAttribute('role', 'dialog'); dialog.setAttribute('aria-modal', 'true'); dialog.setAttribute('aria-label', 'Сообщение'); dialog.tabIndex = -1;
 |      dialog.append(content(message.html));
 |      // The shared runtime supplies one accessible close control.
-|      dialog.querySelectorAll('.popmechanic-close[data-popmechanic-close]').forEach(element => element.remove());
+|      dialog.querySelectorAll('.mps-processing-close[data-mps-processing-close]').forEach(element => element.remove());
 |      const dismiss = document.createElement('button'); dismiss.className = 'mps-close'; dismiss.type = 'button'; dismiss.textContent = '×'; dismiss.setAttribute('aria-label', 'Закрыть');
 |      dismiss.addEventListener('click', () => close()); dialog.append(dismiss);
 |      backdrop.append(dialog); shadow.append(style, backdrop);
@@ -1071,11 +1087,11 @@
 |      backdrop.addEventListener('click', event => { if (event.target === backdrop) close(); });
 |      let actionPending = false;
 |      shadow.addEventListener('click', async event => {
-|        const target = event.target.closest('[data-popmechanic-close],a');
+|        const target = event.target.closest('[data-mps-processing-close],a');
 |        if (!target) return;
 |        event.preventDefault();
 |        if (!active?.shown || actionPending) return;
-|        if (target.hasAttribute('data-popmechanic-close')) { close(); return; }
+|        if (target.hasAttribute('data-mps-processing-close')) { close(); return; }
 |        const url = safeURL(target.getAttribute('href'));
 |        if (!url) { report('invalid_action'); return; }
 |        actionPending = true;
@@ -1098,9 +1114,9 @@
 |        if (document.visibilityState !== 'visible' || !dialog.getClientRects().length) { close(null); return; }
 |        try {
 |          const counter = readCount(message.id);
-|          localStorage.setItem('mpsmessages:count:' + message.id, JSON.stringify({count: counter.count + 1, last: Date.now()}));
+|          localStorage.setItem('mpsmessages:count:' + message.id, JSON.stringify({count: counter.count + 1, last: Date.now(), session: window.MPSProcessing.sessionIdentity()}));
 |        } catch (_) { close(null); report('storage_unavailable'); return; }
-|        active.shown = true; encountered.set(message.id, triggers.get(message.rules.event || ''));
+|        active.shown = true; encountered.set(message.id, encounter);
 |        queue(message, 'shown');
 |        document.dispatchEvent(new CustomEvent('mpsmessages:shown', {detail: {id: message.id, publicationId: message.publicationId}}));
 |      });
@@ -1113,15 +1129,17 @@
 |    else await render();
 |  }
 |  async function evaluate() {
-|    if (!running || active || document.visibilityState !== 'visible') return;
+|    if (!running || evaluating || active || document.visibilityState !== 'visible') return;
+|    evaluating = true;
 |    try {
 |      const message = [...messages].sort((a, b) => b.rules.priority - a.rules.priority || a.id.localeCompare(b.id)).find(item => eligible(item, Date.now()));
 |      if (message) await show(message);
 |    } catch (_) { report('display_failed'); }
+|    finally { evaluating = false; }
 |  }
 |  function route() {
-|    if (pathname === location.pathname) return;
-|    pathname = location.pathname; triggers = new Map([['', Date.now()]]);
+|    if (pathname === location.href) return;
+|    pathname = location.href; encounter++; encountered.clear();
 |    close(null);
 |  }
 |  async function refresh() {
@@ -1132,7 +1150,7 @@
 |      if (!response.ok) throw Error('manifest transport');
 |      const result = await response.json();
 |      if (epoch !== generation || sequence !== refreshSequence) return;
-|      if (result.version !== 1 || !Array.isArray(result.messages) || !result.messages.every(item => validate(item, channel))) throw Error('manifest structure');
+|      if (result.version !== 3 || !Array.isArray(result.messages) || !result.messages.every(item => validate(item, channel))) throw Error('manifest structure');
 |      messages = result.messages;
 |      if (active && !messages.some(item => item.publicationId === active.message.publicationId)) close(null);
 |      evaluate();
@@ -1141,7 +1159,7 @@
 |  function stop() {
 |    running = false; generation++;
 |    controller?.abort(); clearInterval(timer); clearInterval(refreshTimer); clearTimeout(flushTimer);
-|    close(null); events = []; messages = []; triggers.clear(); encountered.clear(); flushing = false;
+|    close(null); events = []; messages = []; unsubscribe?.(); unsubscribe = undefined; window.MPSProcessing.deactivate(); encountered.clear(); flushing = false;
 |    document.removeEventListener('visibilitychange', visibility);
 |    window.removeEventListener('pagehide', pagehide);
 |  }
@@ -1156,7 +1174,9 @@
 |    if (base.origin !== location.origin || !base.pathname.endsWith('/')) throw Error('Use a same-origin baseURL ending in /');
 |    if (!storageReady() || !crypto.randomUUID || !document.body) return false;
 |    controller = new AbortController(); running = true; retry = 1000;
-|    pathname = location.pathname; triggers.set('', Date.now());
+|    pathname = location.href; encounter++;
+|    window.MPSProcessing.activate();
+|    unsubscribe = window.MPSProcessing.subscribe(evaluate);
 |    document.addEventListener('visibilitychange', visibility);
 |    window.addEventListener('pagehide', pagehide);
 |    timer = setInterval(() => { route(); evaluate(); }, 250);
@@ -1166,7 +1186,7 @@
 |  }
 |  window.MPSMessages = Object.freeze({
 |    start, stop, context, refresh: () => running ? refresh() : Promise.resolve(),
-|    track(name) { if (running && typeof name === 'string' && name.length && name.length <= 100) { triggers.set(name, Date.now()); evaluate(); } },
+|    track(name) { if (running && typeof name === 'string' && name.length && name.length <= 100) { encounter++; window.MPSProcessing.updateContext({operation: name}); } },
 |    close() { close(); }, flush
 |  });
 |})();
@@ -1214,14 +1234,14 @@
         Возврат "";
     КонецЕсли;
     Селекторы = Новый Массив;
-    ТекстовыеЭлементы = ".popmechanic-sub-title,.popmechanic-title,.popmechanic-title span,.timer-title,"
-        + ".popmechanic-timer,.popmechanic-timer-digit,.mps-timer-label,.popmechanic-button";
+    ТекстовыеЭлементы = ".mps-processing-sub-title,.mps-processing-title,.mps-processing-title span,.timer-title,"
+        + ".mps-processing-timer,.mps-processing-timer-digit,.mps-timer-label,.mps-processing-button";
     Для Каждого ЭлементCSS Из СтрРазделить(ТекстовыеЭлементы, ",") Цикл
-        Селектор = "#popmechanic-form " + ЭлементCSS;
+        Селектор = "#mps-processing-form " + ЭлементCSS;
         Селекторы.Добавить(Селектор);
-        Селекторы.Добавить(".popmechanic-desktop " + Селектор);
-        Селекторы.Добавить(".popmechanic-tablet " + Селектор);
-        Селекторы.Добавить(".popmechanic-mobile " + Селектор);
+        Селекторы.Добавить(".mps-processing-desktop " + Селектор);
+        Селекторы.Добавить(".mps-processing-tablet " + Селектор);
+        Селекторы.Добавить(".mps-processing-mobile " + Селектор);
     КонецЦикла;
     Возврат Символы.ПС + СтрСоединить(Селекторы, ",") + "{" + СтильШрифта + "}";
 КонецФункции
@@ -1244,10 +1264,10 @@
     Если Горизонталь = 0 И Вертикаль = 0 И МобильнаяГоризонталь = 0 И МобильнаяВертикаль = 0 Тогда
         Возврат "";
     КонецЕсли;
-    Селектор = "#popmechanic-form" + СуффиксСелектора;
-    СелекторМобильных = ".popmechanic-mobile " + Селектор;
+    Селектор = "#mps-processing-form" + СуффиксСелектора;
+    СелекторМобильных = ".mps-processing-mobile " + Селектор;
     Если Режим = "full" Тогда
-        СелекторМобильных = СелекторМобильных + ",.popmechanic-tablet " + Селектор;
+        СелекторМобильных = СелекторМобильных + ",.mps-processing-tablet " + Селектор;
     КонецЕсли;
     Возврат Символы.ПС + Селектор + "{" + КоординатыCSS(Горизонталь, Вертикаль, ВидСмещения) + "}"
         + Символы.ПС + СелекторМобильных + "{" + КоординатыCSS(МобильнаяГоризонталь, МобильнаяВертикаль, ВидСмещения) + "}";
@@ -1270,7 +1290,7 @@
 #Область ГеометрияРедактируемыхСообщений
 
 Функция HTMLТаймера(ПараметрыШаблона)
-    HTML = "<div class=""popmechanic-timer""><p class=""timer-title"">"
+    HTML = "<div class=""mps-processing-timer""><p class=""timer-title"">"
         + ЗначениеШаблона(ПараметрыШаблона, "timer_title", Ложь) + "</p><div class=""mps-timer-units"">";
     Подписи = Новый Соответствие;
     Подписи.Вставить("days", "дней");
@@ -1278,8 +1298,8 @@
     Подписи.Вставить("minutes", "минут");
     Подписи.Вставить("seconds", "секунд");
     Для Каждого Единица Из СтрРазделить("days,hours,minutes,seconds", ",") Цикл
-        HTML = HTML + "<div class=""popmechanic-timer-item " + Единица + """>"
-            + "<div class=""mps-timer-number"" data-popmechanic-timer=""timer:" + Единица + """></div>"
+        HTML = HTML + "<div class=""mps-processing-timer-item " + Единица + """>"
+            + "<div class=""mps-timer-number"" data-mps-processing-timer=""timer:" + Единица + """></div>"
             + "<span class=""mps-timer-label"">" + Подписи[Единица] + "</span></div>";
     КонецЦикла;
     Возврат HTML + "</div></div>";
@@ -1287,25 +1307,25 @@
 
 Функция ГеометрияСообщенияCSS(ПараметрыШаблона, Режим)
     Если Режим = "simple" Тогда
-        CSS = "#popmechanic-form img{object-fit:contain;height:" + РазмерБлокаCSS(ПараметрыШаблона, "height") + ";}";
-        CSS = CSS + ".popmechanic-mobile #popmechanic-form img{height:" + РазмерБлокаCSS(ПараметрыШаблона, "height_mob") + ";}";
-        CSS = CSS + "#popmechanic-form .popmechanic-close{width:" + РазмерБлокаCSS(ПараметрыШаблона, "cl_size")
+        CSS = "#mps-processing-form img{object-fit:contain;height:" + РазмерБлокаCSS(ПараметрыШаблона, "height") + ";}";
+        CSS = CSS + ".mps-processing-mobile #mps-processing-form img{height:" + РазмерБлокаCSS(ПараметрыШаблона, "height_mob") + ";}";
+        CSS = CSS + "#mps-processing-form .mps-processing-close{width:" + РазмерБлокаCSS(ПараметрыШаблона, "cl_size")
             + ";height:" + РазмерБлокаCSS(ПараметрыШаблона, "cl_size") + ";line-height:" + РазмерБлокаCSS(ПараметрыШаблона, "cl_size") + ";text-align:center;}";
     Иначе
-        CSS = "#popmechanic-form{width:" + РазмерБлокаCSS(ПараметрыШаблона, "form_width") + ";}";
-        CSS = CSS + ".popmechanic-mobile #popmechanic-form,.popmechanic-tablet #popmechanic-form{width:"
+        CSS = "#mps-processing-form{width:" + РазмерБлокаCSS(ПараметрыШаблона, "form_width") + ";}";
+        CSS = CSS + ".mps-processing-mobile #mps-processing-form,.mps-processing-tablet #mps-processing-form{width:"
             + РазмерБлокаCSS(ПараметрыШаблона, "form_width_mob") + ";}";
         Для Каждого Элемент Из СтрРазделить("title,sub_title", ",") Цикл
-            CSS = CSS + "#popmechanic-form .popmechanic-" + СтрЗаменить(Элемент, "_", "-") + "{width:"
+            CSS = CSS + "#mps-processing-form .mps-processing-" + СтрЗаменить(Элемент, "_", "-") + "{width:"
                 + РазмерБлокаCSS(ПараметрыШаблона, Элемент + "_box_width") + ";height:"
                 + РазмерБлокаCSS(ПараметрыШаблона, Элемент + "_box_height") + ";overflow-wrap:break-word;}";
-            CSS = CSS + ".popmechanic-mobile #popmechanic-form .popmechanic-" + СтрЗаменить(Элемент, "_", "-")
-                + ",.popmechanic-tablet #popmechanic-form .popmechanic-" + СтрЗаменить(Элемент, "_", "-") + "{width:"
+            CSS = CSS + ".mps-processing-mobile #mps-processing-form .mps-processing-" + СтрЗаменить(Элемент, "_", "-")
+                + ",.mps-processing-tablet #mps-processing-form .mps-processing-" + СтрЗаменить(Элемент, "_", "-") + "{width:"
                 + РазмерБлокаCSS(ПараметрыШаблона, Элемент + "_box_width_mob") + ";height:"
                 + РазмерБлокаCSS(ПараметрыШаблона, Элемент + "_box_height_mob") + ";}";
         КонецЦикла;
-        CSS = CSS + "#popmechanic-form .popmechanic-close{" + РазмерКрестикаCSS(ПараметрыШаблона, "") + "}"
-            + ".popmechanic-mobile #popmechanic-form .popmechanic-close,.popmechanic-tablet #popmechanic-form .popmechanic-close{"
+        CSS = CSS + "#mps-processing-form .mps-processing-close{" + РазмерКрестикаCSS(ПараметрыШаблона, "") + "}"
+            + ".mps-processing-mobile #mps-processing-form .mps-processing-close,.mps-processing-tablet #mps-processing-form .mps-processing-close{"
             + РазмерКрестикаCSS(ПараметрыШаблона, "_mob") + "}";
         CSS = CSS + CSSТаймера(ПараметрыШаблона);
     КонецЕсли;
@@ -1323,24 +1343,24 @@
 КонецФункции
 
 Функция CSSТаймера(ПараметрыШаблона)
-    CSS = "#popmechanic-form .popmechanic-timer{display:flex;flex-direction:column;align-items:stretch;"
+    CSS = "#mps-processing-form .mps-processing-timer{display:flex;flex-direction:column;align-items:stretch;"
         + "position:relative;box-sizing:border-box;flex-shrink:0;margin:0 0 14px;padding:8px;z-index:2;"
         + "color:" + ЗначениеШаблона(ПараметрыШаблона, "timer_color", Истина) + ";"
         + РазмерыТаймераCSS(ПараметрыШаблона, "") + "}"
-        + "#popmechanic-form .popmechanic-timer::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;"
+        + "#mps-processing-form .mps-processing-timer::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;"
         + "background-color:" + ЗначениеШаблона(ПараметрыШаблона, "timer_bgcolor", Истина)
         + ";opacity:" + ЗначениеШаблона(ПараметрыШаблона, "timer_opacity", Истина) + ";z-index:0;}"
-        + "#popmechanic-form .timer-title{position:relative;flex:0 0 auto;line-height:1.2;margin:0 0 4px;"
+        + "#mps-processing-form .timer-title{position:relative;flex:0 0 auto;line-height:1.2;margin:0 0 4px;"
         + "text-align:center;z-index:1;color:" + ЗначениеШаблона(ПараметрыШаблона, "timer_title_color", Истина)
         + ";font-size:" + РазмерБлокаCSS(ПараметрыШаблона, "timer_title_fontsize") + ";}"
-        + "#popmechanic-form .mps-timer-units{display:flex;flex:1;min-height:0;position:relative;z-index:1;}"
-        + "#popmechanic-form .popmechanic-timer-item{display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;justify-content:center;}"
-        + "#popmechanic-form .mps-timer-number{line-height:1.1;text-align:center;white-space:nowrap;}"
-        + "#popmechanic-form .popmechanic-timer-digit{display:inline;line-height:inherit;font-size:inherit;}"
-        + "#popmechanic-form .mps-timer-label{display:block;font-size:11px;line-height:1.2;text-align:center;}"
-        + ".popmechanic-mobile #popmechanic-form .popmechanic-timer,.popmechanic-tablet #popmechanic-form .popmechanic-timer{"
+        + "#mps-processing-form .mps-timer-units{display:flex;flex:1;min-height:0;position:relative;z-index:1;}"
+        + "#mps-processing-form .mps-processing-timer-item{display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;justify-content:center;}"
+        + "#mps-processing-form .mps-timer-number{line-height:1.1;text-align:center;white-space:nowrap;}"
+        + "#mps-processing-form .mps-processing-timer-digit{display:inline;line-height:inherit;font-size:inherit;}"
+        + "#mps-processing-form .mps-timer-label{display:block;font-size:11px;line-height:1.2;text-align:center;}"
+        + ".mps-processing-mobile #mps-processing-form .mps-processing-timer,.mps-processing-tablet #mps-processing-form .mps-processing-timer{"
         + РазмерыТаймераCSS(ПараметрыШаблона, "_mob") + "}"
-        + ".popmechanic-mobile #popmechanic-form .timer-title,.popmechanic-tablet #popmechanic-form .timer-title{font-size:"
+        + ".mps-processing-mobile #mps-processing-form .timer-title,.mps-processing-tablet #mps-processing-form .timer-title{font-size:"
         + РазмерБлокаCSS(ПараметрыШаблона, "timer_title_fontsize_mob") + ";}";
     Возврат CSS;
 КонецФункции
@@ -1389,7 +1409,7 @@
 |        + '.mps-editor-handle[data-axis=""wh""]{right:-6px;bottom:-6px;cursor:nwse-resize;}'
 |        + '.mps-editor-move{position:absolute;left:0;top:-23px;height:20px;padding:2px 6px;background:#2366d1;color:#fff;font:12px Arial;white-space:nowrap;pointer-events:auto;cursor:move;}'
 |        + '.mps-editor-target{cursor:move!important;}'
-|        + '.preview #popmechanic-form:hover{transform:none!important;}'
+|        + '.preview #mps-processing-form:hover{transform:none!important;}'
 |        + 'body.mps-editor-dragging,body.mps-editor-dragging *{user-select:none!important;-webkit-user-select:none!important;transition:none!important;}';
 |    document.head.appendChild(style);
 |
@@ -1477,11 +1497,11 @@
 |        gesture = {
 |            axis: axis, x: event.clientX, y: event.clientY, width: bounds.width, height: bounds.height,
 |            left: bounds.left, right: bounds.right,
-|            windowBounds: document.getElementById('popmechanic-form').getBoundingClientRect(),
+|            windowBounds: document.getElementById('mps-processing-form').getBoundingClientRect(),
 |            css: active.node.style.cssText, transform: computed.transform === 'none' ? '' : computed.transform,
 |            background: document.getElementById('mps-editor-background').textContent,
 |            changes: {}, dx: 0, dy: 0,
-|            linked: config.mode === 'simple' ? document.querySelector(active.item.id === 'window' ? '#popmechanic-form img' : '#popmechanic-form') : null
+|            linked: config.mode === 'simple' ? document.querySelector(active.item.id === 'window' ? '#mps-processing-form img' : '#mps-processing-form') : null
 |        };
 |        gesture.linkedCSS = gesture.linked ? gesture.linked.style.cssText : '';
 |        busy.value = '1';
@@ -1511,7 +1531,7 @@
 |            }
 |            if (item.ghost) {
 |                var background = 'calc(50% + ' + (item.x.value + actualX) + 'px) calc(50% + ' + (item.y.value + actualY) + 'px)';
-|                document.getElementById('mps-editor-background').textContent = '#popmechanic-form::before{background-position:' + background + '!important;}';
+|                document.getElementById('mps-editor-background').textContent = '#mps-processing-form::before{background-position:' + background + '!important;}';
 |            } else {
 |                active.node.style.transform = gesture.transform + ' translate(' + actualX + 'px,' + actualY + 'px)';
 |            }
@@ -1607,3 +1627,885 @@
 |})();
 |";
 КонецФункции
+
+
+#Область ТаргетингПерсонализации
+
+// Вызывается серверным адаптером после проверки сессии магазина.
+Функция ФактыПрофиляДляТаргетинга(Клиент, КодТовара, Поля, СегментыКлиента, СегментыТоваров) Экспорт
+    Факты = Новый Структура;
+    Если ТипЗнч(Клиент) <> Тип("СправочникСсылка.Клиенты") Или Клиент.Пустая() Тогда
+        Возврат Факты;
+    КонецЕсли;
+    Если Поля.Найти("customerSegment") <> Неопределено Тогда
+        Факты.Вставить("customerSegments", НайденныеСегменты(Клиент, СегментыКлиента, Истина));
+    КонецЕсли;
+    Если Поля.Найти("productSegment") <> Неопределено И Не ПустаяСтрока(КодТовара) Тогда
+        Номенклатура = Справочники.Номенклатура.НайтиПоКоду(КодТовара, Истина);
+        Если Не Номенклатура.Пустая() Тогда
+            Факты.Вставить("productSegments", НайденныеСегменты(Номенклатура, СегментыТоваров, Ложь));
+        КонецЕсли;
+    КонецЕсли;
+    Если Поля.Найти("cart") <> Неопределено Тогда
+        Запрос = Новый Запрос("ВЫБРАТЬ ПЕРВЫЕ 1001
+        |   Состав.Номенклатура КАК Товар,
+        |   Состав.Номенклатура.Код КАК КодТовара,
+        |   Состав.Количество КАК Количество,
+        |   Состав.Цена * Состав.Количество КАК Сумма
+        |ИЗ РегистрСведений.СоставСпискаПродуктовКлиента КАК Состав
+        |ГДЕ Состав.Клиент = &Клиент И Состав.СписокПродуктов = &Корзина");
+        Запрос.УстановитьПараметр("Клиент", Клиент);
+        Запрос.УстановитьПараметр("Корзина", Справочники.СпискиПродуктов.Корзина);
+        Корзина = Новый Массив;
+        Выборка = Запрос.Выполнить().Выбрать();
+        Пока Выборка.Следующий() Цикл
+            Если Корзина.Количество() = 1000 Тогда
+                ВызватьИсключение "Превышен размер корзины для проверки таргетинга.";
+            КонецЕсли;
+            Корзина.Добавить(Новый Структура("productId,quantity,lineAmount,productSegments", СокрЛП(Выборка.КодТовара),
+                Выборка.Количество, Выборка.Сумма, НайденныеСегменты(Выборка.Товар, СегментыТоваров, Ложь)));
+        КонецЦикла;
+        Факты.Вставить("cart", Корзина);
+    КонецЕсли;
+    Возврат Факты;
+КонецФункции
+
+Функция НайденныеСегменты(Объект, Идентификаторы, ЭтоКлиент)
+    Результат = Новый Массив;
+    Если Идентификаторы.Количество() > 80 Тогда
+        ВызватьИсключение "Слишком много сегментов в проверке таргетинга.";
+    КонецЕсли;
+    Менеджер = ?(ЭтоКлиент, Справочники.СегментыПартнеров, Справочники.СегментыНоменклатуры);
+    Для Каждого Идентификатор Из Идентификаторы Цикл
+        Сегмент = Менеджер.НайтиПоКоду(Идентификатор, Истина);
+        Если Сегмент.Пустая() Или Сегмент.ПометкаУдаления Тогда
+            ВызватьИсключение "В таргетинге указан недоступный сегмент.";
+        КонецЕсли;
+        Динамический = Сегмент.СпособФормирования = Перечисления.СпособыФормированияСегментов.ФормироватьДинамически;
+        Если ЭтоКлиент И Не Динамический Тогда
+            // Состав сегмента ПКМП хранит ссылки на Клиентов.
+            Запрос = Новый Запрос("ВЫБРАТЬ ПЕРВЫЕ 1 Партнеры.Сегмент
+                |ИЗ РегистрСведений.ПартнерыСегмента КАК Партнеры
+                |ГДЕ Партнеры.Сегмент = &Сегмент И Партнеры.Партнер = &Клиент");
+            Запрос.УстановитьПараметр("Сегмент", Сегмент);
+            Запрос.УстановитьПараметр("Клиент", Объект);
+            Входит = Не Запрос.Выполнить().Пустой();
+        ИначеЕсли Не Динамический Тогда
+            Запрос = Новый Запрос("ВЫБРАТЬ ПЕРВЫЕ 1 Товары.Сегмент
+                |ИЗ РегистрСведений.НоменклатураСегмента КАК Товары
+                |ГДЕ Товары.Сегмент = &Сегмент И Товары.Номенклатура = &Товар");
+            Запрос.УстановитьПараметр("Сегмент", Сегмент);
+            Запрос.УстановитьПараметр("Товар", Объект);
+            Входит = Не Запрос.Выполнить().Пустой();
+        Иначе
+            // Динамическая СКД сегмента клиента требует отдельной проверки источников.
+            Если ЭтоКлиент Тогда
+                ВызватьИсключение "Для динамического сегмента клиента требуется настроенный источник проверки.";
+            КонецЕсли;
+            Входит = СегментыСервер.ВходитВСегмент(Объект, Сегмент);
+        КонецЕсли;
+        Если Входит Тогда
+            Результат.Добавить(Идентификатор);
+        КонецЕсли;
+    КонецЦикла;
+    Возврат Результат;
+КонецФункции
+
+Функция НастройкиНовогоУсловия(КодУсловия, Канал) Экспорт
+    Словарь = ИзJSON("{""url"":{""title"":""URL текущей страницы"",""channels"":[""web""],""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""]},""productPage"":{""title"":""Страница продукта"",""channels"":[""web""],""ops"":[""eq"",""ne""]},""categoryPage"":{""title"":""Страница категории"",""channels"":[""web""],""ops"":[""eq"",""ne""]},""productId"":{""title"":""ID продукта"",""channels"":[""web"",""app""],""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""],""appOps"":[""contains"",""notContains"",""startsWith"",""endsWith""]},""categoryId"":{""title"":""ID категории"",""channels"":[""web"",""app""],""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""],""appOps"":[""contains"",""notContains"",""startsWith"",""endsWith""]},""category"":{""title"":""Категория"",""channels"":[""web"",""app""],""ops"":[""in"",""notIn""]},""productSegment"":{""title"":""Сегмент продукта"",""channels"":[""web"",""app""],""ops"":[""eq"",""ne""]},""customerSegment"":{""title"":""Сегмент клиента"",""channels"":[""web"",""app""],""ops"":[""eq"",""ne""]},""selector"":{""title"":""CSS-элемент на странице"",""channels"":[""web""],""ops"":[""contains"",""notContains""]},""device"":{""title"":""Тип устройства"",""channels"":[""web""],""ops"":[""in"",""notIn""]},""visits"":{""title"":""Число визитов"",""channels"":[""web""],""ops"":[""gte"",""lte"",""eq"",""ne"",""between""]},""cart"":{""title"":""Продукты в корзине"",""channels"":[""web""],""ops"":[""exists"",""none"",""only"",""quantity"",""amount""]},""history"":{""title"":""Посещённые страницы"",""channels"":[""web""],""ops"":[""exists"",""none"",""count""]},""visitsPeriod"":{""title"":""Посещения: период"",""channels"":[""web""],""parent"":""history"",""ops"":[""eq""]},""visitedUrl"":{""title"":""Посещения: URL"",""channels"":[""web""],""parent"":""history"",""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex"",""current""]},""visitedProductPage"":{""title"":""Посещения: страница продукта"",""channels"":[""web""],""parent"":""history"",""ops"":[""eq"",""ne""]},""visitedCategoryPage"":{""title"":""Посещения: страница категории"",""channels"":[""web""],""parent"":""history"",""ops"":[""eq"",""ne""]},""visitedProductId"":{""title"":""Посещения: ID продукта"",""channels"":[""web""],""parent"":""history"",""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""]},""visitedCategoryId"":{""title"":""Посещения: ID категории"",""channels"":[""web""],""parent"":""history"",""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""]},""visitedCategory"":{""title"":""Посещения: категория"",""channels"":[""web""],""parent"":""history"",""ops"":[""in"",""notIn""]},""visitedProductSegment"":{""title"":""Посещения: сегмент продукта"",""channels"":[""web""],""parent"":""history"",""ops"":[""eq"",""ne""]},""cartSegment"":{""title"":""Корзина: сегмент продукта"",""channels"":[""web""],""parent"":""cart"",""ops"":[""eq"",""ne""]},""operation"":{""title"":""Операция приложения"",""channels"":[""app""],""ops"":[""eq""]},""appEntries"":{""title"":""Число входов в приложение"",""channels"":[""app""],""ops"":[""gte"",""lte"",""eq"",""ne""]}}");
+    Описание = Неопределено;
+    Если Не Словарь.Свойство(КодУсловия, Описание) Тогда
+        Возврат Новый Структура("Оператор,Значение,Операторы", "", "", Новый Массив);
+    КонецЕсли;
+    Операторы = Описание.ops;
+    ОператорыВПриложении = Неопределено;
+    Если Канал = "app" И Описание.Свойство("appOps", ОператорыВПриложении) Тогда
+        Операторы = ОператорыВПриложении;
+    КонецЕсли;
+    Значение = ?(КодУсловия = "visitsPeriod", "all", "");
+    Заголовки = ИзJSON("{""contains"":""Содержит"",""notContains"":""Не содержит"",""startsWith"":""Начинается с"",""endsWith"":""Заканчивается на"",""eq"":""Равно"",""ne"":""Не равно"",""in"":""Одно из значений"",""notIn"":""Ни одно из значений"",""regex"":""Регулярное выражение"",""notRegex"":""Исключить по регулярному выражению"",""current"":""Совпадает с текущей страницей"",""gte"":""Больше или равно"",""lte"":""Меньше или равно"",""between"":""В диапазоне"",""exists"":""Есть такие"",""none"":""Нет таких"",""only"":""Только такие"",""quantity"":""В количестве"",""amount"":""Общая сумма"",""count"":""Число посещений""}");
+    Список = Новый Массив;
+    Для Каждого Оператор Из Операторы Цикл
+        Заголовок = ЗаголовокСравненияТаргетинга(КодУсловия, Оператор);
+        Если ПустаяСтрока(Заголовок) Тогда
+            Заголовок = Заголовки[Оператор];
+        КонецЕсли;
+        Список.Добавить(Новый Структура("Код,Заголовок", Оператор, Заголовок));
+    КонецЦикла;
+    Возврат Новый Структура("Оператор,Значение,Операторы", Операторы[0], Значение, Список);
+КонецФункции
+
+Функция ВариантыЗначенияТаргетинга(КодУсловия, Оператор) Экспорт
+    Варианты = Новый СписокЗначений;
+    Если КодУсловия = "visitsPeriod" Тогда
+        Варианты.Добавить("all", "За всё время");
+        Варианты.Добавить("session", "За сессию");
+        Варианты.Добавить("interval", "Задать интервал");
+    ИначеЕсли КодУсловия = "cart" И Оператор = "quantity" Тогда
+        Варианты.Добавить("total", "Всего");
+        Варианты.Добавить("unique", "Уникальные товары");
+    ИначеЕсли КодУсловия = "device" Тогда
+        Варианты.Добавить("desktop", "ПК");
+        Варианты.Добавить("tablet", "Планшеты");
+        Варианты.Добавить("mobile", "Мобильные");
+    ИначеЕсли КодУсловия = "operation" Тогда
+        Для Каждого Операция Из МВ_ДиспетчерОпераций.РеестрОпераций() Цикл
+            Варианты.Добавить(Операция.Ключ);
+        КонецЦикла;
+    Иначе
+        Справочник = "";
+        Если КодУсловия = "customerSegment" Тогда
+            Справочник = "СегментыПартнеров";
+        ИначеЕсли КодУсловия = "productSegment" Или КодУсловия = "cartSegment" Или КодУсловия = "visitedProductSegment" Тогда
+            Справочник = "СегментыНоменклатуры";
+        ИначеЕсли КодУсловия = "category" Или КодУсловия = "visitedCategory" Тогда
+            Справочник = "ТоварныеКатегории";
+        КонецЕсли;
+        Если Не ПустаяСтрока(Справочник) Тогда
+            Запрос = Новый Запрос("ВЫБРАТЬ РАЗРЕШЕННЫЕ ПЕРВЫЕ 200 Код, Наименование
+                |ИЗ Справочник." + Справочник + "
+                |ГДЕ НЕ ПометкаУдаления УПОРЯДОЧИТЬ ПО Наименование");
+            Выборка = Запрос.Выполнить().Выбрать();
+            Пока Выборка.Следующий() Цикл
+                Варианты.Добавить(СокрЛП(Строка(Выборка.Код)), Выборка.Наименование);
+            КонецЦикла;
+        КонецЕсли;
+    КонецЕсли;
+    Возврат Варианты;
+КонецФункции
+
+Функция ПодготовитьСтрокиУсловия(СтрокиУсловий, Канал)
+    Результат = Новый Массив;
+    Если ТипЗнч(СтрокиУсловий) <> Тип("Массив") Или СтрокиУсловий.Количество() > 80 Тогда
+        ВызватьИсключение "Допускается до 80 строк таргетинга.";
+    КонецЕсли;
+    Словарь = ИзJSON("{""url"":{""title"":""URL текущей страницы"",""channels"":[""web""],""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""]},""productPage"":{""title"":""Страница продукта"",""channels"":[""web""],""ops"":[""eq"",""ne""]},""categoryPage"":{""title"":""Страница категории"",""channels"":[""web""],""ops"":[""eq"",""ne""]},""productId"":{""title"":""ID продукта"",""channels"":[""web"",""app""],""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""],""appOps"":[""contains"",""notContains"",""startsWith"",""endsWith""]},""categoryId"":{""title"":""ID категории"",""channels"":[""web"",""app""],""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""],""appOps"":[""contains"",""notContains"",""startsWith"",""endsWith""]},""category"":{""title"":""Категория"",""channels"":[""web"",""app""],""ops"":[""in"",""notIn""]},""productSegment"":{""title"":""Сегмент продукта"",""channels"":[""web"",""app""],""ops"":[""eq"",""ne""]},""customerSegment"":{""title"":""Сегмент клиента"",""channels"":[""web"",""app""],""ops"":[""eq"",""ne""]},""selector"":{""title"":""CSS-элемент на странице"",""channels"":[""web""],""ops"":[""contains"",""notContains""]},""device"":{""title"":""Тип устройства"",""channels"":[""web""],""ops"":[""in"",""notIn""]},""visits"":{""title"":""Число визитов"",""channels"":[""web""],""ops"":[""gte"",""lte"",""eq"",""ne"",""between""]},""cart"":{""title"":""Продукты в корзине"",""channels"":[""web""],""ops"":[""exists"",""none"",""only"",""quantity"",""amount""]},""history"":{""title"":""Посещённые страницы"",""channels"":[""web""],""ops"":[""exists"",""none"",""count""]},""visitsPeriod"":{""title"":""Посещения: период"",""channels"":[""web""],""parent"":""history"",""ops"":[""eq""]},""visitedUrl"":{""title"":""Посещения: URL"",""channels"":[""web""],""parent"":""history"",""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex"",""current""]},""visitedProductPage"":{""title"":""Посещения: страница продукта"",""channels"":[""web""],""parent"":""history"",""ops"":[""eq"",""ne""]},""visitedCategoryPage"":{""title"":""Посещения: страница категории"",""channels"":[""web""],""parent"":""history"",""ops"":[""eq"",""ne""]},""visitedProductId"":{""title"":""Посещения: ID продукта"",""channels"":[""web""],""parent"":""history"",""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""]},""visitedCategoryId"":{""title"":""Посещения: ID категории"",""channels"":[""web""],""parent"":""history"",""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""]},""visitedCategory"":{""title"":""Посещения: категория"",""channels"":[""web""],""parent"":""history"",""ops"":[""in"",""notIn""]},""visitedProductSegment"":{""title"":""Посещения: сегмент продукта"",""channels"":[""web""],""parent"":""history"",""ops"":[""eq"",""ne""]},""cartSegment"":{""title"":""Корзина: сегмент продукта"",""channels"":[""web""],""parent"":""cart"",""ops"":[""eq"",""ne""]},""operation"":{""title"":""Операция приложения"",""channels"":[""app""],""ops"":[""eq""]},""appEntries"":{""title"":""Число входов в приложение"",""channels"":[""app""],""ops"":[""gte"",""lte"",""eq"",""ne""]}}");
+    Группы = Новый Соответствие;
+    Родители = Новый Соответствие;
+    НомерСтроки = 0;
+    Для Каждого Условие Из СтрокиУсловий Цикл
+        НомерСтроки = НомерСтроки + 1;
+        Если ТипЗнч(Условие) <> Тип("Структура") Тогда
+            ВызватьИсключение "Некорректная строка таргетинга.";
+        КонецЕсли;
+        Описание = Неопределено;
+        Если Условие.Группа < 1 Или Не Словарь.Свойство(Условие.Условие, Описание)
+            Или Описание.channels.Найти(Канал) = Неопределено Тогда
+            ВызватьИсключение СтрШаблон("Недопустимое условие или номер группы в строке %1.", НомерСтроки);
+        КонецЕсли;
+        Операторы = Описание.ops;
+        Если Канал = "app" Тогда
+            ОператорыВПриложении = Неопределено;
+            Если Описание.Свойство("appOps", ОператорыВПриложении) Тогда
+                Операторы = ОператорыВПриложении;
+            КонецЕсли;
+        КонецЕсли;
+        Если Операторы.Найти(Условие.Сравнение) = Неопределено Тогда
+            ВызватьИсключение СтрШаблон("Недопустимое сравнение в строке %1.", НомерСтроки);
+        КонецЕсли;
+        Значение = СокрЛП(Условие.Значение);
+        Если Условие.Сравнение = "regex" Или Условие.Сравнение = "notRegex" Тогда
+            Если СтрДлина(Значение) > 160 Тогда
+                ВызватьИсключение "Допускаются регулярные выражения длиной до 160 символов.";
+            КонецЕсли;
+        КонецЕсли;
+        Если Условие.Условие = "visitsPeriod" Тогда
+            Если Значение <> "all" И Значение <> "session" И Значение <> "interval" Тогда
+                ВызватьИсключение "Выберите период посещений: all, session или interval.";
+            КонецЕсли;
+        ИначеЕсли Условие.Сравнение <> "current"
+            И СтрНайти("|url|productId|categoryId|category|productSegment|customerSegment|selector|device|cartSegment|visitedUrl|visitedProductId|visitedCategoryId|visitedCategory|visitedProductSegment|operation|", "|" + Условие.Условие + "|") > 0
+            И ПустаяСтрока(Значение) Тогда
+            ВызватьИсключение СтрШаблон("Укажите значение в строке %1.", НомерСтроки);
+        КонецЕсли;
+        НижняяГраница = Условие.Порог;
+        ВерхняяГраница = Условие.До;
+        Если Условие.Условие = "visitsPeriod" И Значение = "interval" Тогда
+            НижняяГраница = ДлительностьВСекундах(НижняяГраница, Условие.ЕдиницаОт);
+            ВерхняяГраница = ДлительностьВСекундах(ВерхняяГраница, Условие.ЕдиницаДо);
+        КонецЕсли;
+        Если НижняяГраница < 0 Или ВерхняяГраница < 0 Тогда
+            ВызватьИсключение "Числовые пороги должны быть неотрицательными.";
+        КонецЕсли;
+        Если Условие.Сравнение = "between" Или Условие.ЧисловоеСравнение = "between"
+            Или (Условие.Условие = "visitsPeriod" И Значение = "interval") Тогда
+            Если НижняяГраница > ВерхняяГраница Тогда
+                ВызватьИсключение СтрШаблон("Перепутаны границы диапазона в строке %1.", НомерСтроки);
+            КонецЕсли;
+        КонецЕсли;
+        Если СтрНайти("|quantity|amount|count|", "|" + Условие.Сравнение + "|") > 0 Тогда
+            Если СтрНайти("|gte|lte|eq|ne|between|", "|" + Условие.ЧисловоеСравнение + "|") = 0 Тогда
+                ВызватьИсключение СтрШаблон("Укажите числовое сравнение в строке %1.", НомерСтроки);
+            КонецЕсли;
+            Если Условие.Условие = "cart" И Условие.ЧисловоеСравнение <> "gte"
+                И Условие.ЧисловоеСравнение <> "between" Тогда
+                ВызватьИсключение "Для корзины доступны сравнения «Больше или равно» и «В диапазоне».";
+            КонецЕсли;
+        КонецЕсли;
+        Если Условие.Сравнение = "quantity" И Значение <> "" И Значение <> "total" И Значение <> "unique" Тогда
+            ВызватьИсключение "Укажите способ подсчета корзины: total или unique.";
+        КонецЕсли;
+        Правило = Новый Структура("field,op,value,min,max,compare,children",
+            Условие.Условие, Условие.Сравнение, Значение, НижняяГраница, ВерхняяГраница,
+            Условие.ЧисловоеСравнение, Новый Массив);
+        ПравилаГруппы = Группы.Получить(Условие.Группа);
+        Если ПравилаГруппы = Неопределено Тогда
+            ПравилаГруппы = Новый Массив;
+            Группы.Вставить(Условие.Группа, ПравилаГруппы);
+        КонецЕсли;
+        ОжидаемыйРодитель = Неопределено;
+        Если Описание.Свойство("parent", ОжидаемыйРодитель) Тогда
+            Родитель = Родители.Получить(Условие.Родитель);
+            Если Родитель = Неопределено Или Родитель.Группа <> Условие.Группа
+                Или Родитель.Правило.field <> ОжидаемыйРодитель Тогда
+                ВызватьИсключение СтрШаблон("Укажите предшествующую строку %1 в той же группе для строки %2.",
+                    ОжидаемыйРодитель, НомерСтроки);
+            КонецЕсли;
+            Родитель.Правило.children.Добавить(Правило);
+        Иначе
+            Если Условие.Родитель <> 0 Тогда
+                ВызватьИсключение СтрШаблон("Верхняя строка %1 не может иметь родителя.", НомерСтроки);
+            КонецЕсли;
+            ПравилаГруппы.Добавить(Правило);
+            Родители.Вставить(НомерСтроки, Новый Структура("Группа,Правило", Условие.Группа, Правило));
+        КонецЕсли;
+    КонецЦикла;
+    Для Каждого Группа Из Группы Цикл
+        Результат.Добавить(Группа.Значение);
+    КонецЦикла;
+    Возврат Результат;
+КонецФункции
+
+Функция ДлительностьВСекундах(Значение, Единица) Экспорт
+    Если Значение < 0 Тогда
+        ВызватьИсключение "Длительность должна быть неотрицательной.";
+    КонецЕсли;
+    Если Единица = "Секунда" Тогда
+        Возврат Значение;
+    ИначеЕсли Единица = "Минута" Тогда
+        Возврат Значение * 60;
+    ИначеЕсли Единица = "Час" Тогда
+        Возврат Значение * 3600;
+    ИначеЕсли Единица = "День" Тогда
+        Возврат Значение * 86400;
+    КонецЕсли;
+    ВызватьИсключение "Выберите единицу измерения длительности.";
+КонецФункции
+
+Функция ПравилаВсплывания(ТекстНастроек) Экспорт
+    Если ПустаяСтрока(ТекстНастроек) Тогда
+        Возврат Неопределено;
+    КонецЕсли;
+    Настройки = ИзJSON(ТекстНастроек);
+    Если Настройки.Режим = "targeting" Тогда
+        Возврат Неопределено;
+    КонецЕсли;
+    Если Настройки.Режим <> "behavior" Или (Настройки.Метод <> "all" И Настройки.Метод <> "any") Тогда
+        ВызватьИсключение "Выберите режим всплывания и способ объединения условий.";
+    КонецЕсли;
+    Условия = Новый Массив;
+    Для Каждого СтрокаУсловия Из Настройки.Условия Цикл
+        Если Не СтрокаУсловия.Включено Тогда
+            Продолжить;
+        КонецЕсли;
+        Порог = СтрокаУсловия.Порог;
+        Поле = СтрокаУсловия.Поле;
+        Если Поле <> "exit" И (ТипЗнч(Порог) <> Тип("Число") Или Порог <= 0) Тогда
+            Названия = Новый Структура("scroll,pageTime,siteTime,pages,idle",
+                "процент прочтения страницы", "время на странице", "время на сайте", "число посещённых страниц", "время неактивности");
+            Название = "";
+            Если Названия.Свойство(Поле, Название) Тогда
+                ВызватьИсключение СтрШаблон("Укажите %1 больше нуля.", Название);
+            КонецЕсли;
+        КонецЕсли;
+        Если Поле = "pages" И Цел(Порог) <> Порог Тогда
+            ВызватьИсключение "Число посещённых страниц должно быть целым.";
+        КонецЕсли;
+        Если Поле = "pageTime" Или Поле = "siteTime" Или Поле = "idle" Тогда
+            Порог = ДлительностьВСекундах(Порог, СтрокаУсловия.Единица);
+        ИначеЕсли Поле = "scroll" И Порог > 100 Тогда
+            ВызватьИсключение "Глубина просмотра должна быть больше 0 и не больше 100%.";
+        ИначеЕсли Поле = "pages" И СтрокаУсловия.Период <> "session" И СтрокаУсловия.Период <> "all" Тогда
+            ВызватьИсключение "Выберите период подсчета страниц.";
+        ИначеЕсли СтрНайти("|exit|scroll|pages|idle|", "|" + Поле + "|") = 0 Тогда
+            ВызватьИсключение "Неизвестное условие всплывания.";
+        КонецЕсли;
+        Если Порог < 0 Тогда
+            ВызватьИсключение "Порог условия всплывания должен быть неотрицательным.";
+        КонецЕсли;
+        Условия.Добавить(Новый Структура("field,min,scope", Поле, Порог, СтрокаУсловия.Период));
+    КонецЦикла;
+    Если Условия.Количество() = 0 Тогда
+        ВызватьИсключение "Включите хотя бы одно условие всплывания Popup.";
+    КонецЕсли;
+    Возврат Новый Структура("mode,items", Настройки.Метод, Условия);
+КонецФункции
+
+#КонецОбласти
+
+
+Функция КодОбработчикаТаргетинга() Экспорт
+    Возврат "// Общий механизм проверок для Popup, InApp и встроенных виджетов.
+|(function (window) {
+|  'use strict';
+|  if (window.MPSProcessing) return;
+|  const document = window.document;
+|  const location = window.location;
+|  let context = {}, provider, controller, tracking = false;
+|  let factCache = new Map(), pending = new Map();
+|  let url, pageToken = 0, lastAction, siteStarted, scroll = 0, exit = false;
+|  let sessionPages = 0, allPages = 0, pageActive = 0, siteActive = 0, lastTick = 0, wasVisible = false;
+|  let visitTimer;
+|  const listeners = new Set();
+|  const sessionKey = 'mpsprocessing:session';
+|  const historyKey = 'mpsprocessing:pages';
+|  const sessionTimeout = 30 * 60 * 1000;
+|  const needsFacts = new Set(['customerSegment', 'productSegment', 'cart', 'history', 'visits', 'appEntries']);
+|  const now = () => Date.now();
+|
+|  function read(storage, key) {
+|    try { return JSON.parse(storage.getItem(key)); } catch (_) { return undefined; }
+|  }
+|
+|  function write(storage, key, data) {
+|    try { storage.setItem(key, JSON.stringify(data)); } catch (_) { /* Действует счётчик вкладки. */ }
+|  }
+|
+|  function notify() {
+|    for (const listener of listeners) listener();
+|  }
+|
+|  function resetFacts() {
+|    controller?.abort();
+|    controller = new AbortController();
+|    factCache = new Map();
+|    pending = new Map();
+|  }
+|
+|  function tickTime() {
+|    const time = now();
+|    const visible = document.visibilityState === 'visible';
+|    if (lastTick && wasVisible && visible) {
+|      const elapsed = Math.max(0, time - lastTick);
+|      pageActive += elapsed;
+|      siteActive += elapsed;
+|    }
+|    lastTick = time;
+|    wasVisible = visible;
+|  }
+|
+|  function saveVisit() {
+|    write(window.sessionStorage, sessionKey, {started: siteStarted, pages: sessionPages, updated: now(), active: siteActive});
+|  }
+|
+|  function syncPage() {
+|    if (url === location.href) return;
+|    const time = now();
+|    tickTime();
+|    if (url === undefined && tracking) {
+|      const session = read(window.sessionStorage, sessionKey);
+|      if (session && time - session.updated < sessionTimeout) {
+|        siteStarted = session.started;
+|        sessionPages = session.pages;
+|        siteActive = session.active || 0;
+|      } else {
+|        siteStarted = time;
+|      }
+|      allPages = read(window.localStorage, historyKey) || 0;
+|    } else {
+|      const {device, sessionId} = context;
+|      context = {device, sessionId};
+|    }
+|    url = location.href;
+|    pageToken++;
+|    lastAction = time;
+|    pageActive = 0;
+|    exit = false;
+|    scroll = 0;
+|    if (tracking) {
+|      sessionPages++;
+|      allPages++;
+|      write(window.localStorage, historyKey, allPages);
+|      saveVisit();
+|    }
+|    resetFacts();
+|  }
+|
+|  function activate() {
+|    if (tracking) return;
+|    tracking = true;
+|    url = undefined;
+|    syncPage();
+|    if (!visitTimer) visitTimer = setInterval(() => { syncPage(); tickTime(); saveVisit(); }, 1000);
+|  }
+|
+|  function deactivate() {
+|    if (!tracking) return;
+|    saveVisit();
+|    clearInterval(visitTimer);
+|    visitTimer = undefined;
+|    tracking = false;
+|    context = {};
+|    resetFacts();
+|    notify();
+|  }
+|
+|  function updateContext(patch) {
+|    syncPage();
+|    if (!patch || typeof patch !== 'object' || Array.isArray(patch)) throw new TypeError('Expected MPS context');
+|    context = {...context, ...patch};
+|    resetFacts();
+|    notify();
+|  }
+|
+|  function device() {
+|    if (context.device) return context.device;
+|    const ua = window.navigator.userAgent;
+|    if (/iPad|Tablet|Android(?!.*Mobile)/i.test(ua)) return 'tablet';
+|    return /Mobile|iPhone|iPod/i.test(ua) ? 'mobile' : 'desktop';
+|  }
+|
+|  function updateScroll() {
+|    const room = document.documentElement.scrollHeight - window.innerHeight;
+|    scroll = Math.max(scroll, room <= 0 ? 100 : Math.min(100, 100 * Math.max(0, window.scrollY) / room));
+|  }
+|
+|  function activity() {
+|    if (url !== undefined) { syncPage(); lastAction = now(); }
+|  }
+|
+|  window.addEventListener('scroll', () => { if (url !== undefined) { activity(); updateScroll(); } }, {passive: true});
+|  for (const event of ['pointermove', 'pointerdown', 'keydown', 'touchstart']) {
+|    document.addEventListener(event, activity, {passive: true});
+|  }
+|  document.addEventListener('mouseout', event => {
+|    if (url !== undefined && device() === 'desktop' && !event.relatedTarget
+|        && (event.clientY <= 0 || event.clientX <= 0 || event.clientY >= window.innerHeight || event.clientX >= window.innerWidth)) {
+|      syncPage();
+|      exit = true;
+|      notify();
+|    }
+|  });
+|  document.addEventListener('visibilitychange', () => {
+|    if (url === undefined) return;
+|    tickTime();
+|    if (document.visibilityState === 'visible') lastAction = now();
+|  });
+|  window.addEventListener('pagehide', () => { if (url !== undefined) { tickTime(); saveVisit(); } });
+|
+|  function behaviorPassed(behavior) {
+|    if (!behavior) return true;
+|    if (!tracking) return false;
+|    tickTime();
+|    updateScroll();
+|    const values = behavior.items.map(rule => {
+|      switch (rule.field) {
+|        case 'exit': return device() === 'desktop' && exit;
+|        case 'scroll': return scroll >= rule.min;
+|        case 'pageTime': return pageActive >= rule.min * 1000;
+|        case 'siteTime': return siteActive >= rule.min * 1000;
+|        case 'pages': return (rule.scope === 'session' ? sessionPages : allPages) >= rule.min;
+|        case 'idle': return document.visibilityState === 'visible' && now() - lastAction >= rule.min * 1000;
+|        default: return false;
+|      }
+|    });
+|    return values.length > 0 && (behavior.mode === 'all' ? values.every(Boolean) : values.some(Boolean));
+|  }
+|
+|  const passAll = values => values.includes(false) ? false : values.includes(undefined) ? undefined : true;
+|  const passAny = values => values.includes(true) ? true : values.includes(undefined) ? undefined : false;
+|  const list = value => String(value).split(/[\n,]+/).map(item => item.trim()).filter(Boolean);
+|
+|  function regex(value, pattern, negate) {
+|    // Ограничиваем объём работы синхронного регулярного выражения в основном потоке.
+|    if (typeof pattern !== 'string' || pattern.length > 160 || String(value).length > 2048) return false;
+|    if (/\\[1-9]|\(\?[=!<]|\)[*+?{]/.test(pattern)) return false;
+|    if ((pattern.match(/(?<!\\)[*+{]/g) || []).length > 2) return false;
+|    const result = new RegExp(pattern, 'u').test(value);
+|    return negate ? !result : result;
+|  }
+|
+|  function compare(value, rule) {
+|    if (value === undefined || value === null) return undefined;
+|    const expected = typeof value === 'number' ? rule.min : rule.value;
+|    try {
+|      switch (rule.op) {
+|        case 'eq': return value === expected;
+|        case 'ne': return value !== expected;
+|        case 'contains': return String(value).includes(expected);
+|        case 'notContains': return !String(value).includes(expected);
+|        case 'startsWith': return String(value).startsWith(expected);
+|        case 'endsWith': return String(value).endsWith(expected);
+|        case 'in': return list(expected).includes(value);
+|        case 'notIn': return !list(expected).includes(value);
+|        case 'regex': return regex(value, expected, false);
+|        case 'notRegex': return regex(value, expected, true);
+|        case 'current': return value === url;
+|        case 'gte': return value >= expected;
+|        case 'lte': return value <= expected;
+|        case 'between': return value >= expected && value <= rule.max;
+|        default: return false;
+|      }
+|    } catch (_) { return false; }
+|  }
+|
+|  function belongs(values, rule) {
+|    if (!Array.isArray(values)) return undefined;
+|    const found = values.includes(rule.value);
+|    return rule.op === 'eq' ? found : !found;
+|  }
+|
+|  function rowFilter(rule, row, facts) {
+|    switch (rule.field) {
+|      case 'cartSegment': case 'visitedProductSegment': return belongs(row.productSegments, rule);
+|      case 'visitedUrl': return compare(row.url, rule);
+|      case 'visitedProductId': return compare(row.productId, rule);
+|      case 'visitedCategoryId': case 'visitedCategory': return compare(row.categoryId, rule);
+|      case 'visitedProductPage': return row.pageType === undefined ? undefined : (row.pageType === 'product') === (rule.op === 'eq');
+|      case 'visitedCategoryPage': return row.pageType === undefined ? undefined : (row.pageType === 'category') === (rule.op === 'eq');
+|      case 'visitsPeriod': {
+|        if (rule.value === 'all') return true;
+|        if (rule.value === 'session') {
+|          const currentSession = context.sessionId ?? (facts.sessionId);
+|          return currentSession == null || row.sessionId == null ? undefined : row.sessionId === currentSession;
+|        }
+|        if (rule.value === 'interval' && Number.isFinite(row.at)) {
+|          const age = (now() - row.at) / 1000;
+|          return rule.min <= age && age <= rule.max;
+|        }
+|        return undefined;
+|      }
+|      default: return false;
+|    }
+|  }
+|
+|  function aggregate(rule, rows, facts) {
+|    if (!Array.isArray(rows)) return undefined;
+|    const matched = [];
+|    const matches = rows.map(row => {
+|      const result = passAll(rule.children.map(child => rowFilter(child, row, facts)));
+|      if (result === true) matched.push(row);
+|      return result;
+|    });
+|    const any = passAny(matches);
+|    if (rule.op === 'exists') return any;
+|    if (rule.op === 'none') return any === undefined ? undefined : !any;
+|    if (rule.op === 'only') return rows.length > 0 && passAll(matches);
+|    if (matches.includes(undefined)) return undefined;
+|    let total = matched.length;
+|    if (rule.op === 'quantity' && rule.value === 'unique') {
+|      if (matched.some(row => typeof row.productId !== 'string')) return undefined;
+|      total = new Set(matched.map(row => row.productId)).size;
+|    } else if (rule.op === 'quantity' || rule.op === 'amount') {
+|      const key = rule.op === 'quantity' ? 'quantity' : 'lineAmount';
+|      if (matched.some(row => !Number.isFinite(row[key]))) return undefined;
+|      total = matched.reduce((sum, row) => sum + row[key], 0);
+|    }
+|    return compare(total, {...rule, op: rule.compare});
+|  }
+|
+|  function evaluateRule(rule, facts) {
+|    switch (rule.field) {
+|      case 'url': return compare(url, rule);
+|      case 'productPage': case 'categoryPage': {
+|        const type = rule.field === 'productPage' ? 'product' : 'category';
+|        return context.pageType === undefined ? undefined : (context.pageType === type) === (rule.op === 'eq');
+|      }
+|      case 'productId': case 'categoryId': return compare(context[rule.field], rule);
+|      case 'category': return compare(context.categoryId, rule);
+|      case 'selector':
+|        try { return Boolean(document.querySelector(rule.value)) === (rule.op === 'contains'); } catch (_) { return false; }
+|      case 'device': return compare(device(), rule);
+|      case 'visits': case 'appEntries': return compare(facts[rule.field], rule);
+|      case 'operation': return compare(context.operation, rule);
+|      case 'customerSegment': return belongs(facts.customerSegments, rule);
+|      case 'productSegment': return belongs(facts.productSegments, rule);
+|      case 'history': case 'cart': return aggregate(rule, facts[rule.field], facts);
+|      default: return false;
+|    }
+|  }
+|
+|  function evaluateTree(nodes, facts, logic = 'and') {
+|    const waiting = [];
+|    for (const node of nodes) {
+|      const evaluated = node.logic
+|        ? evaluateTree(node.children, facts, node.logic)
+|        : {value: evaluateRule(node, facts), waiting: [node]};
+|      if (logic === 'not') {
+|        return {value: evaluated.value === undefined ? undefined : !evaluated.value, waiting: evaluated.waiting};
+|      }
+|      if (logic === 'and' && evaluated.value === false) return {value: false, waiting: []};
+|      if (logic === 'or' && evaluated.value === true) return {value: true, waiting: []};
+|      if (evaluated.value === undefined) waiting.push(...evaluated.waiting);
+|    }
+|    return {value: waiting.length ? undefined : logic === 'and', waiting};
+|  }
+|
+|  function requestFacts(rules, key) {
+|    if (!tracking || !provider || pending.has(key) || pending.size >= 24) return;
+|    const signal = controller.signal;
+|    const fields = [...new Set(rules.map(rule => rule.field).filter(field => needsFacts.has(field)))];
+|    if (!fields.length) return;
+|    pending.set(key, true);
+|    const timeout = setTimeout(() => {
+|      if (!signal.aborted) { pending.delete(key); factCache.delete(key); }
+|    }, 30000);
+|    const params = {url, pageType: context.pageType, productId: context.productId,
+|      categoryId: context.categoryId, sessionId: context.sessionId};
+|    const segments = {customer: new Set(), product: new Set()};
+|    for (const rule of rules.flatMap(rule => [rule, ...rule.children])) {
+|      if (rule.field === 'customerSegment') segments.customer.add(rule.value);
+|      if (['productSegment', 'cartSegment', 'visitedProductSegment'].includes(rule.field)) segments.product.add(rule.value);
+|    }
+|    // Провайдер разрешает личность клиента по доверенной сессии приложения.
+|    Promise.resolve().then(() => provider({key, fields, context: params, signal,
+|      segments: {customer: [...segments.customer], product: [...segments.product]}})).then(result => {
+|      if (signal.aborted || !result || typeof result !== 'object') return;
+|      const facts = {};
+|      const names = {customerSegment: 'customerSegments', productSegment: 'productSegments'};
+|      for (const field of fields) {
+|        const name = names[field] || field;
+|        if (Object.hasOwn(result, name)) facts[name] = result[name];
+|      }
+|      if (typeof result.sessionId === 'string') facts.sessionId = result.sessionId;
+|      factCache.set(key, facts);
+|      notify();
+|    }).catch(() => { /* При ошибке факты остаются неизвестными. */ });
+|    signal.addEventListener('abort', () => clearTimeout(timeout), {once: true});
+|  }
+|
+|  function eligible(targeting, behavior, key) {
+|    if (!Array.isArray(targeting)) return false;
+|    syncPage();
+|    if (!behaviorPassed(behavior)) return false;
+|    if (!targeting.length) return true;
+|    const facts = factCache.get(key) || {};
+|    const result = evaluateTree(targeting, facts);
+|    if (result.value === true) return true;
+|    requestFacts(result.waiting, key);
+|    return false;
+|  }
+|
+|  window.MPSProcessing = Object.freeze({eligible, updateContext, activate, deactivate,
+|    sessionIdentity() { syncPage(); return context.sessionId || String(siteStarted); },
+|    pageToken() { syncPage(); return pageToken; },
+|    setFactProvider(value) {
+|      if (value !== undefined && typeof value !== 'function') throw new TypeError('Expected fact provider');
+|      provider = value;
+|      resetFacts();
+|      notify();
+|    },
+|    subscribe(listener) { listeners.add(listener); return () => listeners.delete(listener); },
+|  });
+|})(window);";
+КонецФункции
+
+
+Функция ПравилаТаргетинга(ТекстНастроек, Канал) Экспорт
+    Если ПустаяСтрока(ТекстНастроек) Тогда
+        Возврат Новый Массив;
+    КонецЕсли;
+    ОсталосьУзлов = 80;
+    Возврат ПодготовитьУзлыТаргетинга(ИзJSON(ТекстНастроек), Канал, 0, ОсталосьУзлов);
+КонецФункции
+
+Функция ПодготовитьУзлыТаргетинга(Узлы, Канал, Глубина, ОсталосьУзлов)
+    Если ТипЗнч(Узлы) <> Тип("Массив") Или Глубина > 12 Тогда
+        ВызватьИсключение "Недопустимая структура дерева таргетинга.";
+    КонецЕсли;
+    Результат = Новый Массив;
+    Для Каждого Узел Из Узлы Цикл
+        ОсталосьУзлов = ОсталосьУзлов - 1;
+        Если ОсталосьУзлов < 0 Тогда
+            ВызватьИсключение "Допускается до 80 узлов дерева таргетинга.";
+        КонецЕсли;
+        Если ПустаяСтрока(Узел.Логика) Тогда
+            СтрокиУсловия = Новый Массив;
+            СтрокиУсловия.Добавить(СтрокаПроверкиТаргетинга(Узел, 0));
+            Для Каждого Потомок Из Узел.Дети Цикл
+                ОсталосьУзлов = ОсталосьУзлов - 1;
+                Если ОсталосьУзлов < 0 Или Не ПустаяСтрока(Потомок.Логика) Или Потомок.Дети.Количество() <> 0 Тогда
+                    ВызватьИсключение "Вложенный отбор корзины или посещений должен состоять из условий без групп.";
+                КонецЕсли;
+                СтрокиУсловия.Добавить(СтрокаПроверкиТаргетинга(Потомок, 1));
+            КонецЦикла;
+            Результат.Добавить(ПодготовитьСтрокиУсловия(СтрокиУсловия, Канал)[0][0]);
+        Иначе
+            Операция = "";
+            Если Узел.Логика = "И" Тогда
+                Операция = "and";
+            ИначеЕсли Узел.Логика = "ИЛИ" Тогда
+                Операция = "or";
+            ИначеЕсли Узел.Логика = "НЕ" Тогда
+                Операция = "not";
+            Иначе
+                ВызватьИсключение "Выберите И, ИЛИ или НЕ.";
+            КонецЕсли;
+            Дети = ПодготовитьУзлыТаргетинга(Узел.Дети, Канал, Глубина + 1, ОсталосьУзлов);
+            Если Дети.Количество() = 0 Или (Операция = "not" И Дети.Количество() <> 1) Тогда
+                ВызватьИсключение "Заполните группу условий. В группе НЕ должен быть один дочерний узел.";
+            КонецЕсли;
+            Результат.Добавить(Новый Структура("logic,children", Операция, Дети));
+        КонецЕсли;
+    КонецЦикла;
+    Возврат Результат;
+КонецФункции
+
+Функция СтрокаПроверкиТаргетинга(Узел, Родитель)
+    СтрокаУсловия = Новый Структура("Группа,Родитель,Условие,Сравнение,Значение,ЧисловоеСравнение,Порог,ЕдиницаОт,До,ЕдиницаДо");
+    ЗаполнитьЗначенияСвойств(СтрокаУсловия, Узел);
+    СтрокаУсловия.Группа = 1;
+    СтрокаУсловия.Родитель = Родитель;
+    Возврат СтрокаУсловия;
+КонецФункции
+
+Функция ПериодИзИмени(Имя) Экспорт
+    Если Имя = "День" Тогда
+        Возврат Перечисления.ПериодыДействий.День;
+    ИначеЕсли Имя = "Час" Тогда
+        Возврат Перечисления.ПериодыДействий.Час;
+    ИначеЕсли Имя = "Минута" Тогда
+        Возврат Перечисления.ПериодыДействий.Минута;
+    ИначеЕсли Имя = "Секунда" Тогда
+        Возврат Перечисления.ПериодыДействий.Секунда;
+    КонецЕсли;
+    Возврат Перечисления.ПериодыДействий.ПустаяСсылка();
+КонецФункции
+
+Функция ИмяПериода(Период) Экспорт
+    Если Не ЗначениеЗаполнено(Период) Тогда
+        Возврат "";
+    КонецЕсли;
+    Возврат ОбщегоНазначения.ИмяЗначенияПеречисления(Период);
+КонецФункции
+
+Функция СписокЕдиницВремени(Количество, Падеж) Экспорт
+    Список = Новый СписокЗначений;
+    Список.Добавить(Перечисления.ПериодыДействий.День);
+    Список.Добавить(Перечисления.ПериодыДействий.Час);
+    Список.Добавить(Перечисления.ПериодыДействий.Минута);
+    Список.Добавить(Перечисления.ПериодыДействий.Секунда);
+    СлужебныйПКМП.СклонениеПредставленийПеречисленийВСпискеПоЧисловомуЗначению(Список, Количество, Падеж);
+    Для Каждого Вариант Из Список Цикл
+        Слова = СтрРазделить(Вариант.Представление, " ", Ложь);
+        Если Слова.Количество() > 1 Тогда
+            Вариант.Представление = Слова[Слова.ВГраница()];
+        КонецЕсли;
+    КонецЦикла;
+    Возврат Список;
+КонецФункции
+
+Функция ЧастотаПоказа(ОбъектСообщения) Экспорт
+    Режим = ОбъектСообщения.РежимЧастотыПоказа;
+    Если ПустаяСтрока(Режим) Или Режим = "once" Тогда
+        Возврат Новый Структура("mode,seconds", "once", 0);
+    ИначеЕсли Режим = "session" Тогда
+        Возврат Новый Структура("mode,seconds", "session", 0);
+    ИначеЕсли Режим = "interval" И ОбъектСообщения.КоличествоПериодовПоказа > 0 Тогда
+        Интервал = ДлительностьВСекундах(ОбъектСообщения.КоличествоПериодовПоказа, ИмяПериода(ОбъектСообщения.ПериодЧастотыПоказа));
+        Возврат Новый Структура("mode,seconds", "interval", Интервал);
+    КонецЕсли;
+    ВызватьИсключение "Укажите режим и положительный интервал частоты показа.";
+КонецФункции
+
+#Область РедактированиеПараметровТаргетинга
+
+// Одни и те же признаки используются для окна ввода и подписи в дереве.
+Функция ПоляПараметровТаргетинга(Условие, Сравнение, ЗначениеУсловия, ЧисловоеСравнение) Экспорт
+    СПодсчетом = СтрНайти("|quantity|amount|count|", "|" + Сравнение + "|") > 0;
+    Интервал = Условие = "visitsPeriod" И ЗначениеУсловия = "interval";
+    ЧислоСобытий = Условие = "visits" Или Условие = "appEntries";
+    УсловияСоЗначением = "|url|productId|categoryId|category|productSegment|customerSegment|selector|device|"
+        + "cartSegment|visitedUrl|visitedProductId|visitedCategoryId|visitedCategory|visitedProductSegment|operation|visitsPeriod|";
+    ЕстьЗначение = (СтрНайти(УсловияСоЗначением, "|" + Условие + "|") > 0 И Сравнение <> "current")
+        Или (Условие = "cart" И Сравнение = "quantity");
+    ЕстьВерхняяГраница = Интервал Или Сравнение = "between" Или (СПодсчетом И ЧисловоеСравнение = "between");
+    Возврат Новый Структура("Значение,ЧисловоеСравнение,Порог,До,Периоды",
+        ЕстьЗначение, СПодсчетом, СПодсчетом Или Интервал Или ЧислоСобытий, ЕстьВерхняяГраница, Интервал);
+КонецФункции
+
+Функция ЗаголовокСравненияТаргетинга(Условие, Сравнение) Экспорт
+    Если Сравнение = "eq" Или Сравнение = "ne" Тогда
+        Если СтрНайти("|productPage|categoryPage|visitedProductPage|visitedCategoryPage|", "|" + Условие + "|") > 0 Тогда
+            Возврат ?(Сравнение = "eq", "Да", "Нет");
+        ИначеЕсли СтрНайти("|productSegment|customerSegment|cartSegment|visitedProductSegment|", "|" + Условие + "|") > 0 Тогда
+            Возврат ?(Сравнение = "eq", "Входит", "Не входит");
+        КонецЕсли;
+        Возврат ?(Сравнение = "eq", "Равно", "Не равно");
+    КонецЕсли;
+    Возврат "";
+КонецФункции
+
+Функция ПредставлениеПараметровТаргетинга(СтрокаУсловия, Канал) Экспорт
+    Если ПустаяСтрока(СтрокаУсловия.Условие) Тогда
+        Возврат "";
+    КонецЕсли;
+    ВидУсловия = СтрокаУсловия.Условие;
+    Режим = СтрокаУсловия.Сравнение;
+    Описание = НастройкиНовогоУсловия(ВидУсловия, Канал);
+    Части = Новый Массив;
+    Если ВидУсловия <> "visitsPeriod" Тогда
+        Для Каждого Оператор Из Описание.Операторы Цикл
+            Если Оператор.Код = Режим Тогда
+                Части.Добавить(Оператор.Заголовок);
+                Прервать;
+            КонецЕсли;
+        КонецЦикла;
+    КонецЕсли;
+    Поля = ПоляПараметровТаргетинга(ВидУсловия, Режим, СтрокаУсловия.Значение, СтрокаУсловия.ЧисловоеСравнение);
+    Если Поля.Значение И Не ПустаяСтрока(СтрокаУсловия.Значение) Тогда
+        Варианты = ВариантыЗначенияТаргетинга(ВидУсловия, Режим);
+        Вариант = Варианты.НайтиПоЗначению(СтрокаУсловия.Значение);
+        Части.Добавить(?(Вариант = Неопределено, СтрокаУсловия.Значение, Вариант.Представление));
+    КонецЕсли;
+    Если Поля.ЧисловоеСравнение Тогда
+        КодСравнения = СтрокаУсловия.ЧисловоеСравнение;
+        Заголовок = ЗаголовокСравненияТаргетинга("", КодСравнения);
+        Если ПустаяСтрока(Заголовок) Тогда
+            Заголовки = Новый Структура("gte,lte,between", "Больше или равно", "Меньше или равно", "В диапазоне");
+            Заголовки.Свойство(КодСравнения, Заголовок);
+        КонецЕсли;
+        Если ЗначениеЗаполнено(Заголовок) Тогда
+            Части.Добавить(Заголовок);
+        КонецЕсли;
+    КонецЕсли;
+    Если Поля.Порог Тогда
+        НижняяГраница = Строка(СтрокаУсловия.Порог);
+        ВерхняяГраница = Строка(СтрокаУсловия.До);
+        Если Поля.Периоды Тогда
+            НижняяГраница = ПредставлениеДлительностиТаргетинга(СтрокаУсловия.Порог, СтрокаУсловия.ЕдиницаОт);
+            ВерхняяГраница = ПредставлениеДлительностиТаргетинга(СтрокаУсловия.До, СтрокаУсловия.ЕдиницаДо);
+        КонецЕсли;
+        Части.Добавить(?(Поля.До, НижняяГраница + " — " + ВерхняяГраница, НижняяГраница));
+    КонецЕсли;
+    Возврат СтрСоединить(Части, " · ");
+КонецФункции
+
+Функция ПредставлениеДлительностиТаргетинга(Количество, Единица)
+    Варианты = СписокЕдиницВремени(Количество, "Винительный");
+    Вариант = Варианты.НайтиПоЗначению(Единица);
+    Возврат Строка(Количество) + ?(Вариант = Неопределено, "", " " + Вариант.Представление);
+КонецФункции
+
+Процедура УстановитьУсловноеОформлениеДереваТаргетинга(Форма) Экспорт
+    ОбщегоНазначения.УстановитьУсловноеОформлениеСпискаВыбора(
+        Форма, "Таргетинг_Условие", "СтрокиТаргетинга.Условие");
+    СкрытьКолонкиТаргетинга(Форма, "ТаргетингЛогика", "Логика", ВидСравненияКомпоновкиДанных.Равно);
+    СкрытьКолонкиТаргетинга(Форма, "Таргетинг_Условие,Таргетинг_Представление", "Логика", ВидСравненияКомпоновкиДанных.НеРавно);
+    СкрытьКолонкиТаргетинга(Форма, "Таргетинг_Представление", "Условие", ВидСравненияКомпоновкиДанных.Равно);
+КонецПроцедуры
+
+Процедура СкрытьКолонкиТаргетинга(Форма, Колонки, ПолеОтбора, Сравнение)
+    Правило = Форма.УсловноеОформление.Элементы.Добавить();
+    Для Каждого Колонка Из СтрРазделить(Колонки, ",") Цикл
+        Поле = Правило.Поля.Элементы.Добавить();
+        Поле.Поле = Новый ПолеКомпоновкиДанных(Колонка);
+    КонецЦикла;
+    ОбщегоНазначенияКлиентСервер.ДобавитьЭлементКомпоновки(
+        Правило.Отбор, "СтрокиТаргетинга." + ПолеОтбора, Сравнение, "", , Истина);
+    Правило.Оформление.УстановитьЗначениеПараметра("Видимость", Ложь);
+    Правило.Оформление.УстановитьЗначениеПараметра("Отображать", Ложь);
+    Правило.Оформление.УстановитьЗначениеПараметра("Доступность", Ложь);
+КонецПроцедуры
+
+#КонецОбласти

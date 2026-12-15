@@ -624,6 +624,7 @@
   <roles>Role.ЧтениеРассылокОтчетов</roles>
   <roles>Role.ЧтениеУчетныхЗаписейЭлектроннойПочты</roles>
   <roles>Role.ЧтениеШаблоновСообщений</roles>
+  <roles>Role.ЛокальныйAPIРозницы</roles>
   <commonTemplates>CommonTemplate.ДанныеПечатиОбщиеРеквизиты</commonTemplates>
   <commonTemplates>CommonTemplate.ДанныеПечатиРегистрСимволов</commonTemplates>
   <commonTemplates>CommonTemplate.ИнструкцияКакВыполнитьНастройкуМакетаOfficeOpen</commonTemplates>
@@ -987,6 +988,9 @@
   <commonModules>CommonModule.Логирование</commonModules>
   <commonModules>CommonModule.СообщенияВПриложениеПКМП</commonModules>
   <commonModules>CommonModule.МониторЗаданийПКМП</commonModules>
+  <commonModules>CommonModule.ПродуктовыеРекомендацииПКМП</commonModules>
+  <commonModules>CommonModule.ПроверкаКлиентаMPS</commonModules>
+  <commonModules>CommonModule.ОперацииHTTPMPS</commonModules>
   <commonAttributes>CommonAttribute.ОтредактированныеПредопределенныеРеквизиты</commonAttributes>
   <commonAttributes>CommonAttribute.ОбъектныйИД</commonAttributes>
   <commonAttributes>CommonAttribute.ЗаполненоКорректно</commonAttributes>
@@ -1000,6 +1004,7 @@
   <httpServices>HTTPService.СообщенияИнтерфейса</httpServices>
   <httpServices>HTTPService.ТоварныеВиджеты</httpServices>
   <httpServices>HTTPService.ОткрытаяАвторизацияПочтовогоСервиса</httpServices>
+  <httpServices>HTTPService.MPSAPI</httpServices>
   <eventSubscriptions>EventSubscription.ВариантыОтчетовПередУдалениемИдентификатораОбъектаМетаданных</eventSubscriptions>
   <eventSubscriptions>EventSubscription.ВариантыОтчетовПриУдаленииПользователя</eventSubscriptions>
   <eventSubscriptions>EventSubscription.ВключитьРегламентноеЗаданиеПриИзмененииФункциональнойОпции</eventSubscriptions>
@@ -1060,6 +1065,8 @@
   <eventSubscriptions>EventSubscription.УстановитьПометкуУдаленияЗадач</eventSubscriptions>
   <eventSubscriptions>EventSubscription.УстановитьПометкуУдаленияПрисоединенныхФайлов</eventSubscriptions>
   <eventSubscriptions>EventSubscription.УстановкаОбъектногоИДДляКампаний</eventSubscriptions>
+  <eventSubscriptions>EventSubscription.ОчиститьОбъектныйИДДляКампаний</eventSubscriptions>
+  <eventSubscriptions>EventSubscription.ОчиститьОбъектныйИДДляКлиентов</eventSubscriptions>
   <eventSubscriptions>EventSubscription.УстановкаОбъектногоИДДляКлиентов</eventSubscriptions>
   <scheduledJobs>ScheduledJob.ЗагрузкаКурсовВалют</scheduledJobs>
   <scheduledJobs>ScheduledJob.ЗаполнениеПараметровРаботыРасширений</scheduledJobs>
@@ -1096,6 +1103,7 @@
   <scheduledJobs>ScheduledJob.ОтправкаСМС</scheduledJobs>
   <scheduledJobs>ScheduledJob.ОчисткаОчередиСМС</scheduledJobs>
   <scheduledJobs>ScheduledJob.ОтправкаPushПКМП</scheduledJobs>
+  <scheduledJobs>ScheduledJob.ОтправкаВебхуков</scheduledJobs>
   <scheduledJobs>ScheduledJob.КонтрольРегламентныхЗаданийПКМП</scheduledJobs>
   <settingsStorages>SettingsStorage.ХранилищеВариантовОтчетов</settingsStorages>
   <functionalOptions>FunctionalOption.ВариантыВерсионированияОбъектов</functionalOptions>
@@ -1378,6 +1386,8 @@
   <commonForms>CommonForm.УстановкаВнешнейКомпонентыНевозможна</commonForms>
   <commonForms>CommonForm.ФайлыВТоме</commonForms>
   <commonForms>CommonForm.ФормаВариантаОтчета</commonForms>
+  <commonForms>CommonForm.ПараметрыУсловияТаргетинга</commonForms>
+  <commonForms>CommonForm.ВыборЦветаRGB</commonForms>
   <commonForms>CommonForm.ФормаВыбораЦвета</commonForms>
   <commonForms>CommonForm.ФормаВыбораШрифта</commonForms>
   <commonForms>CommonForm.ФормаНастроекОтчета</commonForms>
@@ -1742,6 +1752,11 @@
   <informationRegisters>InformationRegister.ОчередьPushПКМП</informationRegisters>
   <informationRegisters>InformationRegister.БлокировкиТокеновPushПКМП</informationRegisters>
   <informationRegisters>InformationRegister.НумераторыПКМП</informationRegisters>
+  <informationRegisters>InformationRegister.ПараметрыСессийКлиентов</informationRegisters>
+  <informationRegisters>InformationRegister.ОдноразовыеКодыСМС</informationRegisters>
+  <informationRegisters>InformationRegister.ЗаблокированныеДисконтныеКарты</informationRegisters>
+  <informationRegisters>InformationRegister.РезультатыПакетногоИмпорта</informationRegisters>
+  <informationRegisters>InformationRegister.ОчередьВебхуков</informationRegisters>
   <accumulationRegisters>AccumulationRegister.Продажи</accumulationRegisters>
   <accumulationRegisters>AccumulationRegister.БалльныеСчета</accumulationRegisters>
   <accumulationRegisters>AccumulationRegister.ЗапасыИПотребности</accumulationRegisters>

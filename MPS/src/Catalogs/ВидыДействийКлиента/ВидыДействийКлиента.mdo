@@ -492,6 +492,13 @@
         <value></value>
       </code>
     </items>
+    <items id="3a04493a-4b73-4805-8a35-00ace39f1d42">
+      <name>РасчетКорзины</name>
+      <description>Расчёт корзины</description>
+      <code xsi:type="core:StringValue">
+        <value></value>
+      </code>
+    </items>
   </predefined>
   <editType>InDialog</editType>
   <choiceMode>BothWays</choiceMode>
@@ -517,10 +524,10 @@
     <dataHistory>Use</dataHistory>
   </attributes>
   <attributes uuid="bcf9ece2-6679-4b3d-806f-5531442185c2">
-    <name>ДополнительныеКодыMindBox</name>
+    <name>ДополнительныеВнешниеКоды</name>
     <synonym>
       <key>ru</key>
-      <value>Дополнительные коды MindBox</value>
+      <value>Дополнительные внешние коды</value>
     </synonym>
     <type>
       <types>String</types>
@@ -551,10 +558,10 @@
     <dataHistory>Use</dataHistory>
   </attributes>
   <attributes uuid="61c42ae0-ae2d-4dcf-860c-29020559336e">
-    <name>КодДействияMindBox</name>
+    <name>ВнешнийКодДействия</name>
     <synonym>
       <key>ru</key>
-      <value>Код действия MindBox</value>
+      <value>Внешний код действия</value>
     </synonym>
     <type>
       <types>String</types>
