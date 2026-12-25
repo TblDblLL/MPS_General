@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Role xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="0f04ea1b-8667-4189-8024-85c52662b308">
+  <name>ИсполнениеСценариевMPS</name>
+  <synonym>
+    <key>ru</key>
+    <value>Исполнение сценариев MPS</value>
+  </synonym>
+</mdclass:Role>

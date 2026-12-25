@@ -48,17 +48,19 @@
     <defaultItem>true</defaultItem>
     <titleLocation>None</titleLocation>
     <items xsi:type="form:FormField">
-      <name>Код</name>
+      <name>ОбъектныйИД</name>
       <id>16</id>
       <visible>true</visible>
       <enabled>true</enabled>
-      <userVisible/>
+      <userVisible>
+        <common>true</common>
+      </userVisible>
       <dataPath xsi:type="form:DataPath">
-        <segments>Список.Код</segments>
+        <segments>Список.ОбъектныйИД</segments>
       </dataPath>
       <defaultItem>true</defaultItem>
       <extendedTooltip>
-        <name>КодРасширеннаяПодсказка</name>
+        <name>ОбъектныйИДРасширеннаяПодсказка</name>
         <id>18</id>
         <type>Label</type>
         <autoMaxWidth>true</autoMaxWidth>
@@ -68,7 +70,7 @@
         </extInfo>
       </extendedTooltip>
       <contextMenu>
-        <name>КодКонтекстноеМеню</name>
+        <name>ОбъектныйИДКонтекстноеМеню</name>
         <id>17</id>
         <autoFill>true</autoFill>
       </contextMenu>
@@ -348,7 +350,7 @@
       <queryText>ВЫБРАТЬ
 	МассовыеРассылки.Ссылка КАК Ссылка,
 	МассовыеРассылки.ПометкаУдаления КАК ПометкаУдаления,
-	МассовыеРассылки.Код КАК Код,
+
 	МассовыеРассылки.Наименование КАК Наименование,
 	МассовыеРассылки.ДатаНачалаВыполнения КАК ДатаНачалаВыполнения,
 	МассовыеРассылки.НачалоПослеЗапуска КАК НачалоПослеЗапуска,
@@ -393,10 +395,6 @@
       <fields xsi:type="schema:DataCompositionSchemaDataSetField">
         <dataPath>ПометкаУдаления</dataPath>
         <field>ПометкаУдаления</field>
-      </fields>
-      <fields xsi:type="schema:DataCompositionSchemaDataSetField">
-        <dataPath>Код</dataPath>
-        <field>Код</field>
       </fields>
       <fields xsi:type="schema:DataCompositionSchemaDataSetField">
         <dataPath>Наименование</dataPath>

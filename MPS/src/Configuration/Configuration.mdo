@@ -625,6 +625,10 @@
   <roles>Role.ЧтениеУчетныхЗаписейЭлектроннойПочты</roles>
   <roles>Role.ЧтениеШаблоновСообщений</roles>
   <roles>Role.ЛокальныйAPIРозницы</roles>
+  <roles>Role.ПубликацияТрекераMPS</roles>
+  <roles>Role.РедактированиеШаблоновРассылокMPS</roles>
+  <roles>Role.ПодготовкаОчередиРассылокMPS</roles>
+  <roles>Role.ИсполнениеСценариевMPS</roles>
   <commonTemplates>CommonTemplate.ДанныеПечатиОбщиеРеквизиты</commonTemplates>
   <commonTemplates>CommonTemplate.ДанныеПечатиРегистрСимволов</commonTemplates>
   <commonTemplates>CommonTemplate.ИнструкцияКакВыполнитьНастройкуМакетаOfficeOpen</commonTemplates>
@@ -1065,6 +1069,7 @@
   <eventSubscriptions>EventSubscription.УстановитьПометкуУдаленияЗадач</eventSubscriptions>
   <eventSubscriptions>EventSubscription.УстановитьПометкуУдаленияПрисоединенныхФайлов</eventSubscriptions>
   <eventSubscriptions>EventSubscription.УстановкаОбъектногоИДДляКампаний</eventSubscriptions>
+  <eventSubscriptions>EventSubscription.ПроверкаСистемногоИмениПередЗаписью</eventSubscriptions>
   <eventSubscriptions>EventSubscription.ОчиститьОбъектныйИДДляКампаний</eventSubscriptions>
   <eventSubscriptions>EventSubscription.ОчиститьОбъектныйИДДляКлиентов</eventSubscriptions>
   <eventSubscriptions>EventSubscription.УстановкаОбъектногоИДДляКлиентов</eventSubscriptions>
@@ -1105,6 +1110,8 @@
   <scheduledJobs>ScheduledJob.ОтправкаPushПКМП</scheduledJobs>
   <scheduledJobs>ScheduledJob.ОтправкаВебхуков</scheduledJobs>
   <scheduledJobs>ScheduledJob.КонтрольРегламентныхЗаданийПКМП</scheduledJobs>
+  <scheduledJobs>ScheduledJob.ВозобновлениеСценариев</scheduledJobs>
+  <scheduledJobs>ScheduledJob.ОтправкаEmailПКМП</scheduledJobs>
   <settingsStorages>SettingsStorage.ХранилищеВариантовОтчетов</settingsStorages>
   <functionalOptions>FunctionalOption.ВариантыВерсионированияОбъектов</functionalOptions>
   <functionalOptions>FunctionalOption.ИспользоватьВерсионированиеОбъекта</functionalOptions>
@@ -1194,6 +1201,7 @@
   <definedTypes>DefinedType.Сегменты</definedTypes>
   <definedTypes>DefinedType.Кампании</definedTypes>
   <definedTypes>DefinedType.КампанииОбъект</definedTypes>
+  <definedTypes>DefinedType.ОбъектыССистемнымИменем</definedTypes>
   <definedTypes>DefinedType.ТочкиСценария</definedTypes>
   <definedTypes>DefinedType.Рассылки</definedTypes>
   <definedTypes>DefinedType.Промокод</definedTypes>
@@ -1480,6 +1488,7 @@
   <catalogs>Catalog.ПричиныНедоставкиРассылки</catalogs>
   <catalogs>Catalog.ПараметрыШаблонов</catalogs>
   <catalogs>Catalog.НастройкиШаблонов</catalogs>
+  <catalogs>Catalog.ДеревоАрбитражаАкций</catalogs>
   <documents>Document.ЗаказКлиента</documents>
   <documents>Document.ОперацияБалльногоСчета</documents>
   <documents>Document.АктуализацияОстатков</documents>
@@ -1577,6 +1586,8 @@
   <enums>Enum.ОкруженияAPNsПКМП</enums>
   <enums>Enum.ВидыРегламентныхЗаданийПКМП</enums>
   <enums>Enum.ВидыНумераторовПКМП</enums>
+  <enums>Enum.ПравилаГруппАрбитража</enums>
+  <enums>Enum.ЕдиницыОграниченийАрбитража</enums>
   <reports>Report.АнализВерсийОбъектов</reports>
   <reports>Report.АнализЖурналаРегистрации</reports>
   <reports>Report.АнализПравДоступа</reports>
@@ -1757,6 +1768,11 @@
   <informationRegisters>InformationRegister.ЗаблокированныеДисконтныеКарты</informationRegisters>
   <informationRegisters>InformationRegister.РезультатыПакетногоИмпорта</informationRegisters>
   <informationRegisters>InformationRegister.ОчередьВебхуков</informationRegisters>
+  <informationRegisters>InformationRegister.ВерсииДереваАрбитража</informationRegisters>
+  <informationRegisters>InformationRegister.ПримененияАкцийПоЗаказам</informationRegisters>
+  <informationRegisters>InformationRegister.РезультатыТранзакцийЗаказов</informationRegisters>
+  <informationRegisters>InformationRegister.ВыполненияСценариев</informationRegisters>
+  <informationRegisters>InformationRegister.ОчередьEmailПКМП</informationRegisters>
   <accumulationRegisters>AccumulationRegister.Продажи</accumulationRegisters>
   <accumulationRegisters>AccumulationRegister.БалльныеСчета</accumulationRegisters>
   <accumulationRegisters>AccumulationRegister.ЗапасыИПотребности</accumulationRegisters>

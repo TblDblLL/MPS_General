@@ -37,6 +37,21 @@
     <dataHistory>Use</dataHistory>
     <fillValue xsi:type="core:UndefinedValue"/>
   </resources>
+  <resources uuid="b74d24f2-3b00-4d72-b7ed-e6b6a7a4ed13">
+    <name>ОжидаетПодготовкиEmail</name>
+    <synonym>
+      <key>ru</key>
+      <value>Ожидает подготовки Email</value>
+    </synonym>
+    <type>
+      <types>Boolean</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
   <dimensions uuid="49fe79b2-2d9f-49b1-a38a-61b901a8607b">
     <name>Рассылка</name>
     <synonym>

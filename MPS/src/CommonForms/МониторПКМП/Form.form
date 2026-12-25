@@ -25,7 +25,7 @@
         <common>true</common>
       </userVisible>
       <dataPath xsi:type="form:DataPath">
-        <segments>Задания.Задание</segments>
+        <segments>Задания.НаименованиеЗадания</segments>
       </dataPath>
       <extendedTooltip>
         <name>ЗаданияЗаданиеРасширеннаяПодсказка</name>
@@ -699,6 +699,34 @@
     <edit>
       <common>true</common>
     </edit>
+    <columns>
+      <name>Экземпляр</name>
+      <id>21</id>
+      <valueType>
+        <types>String</types>
+        <stringQualifiers/>
+      </valueType>
+      <view>
+        <common>true</common>
+      </view>
+      <edit>
+        <common>true</common>
+      </edit>
+    </columns>
+    <columns>
+      <name>НаименованиеЗадания</name>
+      <id>22</id>
+      <valueType>
+        <types>String</types>
+        <stringQualifiers/>
+      </valueType>
+      <view>
+        <common>true</common>
+      </view>
+      <edit>
+        <common>true</common>
+      </edit>
+    </columns>
     <columns>
       <name>Задание</name>
       <id>1</id>

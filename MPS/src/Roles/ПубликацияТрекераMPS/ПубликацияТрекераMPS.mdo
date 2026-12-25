@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Role xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="a56e2c43-90ce-4b67-9bc8-9eead3901f37">
+  <name>ПубликацияТрекераMPS</name>
+  <synonym>
+    <key>ru</key>
+    <value>Публикация трекера MPS</value>
+  </synonym>
+  <comment>Транспортная роль для HTTP-сервиса трекера. Контекст клиента проверяет серверный обработчик.</comment>
+</mdclass:Role>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:EventSubscription xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="95c57836-b491-4cc3-a9c7-1b7f7010a103">
+  <name>ПроверкаСистемногоИмениПередЗаписью</name>
+  <synonym>
+    <key>ru</key>
+    <value>Проверка системного имени перед записью</value>
+  </synonym>
+  <source>
+    <types>DefinedType.ОбъектыССистемнымИменем</types>
+  </source>
+  <event>BeforeWrite</event>
+  <handler>CommonModule.СлужебныйПКМП.СистемноеИмяПередЗаписью</handler>
+</mdclass:EventSubscription>

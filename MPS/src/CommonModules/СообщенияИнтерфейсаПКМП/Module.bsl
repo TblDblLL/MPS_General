@@ -941,6 +941,9 @@
 |  let running = false, generation = 0, refreshSequence = 0, options, base, controller, messages = [], active = null;
 |  let timer, refreshTimer, flushTimer, events = [], flushing = false, retry = 1000;
 |  let pathname = location.href, encounter = 0, unsubscribe, evaluating = false;
+|  const viewsTokenPattern = new RegExp('^' + uuidPattern.source.slice(1, -1) + '[.]' + uuidPattern.source.slice(1, -1) + '$', 'i');
+|  let viewsSession, cityEndpoint, cityTimer, cityRequest, cityFact, cityLookup, cityNeeded = false, citySequence = 0;
+|  let widgetSessionVersion = 0;
 |  const encountered = new Map();
 |  const report = code => document.dispatchEvent(new CustomEvent('mpsmessages:error', {detail: {code}}));
 |  const context = () => {
@@ -963,12 +966,13 @@
 |    return value;
 |  }
 |  function eligible(message, now) {
+|    if (context().channel !== 'web' && !viewsSession?.frequencyKey) return false;
 |    const rule = message.rules;
 |    if (encountered.get(message.id) === encounter) return false;
 |    if (!window.MPSProcessing.eligible(rule.targeting, rule.behavior, message.publicationId)) return false;
 |    const count = readCount(message.id);
 |    if (rule.frequency.mode === 'once') return count.count === 0;
-|    if (rule.frequency.mode === 'session') return count.session !== window.MPSProcessing.sessionIdentity();
+|    if (rule.frequency.mode === 'session') return count.session !== messageSession();
 |    return !count.count || now - count.last >= rule.frequency.seconds * 1000;
 |  }
 |  function validate(message, channel) {
@@ -1001,9 +1005,28 @@
 |    }
 |    return template.content;
 |  }
+|  function messageSession() {
+|    return context().channel === 'web' ? window.MPSProcessing.sessionIdentity() : viewsSession?.frequencyKey;
+|  }
+|  function queueSessionEvent(type, details, eventId = crypto.randomUUID()) {
+|    const session = viewsSession;
+|    if (!running || !session || session.queue.length >= 100) return;
+|    session.queue.push({eventId, type, path: location.pathname, ...details});
+|    scheduleViews(session, 150);
+|  }
 |  function queue(message, type) {
-|    if (!running || events.length >= 200) return;
+|    if (context().channel !== 'web') {
+|      if (type === 'shown' || type === 'click') {
+|        queueSessionEvent(type === 'shown' ? 'appShown' : 'appClick', {publicationId: message.publicationId});
+|      }
+|      return;
+|    }
+|    if (!running) return;
 |    const event = {eventId: crypto.randomUUID(), publicationId: message.publicationId, type};
+|    if (type === 'shown' || type === 'click') {
+|      queueSessionEvent(type === 'shown' ? 'popupShown' : 'popupClick', {publicationId: message.publicationId}, event.eventId);
+|    }
+|    if (events.length >= 200) return;
 |    let device;
 |    try { device = typeof options.deviceUUID === 'function' ? options.deviceUUID() : options.deviceUUID; }
 |    catch (_) { report('device_context_unavailable'); }
@@ -1102,7 +1125,8 @@
 |          }
 |          if (!running || active?.message !== message) return;
 |          queue(message, 'click');
-|          flush();
+|          if (context().channel === 'web') flush();
+|          flushViews();
 |          close(null);
 |          if (!options.navigate) location.assign(url.href);
 |        } catch (_) { report('action_failed'); }
@@ -1114,7 +1138,7 @@
 |        if (document.visibilityState !== 'visible' || !dialog.getClientRects().length) { close(null); return; }
 |        try {
 |          const counter = readCount(message.id);
-|          localStorage.setItem('mpsmessages:count:' + message.id, JSON.stringify({count: counter.count + 1, last: Date.now(), session: window.MPSProcessing.sessionIdentity()}));
+|          localStorage.setItem('mpsmessages:count:' + message.id, JSON.stringify({count: counter.count + 1, last: Date.now(), session: messageSession()}));
 |        } catch (_) { close(null); report('storage_unavailable'); return; }
 |        active.shown = true; encountered.set(message.id, encounter);
 |        queue(message, 'shown');
@@ -1137,6 +1161,235 @@
 |    } catch (_) { report('display_failed'); }
 |    finally { evaluating = false; }
 |  }
+|  function clearTrackerSession() {
+|    const previous = viewsSession;
+|    viewsSession = undefined;
+|    widgetSessionVersion++;
+|    citySequence++; cityRequest?.abort(); cityRequest = undefined; cityLookup = undefined;
+|    if (cityFact !== undefined) applyCity(undefined);
+|    if (!previous) return;
+|    close(null);
+|    window.MPSProcessing.setHistoryProvider(undefined);
+|    window.MPSProcessing.updateContext({operation: undefined});
+|    window.MPSProcessing.setSessionFactProvider(undefined);
+|    clearTimeout(previous.timer);
+|    previous.controller.abort();
+|  }
+|  function setTrackerSession(token) {
+|    if (!running) return false;
+|    if (token != null && (typeof token !== 'string' || !viewsTokenPattern.test(token))) throw new TypeError('Invalid tracker session');
+|    const normalized = token?.toLowerCase();
+|    if (normalized && base.protocol !== 'https:') throw Error('Tracker sessions require HTTPS');
+|    if (viewsSession?.token === normalized) return true;
+|    clearTrackerSession();
+|    if (normalized) {
+|      viewsSession = {token: normalized, controller: new AbortController(), queue: [], page: -1,
+|        captured: new Set(), history: new Map(), retry: 1000, sending: false, timer: undefined};
+|      if (context().channel !== 'web') {
+|        const session = viewsSession;
+|        encountered.clear();
+|        const facts = readTargetingFacts({fields: ['appEntries'], context: {}, segments: {customer: [], product: []},
+|          signal: session.controller.signal});
+|        Promise.all([facts, crypto.subtle.digest('SHA-256', new TextEncoder().encode(session.token))]).then(([result, hash]) => {
+|          if (!Number.isSafeInteger(result?.appEntries)) return;
+|          if (session !== viewsSession) return;
+|          session.frequencyKey = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
+|          evaluate();
+|        }).catch(() => report('tracker_session_invalid'));
+|      }
+|      window.MPSProcessing.setSessionFactProvider(readTargetingFacts);
+|      window.MPSProcessing.setHistoryProvider(readViewHistory);
+|      if (cityNeeded) refreshCity();
+|      captureView();
+|    }
+|    return true;
+|  }
+|  function hasCityRule(nodes) {
+|    return nodes.some(node => node.field === 'displayCity' || (Array.isArray(node.children) && hasCityRule(node.children)));
+|  }
+|  function applyCity(zone) {
+|    if (cityFact === zone) return;
+|    cityFact = zone;
+|    if (active && hasCityRule(active.message.rules.targeting)) close(null);
+|    for (const message of messages) {
+|      if (hasCityRule(message.rules.targeting)) encountered.delete(message.id);
+|    }
+|    window.MPSProcessing.setDisplayCity(zone);
+|  }
+|  function requireCity() {
+|    if (!running || cityNeeded) return;
+|    cityNeeded = true;
+|    void refreshCity();
+|  }
+|  async function refreshCity() {
+|    const session = viewsSession;
+|    if (!session || !cityNeeded || cityRequest || document.visibilityState !== 'visible') return;
+|    const request = new AbortController();
+|    cityRequest = request;
+|    const sequence = ++citySequence;
+|    const timeout = setTimeout(() => request.abort(), 8000);
+|    try {
+|      const response = await fetch(cityEndpoint, {credentials: 'include', cache: 'no-store', signal: request.signal});
+|      if (!response.ok) throw Error('city context');
+|      const city = await response.json();
+|      if (typeof city.isSelected !== 'boolean') throw Error('city response');
+|      const id = city.id;
+|      if (city.isSelected && !((typeof id === 'string' && id.trim() === id && id.length > 0) || Number.isSafeInteger(id))) {
+|        throw Error('city identifier');
+|      }
+|      if (sequence !== citySequence) return;
+|      const selectedCityId = city.isSelected ? String(id) : null;
+|      if (cityLookup?.selectedCityId === selectedCityId && Date.now() < cityLookup.until) return;
+|      const result = await fetch(new URL('display-city', base), {
+|        method: 'POST', credentials: 'same-origin', cache: 'no-store', signal: request.signal,
+|        headers: {'Content-Type': 'application/json', 'X-MPS-Tracker-Session': session.token},
+|        body: JSON.stringify({selectedCityId})
+|      });
+|      if (sequence !== citySequence) return;
+|      if (result.status === 401) {
+|        clearTrackerSession();
+|        report('tracker_session_invalid');
+|        return;
+|      }
+|      if (!result.ok) throw Error('city targeting');
+|      const {zoneId} = await result.json();
+|      if (sequence === citySequence) {
+|        cityLookup = {selectedCityId, until: Date.now() + 30000};
+|        applyCity(typeof zoneId === 'string' && uuidPattern.test(zoneId) ? zoneId : undefined);
+|      }
+|    } catch (_) {
+|      if (sequence === citySequence) { cityLookup = undefined; applyCity(undefined); }
+|    } finally {
+|      clearTimeout(timeout);
+|      if (cityRequest === request) cityRequest = undefined;
+|    }
+|  }
+|  async function readTargetingFacts({fields, context, segments, signal}) {
+|    const session = viewsSession;
+|    if (!session) return;
+|    const code = context.productId;
+|    const productId = context.pageType === 'product' && typeof code === 'string' && code.length <= 11 && code.trim() === code ? code : '';
+|    const response = await fetch(new URL('targeting-facts', base), {
+|      method: 'POST', credentials: 'same-origin', cache: 'no-store', signal,
+|      headers: {'Content-Type': 'application/json', 'X-MPS-Tracker-Session': session.token},
+|      body: JSON.stringify({fields, productId, customerSegments: segments.customer, productSegments: segments.product})
+|    });
+|    if (session !== viewsSession || signal.aborted) return;
+|    if (response.status === 401) {
+|      clearTrackerSession();
+|      report('tracker_session_invalid');
+|      return;
+|    }
+|    if (response.ok) return response.json();
+|  }
+|  async function readViewHistory(signal, scope, segments) {
+|    const session = viewsSession;
+|    if (!session) return;
+|    const key = JSON.stringify([scope, segments]);
+|    if (!session.history.has(key)) {
+|      const url = new URL('view-history', base);
+|      url.searchParams.set('scope', scope);
+|      if (segments.length) url.searchParams.set('segments', JSON.stringify(segments));
+|      const request = fetch(url, {
+|        credentials: 'same-origin', cache: 'no-store', signal: session.controller.signal,
+|        headers: {'X-MPS-Tracker-Session': session.token}
+|      }).then(async response => {
+|        if (session !== viewsSession) return;
+|        if (response.status === 401) {
+|          clearTrackerSession();
+|          report('tracker_session_invalid');
+|          return;
+|        }
+|        if (!response.ok) return;
+|        const {history} = await response.json();
+|        if (!Array.isArray(history) || history.length > 500) return;
+|        return history.map(row => ({...row, url: location.origin + row.path}));
+|      }).catch(() => undefined);
+|      session.history.set(key, request);
+|      setTimeout(() => { if (session.history.get(key) === request) session.history.delete(key); }, 30000);
+|    }
+|    const history = await session.history.get(key);
+|    return session === viewsSession && !signal.aborted ? history : undefined;
+|  }
+|  function scheduleViews(session, delay) {
+|    if (session !== viewsSession || session.sending || session.timer !== undefined || !session.queue.length) return;
+|    session.timer = setTimeout(() => {
+|      session.timer = undefined;
+|      flushViews();
+|    }, delay);
+|  }
+|  function captureView() {
+|    const session = viewsSession;
+|    if (!session || document.visibilityState !== 'visible') return;
+|    const page = window.MPSProcessing.viewContext();
+|    if (session.page !== page.pageToken) {
+|      session.page = page.pageToken;
+|      session.captured.clear();
+|    }
+|    const path = location.pathname;
+|    if (path.length > 1024 || path.startsWith('//') || !['page', 'product', 'category'].includes(page.pageType)) return;
+|    const event = {type: 'pageView', path};
+|    if (page.pageType === 'product') {
+|      if (typeof page.productId !== 'string' || !page.productId || page.productId.trim() !== page.productId || page.productId.length > 11) return;
+|      event.type = 'productView';
+|      event.productId = page.productId;
+|    }
+|    if (page.pageType === 'category') {
+|      if (typeof page.categoryId !== 'string' || !page.categoryId || page.categoryId.trim() !== page.categoryId || page.categoryId.length > 9) return;
+|      event.type = 'categoryView';
+|      event.categoryId = page.categoryId;
+|    }
+|    const key = JSON.stringify(event);
+|    if (session.captured.has(key) || session.queue.length >= 100) return;
+|    session.captured.add(key);
+|    session.queue.push({...event, eventId: crypto.randomUUID()});
+|    scheduleViews(session, 150);
+|  }
+|  async function flushViews() {
+|    const session = viewsSession;
+|    if (!session || session.sending || !session.queue.length) return;
+|    clearTimeout(session.timer);
+|    session.timer = undefined;
+|    // В каждой порции не более 20 событий, включая пути длиной до 1024 символов.
+|    const batch = session.queue.slice(0, 20);
+|    session.sending = true;
+|    try {
+|      const response = await fetch(new URL('views', base), {
+|        method: 'POST', credentials: 'same-origin', cache: 'no-store', keepalive: true,
+|        headers: {'Content-Type': 'application/json', 'X-MPS-Tracker-Session': session.token},
+|        body: JSON.stringify({events: batch}), signal: session.controller.signal
+|      });
+|      if (session !== viewsSession) return;
+|      if (response.status === 401) {
+|        clearTrackerSession();
+|        report('tracker_session_invalid');
+|        return;
+|      }
+|      const result = response.ok ? await response.json() : {};
+|      if (session !== viewsSession) return;
+|      if (result.accepted === batch.length) {
+|        session.queue.splice(0, batch.length);
+|        session.retry = 1000;
+|        const operation = batch.filter(event => event.type === 'appOperation' && event.path === location.pathname).at(-1);
+|        if (operation) { encounter++; window.MPSProcessing.updateContext({operation: operation.operation}); }
+|        if (result.recorded > 0) {
+|          session.history.clear();
+|          window.MPSProcessing.invalidateHistory();
+|        }
+|      } else if ([400, 409, 413, 415].includes(response.status)) {
+|        session.queue.splice(0, batch.length);
+|        report('views_rejected');
+|      } else throw Error('view transport');
+|    } catch (_) {
+|      if (session === viewsSession) {
+|        report('views_unavailable');
+|        session.retry = Math.min(session.retry * 2, 60000);
+|      }
+|    } finally {
+|      session.sending = false;
+|      scheduleViews(session, session.retry);
+|    }
+|  }
 |  function route() {
 |    if (pathname === location.href) return;
 |    pathname = location.href; encounter++; encountered.clear();
@@ -1157,14 +1410,15 @@
 |    } catch (_) { if (epoch === generation && sequence === refreshSequence) { messages = []; close(null); report('manifest_unavailable'); } }
 |  }
 |  function stop() {
-|    running = false; generation++;
-|    controller?.abort(); clearInterval(timer); clearInterval(refreshTimer); clearTimeout(flushTimer);
+|    running = false; generation++; cityNeeded = false;
+|    controller?.abort(); clearInterval(timer); clearInterval(refreshTimer); clearTimeout(flushTimer); clearInterval(cityTimer); clearTrackerSession(); window.MPSProcessing.setCityLoader(undefined);
 |    close(null); events = []; messages = []; unsubscribe?.(); unsubscribe = undefined; window.MPSProcessing.deactivate(); encountered.clear(); flushing = false;
 |    document.removeEventListener('visibilitychange', visibility);
 |    window.removeEventListener('pagehide', pagehide);
+|    window.removeEventListener('focus', refreshCity);
 |  }
-|  function visibility() { if (document.visibilityState === 'visible') { route(); refresh(); } }
-|  function pagehide() { flush(); }
+|  function visibility() { if (document.visibilityState === 'visible') { route(); captureView(); refreshCity(); refresh(); } }
+|  function pagehide() { flush(); flushViews(); }
 |  async function start(settings = {}) {
 |    stop();
 |    if (settings.consent !== true) return false;
@@ -1173,20 +1427,51 @@
 |    base = new URL(settings.baseURL || defaultBase, location.href);
 |    if (base.origin !== location.origin || !base.pathname.endsWith('/')) throw Error('Use a same-origin baseURL ending in /');
 |    if (!storageReady() || !crypto.randomUUID || !document.body) return false;
+|    cityEndpoint = new URL(settings.cityURL || '/api/user/city', location.href);
+|    if (cityEndpoint.protocol !== 'https:' && cityEndpoint.origin !== location.origin) throw Error('City API requires HTTPS');
 |    controller = new AbortController(); running = true; retry = 1000;
 |    pathname = location.href; encounter++;
 |    window.MPSProcessing.activate();
-|    unsubscribe = window.MPSProcessing.subscribe(evaluate);
+|    window.MPSProcessing.setCityLoader(requireCity);
+|    if (settings.pageContext) window.MPSProcessing.updateContext(settings.pageContext);
+|    if (settings.trackerSession != null) setTrackerSession(settings.trackerSession);
+|    unsubscribe = window.MPSProcessing.subscribe(() => { route(); captureView(); evaluate(); });
 |    document.addEventListener('visibilitychange', visibility);
 |    window.addEventListener('pagehide', pagehide);
 |    timer = setInterval(() => { route(); evaluate(); }, 250);
 |    refreshTimer = setInterval(refresh, 30000);
+|    cityTimer = setInterval(refreshCity, 5000);
+|    window.addEventListener('focus', refreshCity);
 |    await refresh();
 |    return running;
 |  }
 |  window.MPSMessages = Object.freeze({
-|    start, stop, context, refresh: () => running ? refresh() : Promise.resolve(),
-|    track(name) { if (running && typeof name === 'string' && name.length && name.length <= 100) { encounter++; window.MPSProcessing.updateContext({operation: name}); } },
+|    start, stop, context, setTrackerSession, refreshCity, refresh: () => running ? refresh() : Promise.resolve(),
+|    widgetSessionVersion: () => widgetSessionVersion,
+|    widgetEvent(type, widgetId, productId) {
+|      if (context().channel !== 'web' || !/^[1-9][0-9]{0,31}$/.test(widgetId)) return;
+|      if (type === 'shown') queueSessionEvent('widgetShown', {widgetId});
+|      else if (type === 'click') {
+|        queueSessionEvent('widgetClick', productId ? {widgetId, productId} : {widgetId});
+|        flushViews();
+|      }
+|    },
+|    async widgetRecommendations(id, page) {
+|      const session = viewsSession;
+|      if (!session || !/^[1-9][0-9]{0,31}$/.test(id)) return;
+|      const response = await fetch(new URL('../product-widgets/' + id + '/recommendations', base), {
+|        method: 'POST', credentials: 'same-origin', cache: 'no-store', signal: session.controller.signal,
+|        headers: {'Content-Type': 'application/json', 'X-MPS-Tracker-Session': session.token},
+|        body: JSON.stringify({productId: page.pageType === 'product' ? page.productId || '' : '',
+|          categoryId: page.pageType === 'category' ? page.categoryId || '' : ''})
+|      });
+|      if (session === viewsSession && response.ok) return response.json();
+|    },
+|    track(name) {
+|      if (!running || typeof name !== 'string' || !name.length || name.length > 100) return;
+|      if (context().channel === 'web') { encounter++; window.MPSProcessing.updateContext({operation: name}); }
+|      else queueSessionEvent('appOperation', {operation: name});
+|    },
 |    close() { close(); }, flush
 |  });
 |})();
@@ -1632,42 +1917,52 @@
 #Область ТаргетингПерсонализации
 
 // Вызывается серверным адаптером после проверки сессии магазина.
-Функция ФактыПрофиляДляТаргетинга(Клиент, КодТовара, Поля, СегментыКлиента, СегментыТоваров) Экспорт
+Функция ФактыПрофиляДляТаргетинга(Клиент, КодТовара, Поля, СегментыКлиента, СегментыТоваров,
+    ВладелецКорзины = Неопределено) Экспорт
     Факты = Новый Структура;
-    Если ТипЗнч(Клиент) <> Тип("СправочникСсылка.Клиенты") Или Клиент.Пустая() Тогда
-        Возврат Факты;
+    Если ВладелецКорзины = Неопределено Тогда
+        ВладелецКорзины = Клиент;
     КонецЕсли;
-    Если Поля.Найти("customerSegment") <> Неопределено Тогда
-        Факты.Вставить("customerSegments", НайденныеСегменты(Клиент, СегментыКлиента, Истина));
-    КонецЕсли;
-    Если Поля.Найти("productSegment") <> Неопределено И Не ПустаяСтрока(КодТовара) Тогда
-        Номенклатура = Справочники.Номенклатура.НайтиПоКоду(КодТовара, Истина);
-        Если Не Номенклатура.Пустая() Тогда
-            Факты.Вставить("productSegments", НайденныеСегменты(Номенклатура, СегментыТоваров, Ложь));
-        КонецЕсли;
-    КонецЕсли;
-    Если Поля.Найти("cart") <> Неопределено Тогда
-        Запрос = Новый Запрос("ВЫБРАТЬ ПЕРВЫЕ 1001
-        |   Состав.Номенклатура КАК Товар,
-        |   Состав.Номенклатура.Код КАК КодТовара,
-        |   Состав.Количество КАК Количество,
-        |   Состав.Цена * Состав.Количество КАК Сумма
-        |ИЗ РегистрСведений.СоставСпискаПродуктовКлиента КАК Состав
-        |ГДЕ Состав.Клиент = &Клиент И Состав.СписокПродуктов = &Корзина");
-        Запрос.УстановитьПараметр("Клиент", Клиент);
-        Запрос.УстановитьПараметр("Корзина", Справочники.СпискиПродуктов.Корзина);
-        Корзина = Новый Массив;
-        Выборка = Запрос.Выполнить().Выбрать();
-        Пока Выборка.Следующий() Цикл
-            Если Корзина.Количество() = 1000 Тогда
-                ВызватьИсключение "Превышен размер корзины для проверки таргетинга.";
+    Для Каждого Поле Из Поля Цикл
+        Попытка
+            Если Поле = "customerSegment" И ЗначениеЗаполнено(Клиент) Тогда
+                Факты.Вставить("customerSegments", НайденныеСегменты(Клиент, СегментыКлиента, Истина));
+            ИначеЕсли Поле = "productSegment" И ЗначениеЗаполнено(КодТовара) Тогда
+                Товар = ОбъектПросмотра("Номенклатура", КодТовара);
+                Факты.Вставить("productSegments", НайденныеСегменты(Товар, СегментыТоваров, Ложь));
+            ИначеЕсли Поле = "cart" И ЗначениеЗаполнено(ВладелецКорзины) Тогда
+                Факты.Вставить("cart", ФактыКорзины(ВладелецКорзины, СегментыТоваров));
             КонецЕсли;
-            Корзина.Добавить(Новый Структура("productId,quantity,lineAmount,productSegments", СокрЛП(Выборка.КодТовара),
-                Выборка.Количество, Выборка.Сумма, НайденныеСегменты(Выборка.Товар, СегментыТоваров, Ложь)));
-        КонецЦикла;
-        Факты.Вставить("cart", Корзина);
-    КонецЕсли;
+        Исключение
+            // Недоступный факт остаётся неизвестным, включая отрицательные условия.
+            ЗаписьЖурналаРегистрации("СообщенияИнтерфейса.ФактыТаргетинга",
+                УровеньЖурналаРегистрации.Предупреждение,,, "Недоступен факт " + Поле);
+        КонецПопытки;
+    КонецЦикла;
     Возврат Факты;
+КонецФункции
+
+Функция ФактыКорзины(Владелец, Сегменты)
+    Запрос = Новый Запрос("ВЫБРАТЬ ПЕРВЫЕ 1001
+        |Состав.Номенклатура, Состав.Номенклатура.Код КАК КодТовара,
+        |Состав.Количество, Состав.Цена * Состав.Количество КАК Сумма
+        |ИЗ РегистрСведений.СоставСпискаПродуктовКлиента КАК Состав
+        |ГДЕ Состав.Клиент = &Владелец И Состав.СписокПродуктов = &Корзина");
+    Запрос.УстановитьПараметр("Владелец", Владелец);
+    Запрос.УстановитьПараметр("Корзина", Справочники.СпискиПродуктов.Корзина);
+    Строки = Запрос.Выполнить().Выгрузить();
+    Если Строки.Количество() > 1000 Тогда
+        ВызватьИсключение "Превышен размер корзины для проверки таргетинга.";
+    КонецЕсли;
+    Принадлежность = СегментыПросмотренныхТоваров(Строки, Сегменты);
+    Результат = Новый Массив;
+    Для Каждого СтрокаКорзины Из Строки Цикл
+        СегментыТовара = Принадлежность.Получить(СтрокаКорзины.Номенклатура);
+        Результат.Добавить(Новый Структура("productId,quantity,lineAmount,productSegments",
+            СокрЛП(СтрокаКорзины.КодТовара), СтрокаКорзины.Количество, СтрокаКорзины.Сумма,
+            ?(СегментыТовара = Неопределено, Новый Массив, СегментыТовара)));
+    КонецЦикла;
+    Возврат Результат;
 КонецФункции
 
 Функция НайденныеСегменты(Объект, Идентификаторы, ЭтоКлиент)
@@ -1677,7 +1972,7 @@
     КонецЕсли;
     Менеджер = ?(ЭтоКлиент, Справочники.СегментыПартнеров, Справочники.СегментыНоменклатуры);
     Для Каждого Идентификатор Из Идентификаторы Цикл
-        Сегмент = Менеджер.НайтиПоКоду(Идентификатор, Истина);
+        Сегмент = Менеджер.НайтиПоРеквизиту("СистемноеИмя", Идентификатор);
         Если Сегмент.Пустая() Или Сегмент.ПометкаУдаления Тогда
             ВызватьИсключение "В таргетинге указан недоступный сегмент.";
         КонецЕсли;
@@ -1698,10 +1993,6 @@
             Запрос.УстановитьПараметр("Товар", Объект);
             Входит = Не Запрос.Выполнить().Пустой();
         Иначе
-            // Динамическая СКД сегмента клиента требует отдельной проверки источников.
-            Если ЭтоКлиент Тогда
-                ВызватьИсключение "Для динамического сегмента клиента требуется настроенный источник проверки.";
-            КонецЕсли;
             Входит = СегментыСервер.ВходитВСегмент(Объект, Сегмент);
         КонецЕсли;
         Если Входит Тогда
@@ -1712,7 +2003,7 @@
 КонецФункции
 
 Функция НастройкиНовогоУсловия(КодУсловия, Канал) Экспорт
-    Словарь = ИзJSON("{""url"":{""title"":""URL текущей страницы"",""channels"":[""web""],""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""]},""productPage"":{""title"":""Страница продукта"",""channels"":[""web""],""ops"":[""eq"",""ne""]},""categoryPage"":{""title"":""Страница категории"",""channels"":[""web""],""ops"":[""eq"",""ne""]},""productId"":{""title"":""ID продукта"",""channels"":[""web"",""app""],""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""],""appOps"":[""contains"",""notContains"",""startsWith"",""endsWith""]},""categoryId"":{""title"":""ID категории"",""channels"":[""web"",""app""],""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""],""appOps"":[""contains"",""notContains"",""startsWith"",""endsWith""]},""category"":{""title"":""Категория"",""channels"":[""web"",""app""],""ops"":[""in"",""notIn""]},""productSegment"":{""title"":""Сегмент продукта"",""channels"":[""web"",""app""],""ops"":[""eq"",""ne""]},""customerSegment"":{""title"":""Сегмент клиента"",""channels"":[""web"",""app""],""ops"":[""eq"",""ne""]},""selector"":{""title"":""CSS-элемент на странице"",""channels"":[""web""],""ops"":[""contains"",""notContains""]},""device"":{""title"":""Тип устройства"",""channels"":[""web""],""ops"":[""in"",""notIn""]},""visits"":{""title"":""Число визитов"",""channels"":[""web""],""ops"":[""gte"",""lte"",""eq"",""ne"",""between""]},""cart"":{""title"":""Продукты в корзине"",""channels"":[""web""],""ops"":[""exists"",""none"",""only"",""quantity"",""amount""]},""history"":{""title"":""Посещённые страницы"",""channels"":[""web""],""ops"":[""exists"",""none"",""count""]},""visitsPeriod"":{""title"":""Посещения: период"",""channels"":[""web""],""parent"":""history"",""ops"":[""eq""]},""visitedUrl"":{""title"":""Посещения: URL"",""channels"":[""web""],""parent"":""history"",""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex"",""current""]},""visitedProductPage"":{""title"":""Посещения: страница продукта"",""channels"":[""web""],""parent"":""history"",""ops"":[""eq"",""ne""]},""visitedCategoryPage"":{""title"":""Посещения: страница категории"",""channels"":[""web""],""parent"":""history"",""ops"":[""eq"",""ne""]},""visitedProductId"":{""title"":""Посещения: ID продукта"",""channels"":[""web""],""parent"":""history"",""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""]},""visitedCategoryId"":{""title"":""Посещения: ID категории"",""channels"":[""web""],""parent"":""history"",""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""]},""visitedCategory"":{""title"":""Посещения: категория"",""channels"":[""web""],""parent"":""history"",""ops"":[""in"",""notIn""]},""visitedProductSegment"":{""title"":""Посещения: сегмент продукта"",""channels"":[""web""],""parent"":""history"",""ops"":[""eq"",""ne""]},""cartSegment"":{""title"":""Корзина: сегмент продукта"",""channels"":[""web""],""parent"":""cart"",""ops"":[""eq"",""ne""]},""operation"":{""title"":""Операция приложения"",""channels"":[""app""],""ops"":[""eq""]},""appEntries"":{""title"":""Число входов в приложение"",""channels"":[""app""],""ops"":[""gte"",""lte"",""eq"",""ne""]}}");
+    Словарь = ИзJSON("{""url"":{""title"":""URL текущей страницы"",""channels"":[""web""],""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""]},""productPage"":{""title"":""Страница продукта"",""channels"":[""web""],""ops"":[""eq"",""ne""]},""categoryPage"":{""title"":""Страница категории"",""channels"":[""web""],""ops"":[""eq"",""ne""]},""productId"":{""title"":""ID продукта"",""channels"":[""web"",""app""],""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""],""appOps"":[""contains"",""notContains"",""startsWith"",""endsWith""]},""categoryId"":{""title"":""ID категории"",""channels"":[""web"",""app""],""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""],""appOps"":[""contains"",""notContains"",""startsWith"",""endsWith""]},""category"":{""title"":""Категория"",""channels"":[""web"",""app""],""ops"":[""in"",""notIn""]},""productSegment"":{""title"":""Сегмент продукта"",""channels"":[""web"",""app""],""ops"":[""eq"",""ne""]},""displayCity"":{""title"":""Город показа"",""channels"":[""web"",""app""],""ops"":[""eq"",""ne""]},""customerSegment"":{""title"":""Сегмент клиента"",""channels"":[""web"",""app""],""ops"":[""eq"",""ne""]},""selector"":{""title"":""CSS-элемент на странице"",""channels"":[""web""],""ops"":[""contains"",""notContains""]},""device"":{""title"":""Тип устройства"",""channels"":[""web""],""ops"":[""in"",""notIn""]},""visits"":{""title"":""Число визитов"",""channels"":[""web""],""ops"":[""gte"",""lte"",""eq"",""ne"",""between""]},""cart"":{""title"":""Продукты в корзине"",""channels"":[""web""],""ops"":[""exists"",""none"",""only"",""quantity"",""amount""]},""history"":{""title"":""Посещённые страницы"",""channels"":[""web""],""ops"":[""exists"",""none"",""count""]},""visitsPeriod"":{""title"":""Посещения: период"",""channels"":[""web""],""parent"":""history"",""ops"":[""eq""]},""visitedUrl"":{""title"":""Посещения: URL"",""channels"":[""web""],""parent"":""history"",""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex"",""current""]},""visitedProductPage"":{""title"":""Посещения: страница продукта"",""channels"":[""web""],""parent"":""history"",""ops"":[""eq"",""ne""]},""visitedCategoryPage"":{""title"":""Посещения: страница категории"",""channels"":[""web""],""parent"":""history"",""ops"":[""eq"",""ne""]},""visitedProductId"":{""title"":""Посещения: ID продукта"",""channels"":[""web""],""parent"":""history"",""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""]},""visitedCategoryId"":{""title"":""Посещения: ID категории"",""channels"":[""web""],""parent"":""history"",""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""]},""visitedCategory"":{""title"":""Посещения: категория"",""channels"":[""web""],""parent"":""history"",""ops"":[""in"",""notIn""]},""visitedProductSegment"":{""title"":""Посещения: сегмент продукта"",""channels"":[""web""],""parent"":""history"",""ops"":[""eq"",""ne""]},""cartSegment"":{""title"":""Корзина: сегмент продукта"",""channels"":[""web""],""parent"":""cart"",""ops"":[""eq"",""ne""]},""operation"":{""title"":""Операция приложения"",""channels"":[""app""],""ops"":[""eq""]},""appEntries"":{""title"":""Число входов в приложение"",""channels"":[""app""],""ops"":[""gte"",""lte"",""eq"",""ne""]}}");
     Описание = Неопределено;
     Если Не Словарь.Свойство(КодУсловия, Описание) Тогда
         Возврат Новый Структура("Оператор,Значение,Операторы", "", "", Новый Массив);
@@ -1748,6 +2039,13 @@
         Варианты.Добавить("desktop", "ПК");
         Варианты.Добавить("tablet", "Планшеты");
         Варианты.Добавить("mobile", "Мобильные");
+    ИначеЕсли КодУсловия = "displayCity" Тогда
+        Запрос = Новый Запрос("ВЫБРАТЬ РАЗРЕШЕННЫЕ Ссылка, Наименование
+            |ИЗ Справочник.ЗоныДоставки ГДЕ НЕ ПометкаУдаления УПОРЯДОЧИТЬ ПО Наименование");
+        Выборка = Запрос.Выполнить().Выбрать();
+        Пока Выборка.Следующий() Цикл
+            Варианты.Добавить(Строка(Выборка.Ссылка.УникальныйИдентификатор()), Выборка.Наименование);
+        КонецЦикла;
     ИначеЕсли КодУсловия = "operation" Тогда
         Для Каждого Операция Из МВ_ДиспетчерОпераций.РеестрОпераций() Цикл
             Варианты.Добавить(Операция.Ключ);
@@ -1762,12 +2060,13 @@
             Справочник = "ТоварныеКатегории";
         КонецЕсли;
         Если Не ПустаяСтрока(Справочник) Тогда
-            Запрос = Новый Запрос("ВЫБРАТЬ РАЗРЕШЕННЫЕ ПЕРВЫЕ 200 Код, Наименование
+            ПолеКлюча = ?(Справочник = "ТоварныеКатегории", "Код", "СистемноеИмя");
+            Запрос = Новый Запрос("ВЫБРАТЬ РАЗРЕШЕННЫЕ ПЕРВЫЕ 200 " + ПолеКлюча + " КАК КлючОтбора, Наименование
                 |ИЗ Справочник." + Справочник + "
                 |ГДЕ НЕ ПометкаУдаления УПОРЯДОЧИТЬ ПО Наименование");
             Выборка = Запрос.Выполнить().Выбрать();
             Пока Выборка.Следующий() Цикл
-                Варианты.Добавить(СокрЛП(Строка(Выборка.Код)), Выборка.Наименование);
+                Варианты.Добавить(СокрЛП(Строка(Выборка.КлючОтбора)), Выборка.Наименование);
             КонецЦикла;
         КонецЕсли;
     КонецЕсли;
@@ -1779,7 +2078,7 @@
     Если ТипЗнч(СтрокиУсловий) <> Тип("Массив") Или СтрокиУсловий.Количество() > 80 Тогда
         ВызватьИсключение "Допускается до 80 строк таргетинга.";
     КонецЕсли;
-    Словарь = ИзJSON("{""url"":{""title"":""URL текущей страницы"",""channels"":[""web""],""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""]},""productPage"":{""title"":""Страница продукта"",""channels"":[""web""],""ops"":[""eq"",""ne""]},""categoryPage"":{""title"":""Страница категории"",""channels"":[""web""],""ops"":[""eq"",""ne""]},""productId"":{""title"":""ID продукта"",""channels"":[""web"",""app""],""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""],""appOps"":[""contains"",""notContains"",""startsWith"",""endsWith""]},""categoryId"":{""title"":""ID категории"",""channels"":[""web"",""app""],""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""],""appOps"":[""contains"",""notContains"",""startsWith"",""endsWith""]},""category"":{""title"":""Категория"",""channels"":[""web"",""app""],""ops"":[""in"",""notIn""]},""productSegment"":{""title"":""Сегмент продукта"",""channels"":[""web"",""app""],""ops"":[""eq"",""ne""]},""customerSegment"":{""title"":""Сегмент клиента"",""channels"":[""web"",""app""],""ops"":[""eq"",""ne""]},""selector"":{""title"":""CSS-элемент на странице"",""channels"":[""web""],""ops"":[""contains"",""notContains""]},""device"":{""title"":""Тип устройства"",""channels"":[""web""],""ops"":[""in"",""notIn""]},""visits"":{""title"":""Число визитов"",""channels"":[""web""],""ops"":[""gte"",""lte"",""eq"",""ne"",""between""]},""cart"":{""title"":""Продукты в корзине"",""channels"":[""web""],""ops"":[""exists"",""none"",""only"",""quantity"",""amount""]},""history"":{""title"":""Посещённые страницы"",""channels"":[""web""],""ops"":[""exists"",""none"",""count""]},""visitsPeriod"":{""title"":""Посещения: период"",""channels"":[""web""],""parent"":""history"",""ops"":[""eq""]},""visitedUrl"":{""title"":""Посещения: URL"",""channels"":[""web""],""parent"":""history"",""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex"",""current""]},""visitedProductPage"":{""title"":""Посещения: страница продукта"",""channels"":[""web""],""parent"":""history"",""ops"":[""eq"",""ne""]},""visitedCategoryPage"":{""title"":""Посещения: страница категории"",""channels"":[""web""],""parent"":""history"",""ops"":[""eq"",""ne""]},""visitedProductId"":{""title"":""Посещения: ID продукта"",""channels"":[""web""],""parent"":""history"",""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""]},""visitedCategoryId"":{""title"":""Посещения: ID категории"",""channels"":[""web""],""parent"":""history"",""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""]},""visitedCategory"":{""title"":""Посещения: категория"",""channels"":[""web""],""parent"":""history"",""ops"":[""in"",""notIn""]},""visitedProductSegment"":{""title"":""Посещения: сегмент продукта"",""channels"":[""web""],""parent"":""history"",""ops"":[""eq"",""ne""]},""cartSegment"":{""title"":""Корзина: сегмент продукта"",""channels"":[""web""],""parent"":""cart"",""ops"":[""eq"",""ne""]},""operation"":{""title"":""Операция приложения"",""channels"":[""app""],""ops"":[""eq""]},""appEntries"":{""title"":""Число входов в приложение"",""channels"":[""app""],""ops"":[""gte"",""lte"",""eq"",""ne""]}}");
+    Словарь = ИзJSON("{""url"":{""title"":""URL текущей страницы"",""channels"":[""web""],""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""]},""productPage"":{""title"":""Страница продукта"",""channels"":[""web""],""ops"":[""eq"",""ne""]},""categoryPage"":{""title"":""Страница категории"",""channels"":[""web""],""ops"":[""eq"",""ne""]},""productId"":{""title"":""ID продукта"",""channels"":[""web"",""app""],""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""],""appOps"":[""contains"",""notContains"",""startsWith"",""endsWith""]},""categoryId"":{""title"":""ID категории"",""channels"":[""web"",""app""],""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""],""appOps"":[""contains"",""notContains"",""startsWith"",""endsWith""]},""category"":{""title"":""Категория"",""channels"":[""web"",""app""],""ops"":[""in"",""notIn""]},""productSegment"":{""title"":""Сегмент продукта"",""channels"":[""web"",""app""],""ops"":[""eq"",""ne""]},""displayCity"":{""title"":""Город показа"",""channels"":[""web"",""app""],""ops"":[""eq"",""ne""]},""customerSegment"":{""title"":""Сегмент клиента"",""channels"":[""web"",""app""],""ops"":[""eq"",""ne""]},""selector"":{""title"":""CSS-элемент на странице"",""channels"":[""web""],""ops"":[""contains"",""notContains""]},""device"":{""title"":""Тип устройства"",""channels"":[""web""],""ops"":[""in"",""notIn""]},""visits"":{""title"":""Число визитов"",""channels"":[""web""],""ops"":[""gte"",""lte"",""eq"",""ne"",""between""]},""cart"":{""title"":""Продукты в корзине"",""channels"":[""web""],""ops"":[""exists"",""none"",""only"",""quantity"",""amount""]},""history"":{""title"":""Посещённые страницы"",""channels"":[""web""],""ops"":[""exists"",""none"",""count""]},""visitsPeriod"":{""title"":""Посещения: период"",""channels"":[""web""],""parent"":""history"",""ops"":[""eq""]},""visitedUrl"":{""title"":""Посещения: URL"",""channels"":[""web""],""parent"":""history"",""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex"",""current""]},""visitedProductPage"":{""title"":""Посещения: страница продукта"",""channels"":[""web""],""parent"":""history"",""ops"":[""eq"",""ne""]},""visitedCategoryPage"":{""title"":""Посещения: страница категории"",""channels"":[""web""],""parent"":""history"",""ops"":[""eq"",""ne""]},""visitedProductId"":{""title"":""Посещения: ID продукта"",""channels"":[""web""],""parent"":""history"",""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""]},""visitedCategoryId"":{""title"":""Посещения: ID категории"",""channels"":[""web""],""parent"":""history"",""ops"":[""contains"",""notContains"",""startsWith"",""endsWith"",""eq"",""ne"",""in"",""regex"",""notRegex""]},""visitedCategory"":{""title"":""Посещения: категория"",""channels"":[""web""],""parent"":""history"",""ops"":[""in"",""notIn""]},""visitedProductSegment"":{""title"":""Посещения: сегмент продукта"",""channels"":[""web""],""parent"":""history"",""ops"":[""eq"",""ne""]},""cartSegment"":{""title"":""Корзина: сегмент продукта"",""channels"":[""web""],""parent"":""cart"",""ops"":[""eq"",""ne""]},""operation"":{""title"":""Операция приложения"",""channels"":[""app""],""ops"":[""eq""]},""appEntries"":{""title"":""Число входов в приложение"",""channels"":[""app""],""ops"":[""gte"",""lte"",""eq"",""ne""]}}");
     Группы = Новый Соответствие;
     Родители = Новый Соответствие;
     НомерСтроки = 0;
@@ -1814,9 +2113,17 @@
                 ВызватьИсключение "Выберите период посещений: all, session или interval.";
             КонецЕсли;
         ИначеЕсли Условие.Сравнение <> "current"
-            И СтрНайти("|url|productId|categoryId|category|productSegment|customerSegment|selector|device|cartSegment|visitedUrl|visitedProductId|visitedCategoryId|visitedCategory|visitedProductSegment|operation|", "|" + Условие.Условие + "|") > 0
+            И СтрНайти("|url|productId|categoryId|category|productSegment|customerSegment|displayCity|selector|device|cartSegment|visitedUrl|visitedProductId|visitedCategoryId|visitedCategory|visitedProductSegment|operation|", "|" + Условие.Условие + "|") > 0
             И ПустаяСтрока(Значение) Тогда
             ВызватьИсключение СтрШаблон("Укажите значение в строке %1.", НомерСтроки);
+        КонецЕсли;
+        Если Условие.Условие = "displayCity" Тогда
+            ИД = ПроверитьUUID(Значение);
+            Зона = Справочники.ЗоныДоставки.ПолучитьСсылку(Новый УникальныйИдентификатор(ИД));
+            Если Не ЗначениеЗаполнено(Зона.Наименование) Или Зона.ПометкаУдаления Тогда
+                ВызватьИсключение "Выберите действующую зону доставки для условия «Город показа».";
+            КонецЕсли;
+            Значение = ИД;
         КонецЕсли;
         НижняяГраница = Условие.Порог;
         ВерхняяГраница = Условие.До;
@@ -1951,7 +2258,7 @@
 |  if (window.MPSProcessing) return;
 |  const document = window.document;
 |  const location = window.location;
-|  let context = {}, provider, controller, tracking = false;
+|  let context = {}, provider, historyProvider, sessionFactProvider, managedHistory = false, controller, tracking = false, displayCity, cityLoader;
 |  let factCache = new Map(), pending = new Map();
 |  let url, pageToken = 0, lastAction, siteStarted, scroll = 0, exit = false;
 |  let sessionPages = 0, allPages = 0, pageActive = 0, siteActive = 0, lastTick = 0, wasVisible = false;
@@ -1960,6 +2267,7 @@
 |  const sessionKey = 'mpsprocessing:session';
 |  const historyKey = 'mpsprocessing:pages';
 |  const sessionTimeout = 30 * 60 * 1000;
+|  const sessionFields = new Set(['cart', 'customerSegment', 'productSegment', 'visits', 'appEntries']);
 |  const needsFacts = new Set(['customerSegment', 'productSegment', 'cart', 'history', 'visits', 'appEntries']);
 |  const now = () => Date.now();
 |
@@ -2157,13 +2465,16 @@
 |
 |  function rowFilter(rule, row, facts) {
 |    switch (rule.field) {
-|      case 'cartSegment': case 'visitedProductSegment': return belongs(row.productSegments, rule);
-|      case 'visitedUrl': return compare(row.url, rule);
+|      case 'cartSegment': return belongs(row.productSegments, rule);
+|      case 'visitedProductSegment': return row.pageType && row.pageType !== 'product' ? false : belongs(row.productSegments, rule);
+|      case 'visitedUrl': return rule.op === 'current' && row.path !== undefined
+|        ? row.path === location.pathname : compare(row.url, rule);
 |      case 'visitedProductId': return compare(row.productId, rule);
 |      case 'visitedCategoryId': case 'visitedCategory': return compare(row.categoryId, rule);
 |      case 'visitedProductPage': return row.pageType === undefined ? undefined : (row.pageType === 'product') === (rule.op === 'eq');
 |      case 'visitedCategoryPage': return row.pageType === undefined ? undefined : (row.pageType === 'category') === (rule.op === 'eq');
 |      case 'visitsPeriod': {
+|        if (managedHistory && rule.value === 'session') return true;
 |        if (rule.value === 'all') return true;
 |        if (rule.value === 'session') {
 |          const currentSession = context.sessionId ?? (facts.sessionId);
@@ -2218,16 +2529,24 @@
 |      case 'device': return compare(device(), rule);
 |      case 'visits': case 'appEntries': return compare(facts[rule.field], rule);
 |      case 'operation': return compare(context.operation, rule);
+|      case 'displayCity': cityLoader?.(); return compare(displayCity, rule);
 |      case 'customerSegment': return belongs(facts.customerSegments, rule);
 |      case 'productSegment': return belongs(facts.productSegments, rule);
-|      case 'history': case 'cart': return aggregate(rule, facts[rule.field], facts);
+|      case 'history':
+|        if (managedHistory) {
+|          const query = historyQuery(rule);
+|          return aggregate(rule, facts.historyByQuery?.get(query.key), facts);
+|        }
+|        return aggregate(rule, facts.history, facts);
+|      case 'cart': return aggregate(rule, facts.cart, facts);
 |      default: return false;
 |    }
 |  }
 |
 |  function evaluateTree(nodes, facts, logic = 'and') {
 |    const waiting = [];
-|    for (const node of nodes) {
+|    for (const item of nodes) {
+|      const node = Array.isArray(item) ? {logic: 'and', children: item} : item;
 |      const evaluated = node.logic
 |        ? evaluateTree(node.children, facts, node.logic)
 |        : {value: evaluateRule(node, facts), waiting: [node]};
@@ -2241,14 +2560,27 @@
 |    return {value: waiting.length ? undefined : logic === 'and', waiting};
 |  }
 |
+|  function historyQuery(rule) {
+|    const period = rule.children.find(child => child.field === 'visitsPeriod')?.value;
+|    const scope = period === 'session' ? 'session' : 'all';
+|    const segments = [...new Set(rule.children.filter(child => child.field === 'visitedProductSegment')
+|      .map(child => child.value))].sort();
+|    return {key: JSON.stringify([scope, segments]), scope, segments};
+|  }
+|
 |  function requestFacts(rules, key) {
-|    if (!tracking || !provider || pending.has(key) || pending.size >= 24) return;
+|    if (!tracking || pending.size >= 24) return;
 |    const signal = controller.signal;
 |    const fields = [...new Set(rules.map(rule => rule.field).filter(field => needsFacts.has(field)))];
-|    if (!fields.length) return;
-|    pending.set(key, true);
+|    const externalFields = fields.filter(field => (!managedHistory || (field !== 'history' && !sessionFields.has(field))) && provider);
+|    const trustedFields = sessionFactProvider ? fields.filter(field => sessionFields.has(field)) : [];
+|    const usesHistory = historyProvider && fields.includes('history');
+|    if (!externalFields.length && !trustedFields.length && !usesHistory) return;
+|    const pendingKey = JSON.stringify([key, fields, rules]);
+|    if (pending.has(pendingKey)) return;
+|    pending.set(pendingKey, true);
 |    const timeout = setTimeout(() => {
-|      if (!signal.aborted) { pending.delete(key); factCache.delete(key); }
+|      if (!signal.aborted) { pending.delete(pendingKey); factCache.delete(key); }
 |    }, 30000);
 |    const params = {url, pageType: context.pageType, productId: context.productId,
 |      categoryId: context.categoryId, sessionId: context.sessionId};
@@ -2258,16 +2590,30 @@
 |      if (['productSegment', 'cartSegment', 'visitedProductSegment'].includes(rule.field)) segments.product.add(rule.value);
 |    }
 |    // Провайдер разрешает личность клиента по доверенной сессии приложения.
-|    Promise.resolve().then(() => provider({key, fields, context: params, signal,
-|      segments: {customer: [...segments.customer], product: [...segments.product]}})).then(result => {
-|      if (signal.aborted || !result || typeof result !== 'object') return;
-|      const facts = {};
+|    const segmentCodes = {customer: [...segments.customer], product: [...segments.product]};
+|    const request = (source, requested) => requested.length ? Promise.resolve().then(() =>
+|      source({key, fields: requested, context: params, signal, segments: segmentCodes})).catch(() => undefined) : undefined;
+|    const external = request(provider, externalFields);
+|    const trusted = request(sessionFactProvider, trustedFields);
+|    const queries = usesHistory ? new Map(rules.filter(rule => rule.field === 'history').map(rule => {
+|      const query = historyQuery(rule);
+|      return [query.key, query];
+|    })) : new Map();
+|    const history = Promise.all([...queries.values()].map(async ({key, scope, segments}) =>
+|      [key, await historyProvider(signal, scope, segments)]));
+|    Promise.all([external, trusted, history]).then(([externalFacts, trustedFacts, rows]) => {
+|      if (signal.aborted) return;
+
+|      const previous = factCache.get(key) || {};
+|      const facts = {...previous};
+|      if (usesHistory) facts.historyByQuery = new Map([...(previous.historyByQuery || []), ...rows]);
 |      const names = {customerSegment: 'customerSegments', productSegment: 'productSegments'};
 |      for (const field of fields) {
 |        const name = names[field] || field;
-|        if (Object.hasOwn(result, name)) facts[name] = result[name];
+|        const result = managedHistory && sessionFields.has(field) ? trustedFacts : externalFacts;
+|        if (result && Object.hasOwn(result, name)) facts[name] = result[name];
 |      }
-|      if (typeof result.sessionId === 'string') facts.sessionId = result.sessionId;
+|      if (typeof externalFacts?.sessionId === 'string') facts.sessionId = externalFacts.sessionId;
 |      factCache.set(key, facts);
 |      notify();
 |    }).catch(() => { /* При ошибке факты остаются неизвестными. */ });
@@ -2280,7 +2626,7 @@
 |    if (!behaviorPassed(behavior)) return false;
 |    if (!targeting.length) return true;
 |    const facts = factCache.get(key) || {};
-|    const result = evaluateTree(targeting, facts);
+|    const result = evaluateTree(targeting, facts, targeting.every(Array.isArray) ? 'or' : 'and');
 |    if (result.value === true) return true;
 |    requestFacts(result.waiting, key);
 |    return false;
@@ -2289,6 +2635,21 @@
 |  window.MPSProcessing = Object.freeze({eligible, updateContext, activate, deactivate,
 |    sessionIdentity() { syncPage(); return context.sessionId || String(siteStarted); },
 |    pageToken() { syncPage(); return pageToken; },
+|    viewContext() {
+|      syncPage();
+|      const {pageType, productId, categoryId} = context;
+|      return {pageToken, pageType, productId, categoryId};
+|    },
+|    setCityLoader(loader) { cityLoader = loader; },
+|    setDisplayCity(value) { displayCity = value; notify(); },
+|    setHistoryProvider(value) {
+|      managedHistory = true;
+|      historyProvider = value;
+|      resetFacts();
+|      notify();
+|    },
+|    invalidateHistory() { resetFacts(); notify(); },
+|    setSessionFactProvider(value) { sessionFactProvider = value; resetFacts(); notify(); },
 |    setFactProvider(value) {
 |      if (value !== undefined && typeof value !== 'function') throw new TypeError('Expected fact provider');
 |      provider = value;
@@ -2389,7 +2750,7 @@
     Для Каждого Вариант Из Список Цикл
         Слова = СтрРазделить(Вариант.Представление, " ", Ложь);
         Если Слова.Количество() > 1 Тогда
-            Вариант.Представление = Слова[Слова.ВГраница()];
+            Вариант.Представление = НРег(Слова[Слова.ВГраница()]);
         КонецЕсли;
     КонецЦикла;
     Возврат Список;
@@ -2415,7 +2776,7 @@
     СПодсчетом = СтрНайти("|quantity|amount|count|", "|" + Сравнение + "|") > 0;
     Интервал = Условие = "visitsPeriod" И ЗначениеУсловия = "interval";
     ЧислоСобытий = Условие = "visits" Или Условие = "appEntries";
-    УсловияСоЗначением = "|url|productId|categoryId|category|productSegment|customerSegment|selector|device|"
+    УсловияСоЗначением = "|url|productId|categoryId|category|productSegment|customerSegment|displayCity|selector|device|"
         + "cartSegment|visitedUrl|visitedProductId|visitedCategoryId|visitedCategory|visitedProductSegment|operation|visitsPeriod|";
     ЕстьЗначение = (СтрНайти(УсловияСоЗначением, "|" + Условие + "|") > 0 И Сравнение <> "current")
         Или (Условие = "cart" И Сравнение = "quantity");
@@ -2428,7 +2789,7 @@
     Если Сравнение = "eq" Или Сравнение = "ne" Тогда
         Если СтрНайти("|productPage|categoryPage|visitedProductPage|visitedCategoryPage|", "|" + Условие + "|") > 0 Тогда
             Возврат ?(Сравнение = "eq", "Да", "Нет");
-        ИначеЕсли СтрНайти("|productSegment|customerSegment|cartSegment|visitedProductSegment|", "|" + Условие + "|") > 0 Тогда
+        ИначеЕсли СтрНайти("|productSegment|customerSegment|displayCity|cartSegment|visitedProductSegment|", "|" + Условие + "|") > 0 Тогда
             Возврат ?(Сравнение = "eq", "Входит", "Не входит");
         КонецЕсли;
         Возврат ?(Сравнение = "eq", "Равно", "Не равно");
@@ -2509,3 +2870,926 @@
 КонецПроцедуры
 
 #КонецОбласти
+
+#Область УчетПросмотров
+
+// Вызывает только доверенный сервер после установления личности клиента или создания гостевого контекста.
+Функция ОткрытьСессиюПросмотров(Устройство, Канал, Клиент = Неопределено) Экспорт
+    Если ТипЗнч(Устройство) <> Тип("УникальныйИдентификатор") Или Строка(Устройство) = "00000000-0000-0000-0000-000000000000"
+        Или ТипЗнч(Канал) <> Тип("СправочникСсылка.Каналы") Или Не ЗначениеЗаполнено(Канал)
+        Или Канал.ПометкаУдаления Тогда
+        ВызватьИсключение "Требуются устройство и действующий канал сессии.";
+    КонецЕсли;
+    Если Клиент <> Неопределено И (ТипЗнч(Клиент) <> Тип("СправочникСсылка.Клиенты")
+        Или Не ЗначениеЗаполнено(Клиент) Или Клиент.ПометкаУдаления) Тогда
+        ВызватьИсключение "Требуется действующий клиент сессии.";
+    КонецЕсли;
+    Токен = Строка(Новый УникальныйИдентификатор) + "." + Строка(Новый УникальныйИдентификатор);
+    Сессия = РегистрыСведений.ПараметрыСессийКлиентов.СоздатьМенеджерЗаписи();
+    Сессия.ИДСессии = ИдентификаторПоХешу("tracker-session:" + Токен);
+    Сессия.ИДУстройства = Устройство;
+    Сессия.Канал = Канал;
+    Если Клиент <> Неопределено Тогда
+        Сессия.Клиент = Клиент;
+    КонецЕсли;
+    Сессия.ДатаНачала = ТекущаяУниверсальнаяДата();
+    Сессия.ДатаПоследнейАктивности = Сессия.ДатаНачала;
+    Режим = ПривилегированныйРежим();
+    УстановитьПривилегированныйРежим(Истина);
+    Попытка
+        Сессия.Записать(Ложь);
+    Исключение
+        УстановитьПривилегированныйРежим(Режим);
+        ВызватьИсключение;
+    КонецПопытки;
+    УстановитьПривилегированныйРежим(Режим);
+    Возврат Новый Структура("Токен,ИДСессии", Токен, Сессия.ИДСессии);
+КонецФункции
+
+Функция ИдентификаторПоХешу(Данные)
+    Хеш = Новый ХешированиеДанных(ХешФункция.SHA256);
+    Хеш.Добавить(Данные);
+    СтрокаХеша = НРег(СтрЗаменить(Строка(Хеш.ХешСумма), " ", ""));
+    Возврат Новый УникальныйИдентификатор(Лев(СтрокаХеша, 8) + "-" + Сред(СтрокаХеша, 9, 4)
+        + "-" + Сред(СтрокаХеша, 13, 4) + "-" + Сред(СтрокаХеша, 17, 4) + "-" + Сред(СтрокаХеша, 21, 12));
+КонецФункции
+
+Функция ИдентификаторТокенаПросмотров(Токен) Экспорт
+    Если ТипЗнч(Токен) <> Тип("Строка") Или СтрДлина(Токен) <> 73 Или Сред(Токен, 37, 1) <> "." Тогда
+        Возврат Неопределено;
+    КонецЕсли;
+    Попытка
+        Токен = ПроверитьUUID(Лев(Токен, 36)) + "." + ПроверитьUUID(Прав(Токен, 36));
+    Исключение
+        Возврат Неопределено;
+    КонецПопытки;
+    Возврат ИдентификаторПоХешу("tracker-session:" + Токен);
+КонецФункции
+
+Функция ТаймаутСессииПросмотров() Экспорт
+    Возврат 1800;
+КонецФункции
+
+Функция ЗарегистрироватьКонецСессии(Сессия, ПоНеактивности, Просрочена = Ложь)
+    Вид = Справочники.ВидыДействийКлиента.КлиентПокинулСайтИлиПриложение;
+    Детали = Неопределено;
+    Если ПоНеактивности Тогда
+        Детали = Новый Структура("criteria,reason", "trackerSession", "inactivity");
+    КонецЕсли;
+    ПроверкаКлиентаMPS.ЗаписатьДействие(Сессия.Клиент, Сессия.Канал, Сессия.ИДСессии, "MPS.Tracker.EndSession",
+        "trackerSession", Вид, , , Детали, , , Сессия.ИДСессии);
+    Если Просрочена Тогда
+        Возврат -3;
+    КонецЕсли;
+    Возврат КомпоновкаИРасписание_ПКМП.ЗапуститьСценарииПоЗавершениюСессии(
+        Сессия.Клиент, Сессия.Канал, Сессия.ИДСессии);
+КонецФункции
+
+// Пустая дата уже служит признаком закрытия при выходе и смене владельца.
+// Результат: число запусков, -1 без клиента, -2 до включения, -3 старше трёх часов.
+Функция ЗавершитьНеактивнуюСессию(ИДСессии, НачалоКонтроля = Неопределено) Экспорт
+    Если Не ТранзакцияАктивна() Тогда
+        ВызватьИсключение "Закрытие сессии требует транзакции.";
+    КонецЕсли;
+    Если НачалоКонтроля = Неопределено Тогда
+        НачалоКонтроля = КомпоновкаИРасписание_ПКМП.НачалоКонтроляНеактивности();
+    КонецЕсли;
+    Сессия = ПрочитатьСессиюПодБлокировкой(ИДСессии);
+    Сейчас = ТекущаяУниверсальнаяДата();
+    Если Не Сессия.Выбран() Или Не ЗначениеЗаполнено(Сессия.ДатаПоследнейАктивности)
+        Или Сейчас - Сессия.ДатаПоследнейАктивности < ТаймаутСессииПросмотров() Тогда
+        Возврат Неопределено;
+    КонецЕсли;
+    Прервана = Сессия.ДатаПоследнейАктивности + ТаймаутСессииПросмотров();
+    Сессия.ДатаПоследнейАктивности = Дата(1, 1, 1);
+    Сессия.Записать();
+    Если Прервана < НачалоКонтроля Тогда
+        Возврат -2;
+    КонецЕсли;
+    Если Не ЗначениеЗаполнено(Сессия.Клиент) Или Сессия.Клиент.ПометкаУдаления
+        Или Не ЗначениеЗаполнено(Сессия.Канал) Или Сессия.Канал.ПометкаУдаления Тогда
+        Возврат -1;
+    КонецЕсли;
+    Возврат ЗарегистрироватьКонецСессии(Сессия, Истина, Сейчас - Прервана > 3 * 3600);
+КонецФункции
+
+// Вызывается после записи нового действия корзины или заказа с проверенной привязкой к сессии.
+Процедура ПродлитьАктивностьСессии(ИДСессии) Экспорт
+    Если ИДСессии = Неопределено Тогда
+        Возврат;
+    КонецЕсли;
+    Режим = ПривилегированныйРежим();
+    УстановитьПривилегированныйРежим(Истина);
+    Попытка
+        Сессия = АктивнаяСессияПросмотровПодБлокировкой(ИДСессии);
+        Если Сессия <> Неопределено Тогда
+            Сессия.ДатаПоследнейАктивности = ТекущаяУниверсальнаяДата();
+            Сессия.Записать();
+        КонецЕсли;
+    Исключение
+        УстановитьПривилегированныйРежим(Режим);
+        ВызватьИсключение;
+    КонецПопытки;
+    УстановитьПривилегированныйРежим(Режим);
+КонецПроцедуры
+
+Функция ПрочитатьСессиюПодБлокировкой(ИДСессии)
+    Блокировка = Новый БлокировкаДанных;
+    Элемент = Блокировка.Добавить("РегистрСведений.ПараметрыСессийКлиентов");
+    Элемент.УстановитьЗначение("ИДСессии", ИДСессии);
+    Блокировка.Заблокировать();
+    Сессия = РегистрыСведений.ПараметрыСессийКлиентов.СоздатьМенеджерЗаписи();
+    Сессия.ИДСессии = ИДСессии;
+    Сессия.Прочитать();
+    Возврат Сессия;
+КонецФункции
+
+Функция АктивнаяСессияПросмотровПодБлокировкой(ИДСессии)
+    Сессия = ПрочитатьСессиюПодБлокировкой(ИДСессии);
+    Сейчас = ТекущаяУниверсальнаяДата();
+    Если Не Сессия.Выбран() Или Сессия.ДатаНачала > Сейчас Или Сессия.ДатаПоследнейАктивности > Сейчас
+        Или Сейчас - Сессия.ДатаНачала >= 86400 Или Сейчас - Сессия.ДатаПоследнейАктивности >= ТаймаутСессииПросмотров()
+        Или Не ЗначениеЗаполнено(Сессия.Канал) Или Сессия.Канал.ПометкаУдаления
+        Или Строка(Сессия.ИДУстройства) = "00000000-0000-0000-0000-000000000000"
+        Или (ЗначениеЗаполнено(Сессия.Клиент) И Сессия.Клиент.ПометкаУдаления) Тогда
+        Возврат Неопределено;
+    КонецЕсли;
+    Возврат Сессия;
+КонецФункции
+
+// Вызов внутри транзакции авторизации или выхода. Сохраняет историю связи сессии с владельцем.
+Функция ЗаменитьСессиюПросмотров(ИДСессии, Устройство, Канал, Клиент = Неопределено, Запуски = Неопределено) Экспорт
+    Если Не ТранзакцияАктивна() Тогда
+        ВызватьИсключение "Замена сессии требует транзакции.";
+    КонецЕсли;
+    Режим = ПривилегированныйРежим();
+    УстановитьПривилегированныйРежим(Истина);
+    Попытка
+        НоваяСессия = ЗаменитьСессиюПросмотровПодПравамиСервера(ИДСессии, Устройство, Канал, Клиент, Запуски);
+    Исключение
+        УстановитьПривилегированныйРежим(Режим);
+        ВызватьИсключение;
+    КонецПопытки;
+    УстановитьПривилегированныйРежим(Режим);
+    Возврат НоваяСессия;
+КонецФункции
+
+Функция ЗаменитьСессиюПросмотровПодПравамиСервера(ИДСессии, Устройство, Канал, Клиент, Запуски)
+    Сессия = АктивнаяСессияПросмотровПодБлокировкой(ИДСессии);
+    Если Сессия = Неопределено Или Сессия.ИДУстройства <> Устройство Или Сессия.Канал <> Канал
+        Или ЗначениеЗаполнено(Сессия.Клиент) <> (Клиент = Неопределено) Тогда
+        Возврат Неопределено;
+    КонецЕсли;
+    Сессия.ДатаПоследнейАктивности = Дата(1, 1, 1);
+    Сессия.Записать();
+    Если Клиент = Неопределено Тогда
+        Запуски = ЗарегистрироватьКонецСессии(Сессия, Ложь);
+    КонецЕсли;
+    Возврат ОткрытьСессиюПросмотров(Устройство, Канал, Клиент);
+КонецФункции
+
+// Связь фиксируется только внутри транзакции действия и под той же блокировкой, что и выход.
+Функция ИДСессииДействия(Токен, Устройство, Канал, Клиент) Экспорт
+    Если Токен = Неопределено Или Не ЗначениеЗаполнено(Устройство) Или Не ЗначениеЗаполнено(Клиент) Тогда
+        Возврат Неопределено;
+    КонецЕсли;
+    ИДСессии = ИдентификаторТокенаПросмотров(Токен);
+    Если ИДСессии = Неопределено Тогда
+        Возврат Неопределено;
+    КонецЕсли;
+    Режим = ПривилегированныйРежим();
+    УстановитьПривилегированныйРежим(Истина);
+    Попытка
+        Сессия = АктивнаяСессияПросмотровПодБлокировкой(ИДСессии);
+        Совпадает = Сессия <> Неопределено И Сессия.ИДУстройства = Устройство
+            И Сессия.Канал = Канал И Сессия.Клиент = Клиент;
+    Исключение
+        УстановитьПривилегированныйРежим(Режим);
+        ВызватьИсключение;
+    КонецПопытки;
+    УстановитьПривилегированныйРежим(Режим);
+    Возврат ?(Совпадает, ИДСессии, Неопределено);
+КонецФункции
+
+Функция ПроверитьПросмотры(Данные, Сессия)
+    Пакет = Неопределено;
+    Если ТипЗнч(Данные) <> Тип("Структура") Или Не Данные.Свойство("events", Пакет)
+        Или Данные.Количество() <> 1 Или ТипЗнч(Пакет) <> Тип("Массив")
+        Или Пакет.Количество() = 0 Или Пакет.Количество() > 50 Тогда
+        ВызватьИсключение "messages:invalid";
+    КонецЕсли;
+    Результат = Новый Массив;
+    Для Каждого Событие Из Пакет Цикл
+        Если ТипЗнч(Событие) <> Тип("Структура") Или Не Событие.Свойство("eventId")
+            Или Не Событие.Свойство("type") Или Не Событие.Свойство("path") Тогда
+            ВызватьИсключение "messages:invalid";
+        КонецЕсли;
+        Идентификатор = ПроверитьUUID(Событие.eventId);
+        Путь = Событие.path;
+        // Храним только путь. Строка запроса и фрагмент могут содержать персональные данные.
+        Если ТипЗнч(Путь) <> Тип("Строка") Или СтрДлина(Путь) > 1024 Или Лев(Путь, 1) <> "/"
+            Или Лев(Путь, 2) = "//" Или СтрНайти(Путь, "?") > 0 Или СтрНайти(Путь, "#") > 0
+            Или СтрНайти(Путь, "\") > 0 Или СтрНайти(Путь, Символы.ПС) > 0
+            Или СтрНайти(Путь, Символы.ВК) > 0 Тогда
+            ВызватьИсключение "messages:invalid";
+        КонецЕсли;
+        Если Событие.type = "appOperation" Или Событие.type = "appShown" Или Событие.type = "appClick" Тогда
+            Результат.Добавить(ПроверитьСобытиеПриложения(Событие, Сессия, Идентификатор));
+            Продолжить;
+        КонецЕсли;
+        Если Событие.type = "popupShown" Или Событие.type = "popupClick"
+            Или Событие.type = "widgetShown" Или Событие.type = "widgetClick" Тогда
+            Если Сессия.Канал.ВидКанала.ТипКанала <> Перечисления.ТипыКаналов.WEB Тогда
+                ВызватьИсключение "messages:invalid";
+            КонецЕсли;
+            Результат.Добавить(ПроверитьСобытиеКампании(Событие, Идентификатор));
+            Продолжить;
+        КонецЕсли;
+        КодОбъекта = "";
+        Если Событие.type = "pageView" И Событие.Количество() = 3 Тогда
+            Вид = Справочники.ВидыДействийКлиента.ПереходНаСайт;
+        ИначеЕсли Событие.type = "productView" И Событие.Количество() = 4
+            И Событие.Свойство("productId", КодОбъекта) Тогда
+            Вид = Справочники.ВидыДействийКлиента.ПросмотрПродуктаВОперации;
+        ИначеЕсли Событие.type = "categoryView" И Событие.Количество() = 4
+            И Событие.Свойство("categoryId", КодОбъекта) Тогда
+            Вид = Справочники.ВидыДействийКлиента.ПросмотрКатегорииПродуктов;
+        Иначе
+            ВызватьИсключение "messages:invalid";
+        КонецЕсли;
+        Если Событие.type <> "pageView" Тогда
+            Если ТипЗнч(КодОбъекта) <> Тип("Строка") Или ПустаяСтрока(КодОбъекта)
+                Или КодОбъекта <> СокрЛП(КодОбъекта)
+                Или СтрДлина(КодОбъекта) > ?(Событие.type = "productView", 11, 9) Тогда
+                ВызватьИсключение "messages:invalid";
+            КонецЕсли;
+        КонецЕсли;
+        Результат.Добавить(Новый Структура("Идентификатор,Тип,Путь,КодОбъекта,Вид",
+            Идентификатор, Событие.type, Путь, КодОбъекта, Вид));
+    КонецЦикла;
+    Возврат Результат;
+КонецФункции
+
+Функция ПроверитьСобытиеПриложения(Событие, Сессия, Идентификатор)
+    Если Не МобильнаяСессия(Сессия) Или Событие.Количество() <> 4 Тогда
+        ВызватьИсключение "messages:invalid";
+    КонецЕсли;
+    Если Событие.type <> "appOperation" Тогда
+        Возврат ПроверитьСобытиеКампании(Событие, Идентификатор);
+    КонецЕсли;
+    Операция = Неопределено;
+    Если Не Событие.Свойство("operation", Операция) Или ТипЗнч(Операция) <> Тип("Строка")
+        Или СтрДлина(Операция) > 100 Или МВ_ДиспетчерОпераций.РеестрОпераций().Получить(Операция) = Неопределено Тогда
+        ВызватьИсключение "messages:invalid";
+    КонецЕсли;
+    Возврат Новый Структура("Идентификатор,Тип,Путь,КодОбъекта,Вид",
+        Идентификатор, Событие.type, Событие.path, Операция, Справочники.ВидыДействийКлиента.ДействиеВКампании);
+КонецФункции
+
+Функция ПроверитьСобытиеКампании(Событие, Идентификатор)
+    Виды = Справочники.ВидыДействийКлиента;
+    Если Событие.type = "widgetShown" Или Событие.type = "widgetClick" Тогда
+        КодОбъекта = Неопределено;
+        КодТовара = "";
+        КликСТоваром = Событие.type = "widgetClick" И Событие.Свойство("productId", КодТовара);
+        Если Событие.Количество() <> ?(КликСТоваром, 5, 4)
+            Или Не Событие.Свойство("widgetId", КодОбъекта)
+            Или ТипЗнч(КодТовара) <> Тип("Строка") Или СтрДлина(КодТовара) > 11
+            Или (КликСТоваром И (ПустаяСтрока(КодТовара) Или КодТовара <> СокрЛП(КодТовара))) Тогда
+            ВызватьИсключение "messages:invalid";
+        КонецЕсли;
+        Кампания = КампанияПоОбъектномуИД("Виджеты", КодОбъекта);
+        Вид = ?(Событие.type = "widgetShown", Виды.ПоказВиджета, Виды.КликПоПродуктуВВиджете);
+    Иначе
+        Публикация = Неопределено;
+        Если Событие.Количество() <> 4 Или Не Событие.Свойство("publicationId", Публикация) Тогда
+            ВызватьИсключение "messages:invalid";
+        КонецЕсли;
+        КодОбъекта = ПроверитьUUID(Публикация);
+        Запись = РегистрыСведений.ПубликацииСообщенийПКМП.СоздатьМенеджерЗаписи();
+        Запись.Идентификатор = КодОбъекта;
+        Запись.Прочитать();
+        Если Не Запись.Выбран() Тогда
+            ВызватьИсключение "messages:invalid";
+        КонецЕсли;
+        ДанныеПубликации = ИзJSON(Запись.ДанныеJSON);
+        Popup = Событие.type = "popupShown" Или Событие.type = "popupClick";
+        Каналы = ДанныеПубликации.channels;
+        Если (Popup И Каналы.Найти("web") = Неопределено)
+            Или (Не Popup И Каналы.Найти("android") = Неопределено И Каналы.Найти("ios") = Неопределено) Тогда
+            ВызватьИсключение "messages:invalid";
+        КонецЕсли;
+        Кампания = КампанияПоОбъектномуИД(?(Popup, "СообщенияНаСайт", "СообщенияВПриложение"), ДанныеПубликации.id);
+        Вид = ?(Popup, ?(Событие.type = "popupShown", Виды.ПоказPopup, Виды.КликВPopup),
+            ?(Событие.type = "appShown", Виды.ПоказInApp, Виды.КликВInApp));
+        КодТовара = "";
+    КонецЕсли;
+    Возврат Новый Структура("Идентификатор,Тип,Путь,КодОбъекта,Вид,Кампания,КодТовара",
+        Идентификатор, Событие.type, Событие.path, КодОбъекта, Вид, Кампания, КодТовара);
+КонецФункции
+
+Функция КампанияПоОбъектномуИД(ИмяСправочника, Идентификатор)
+    Если ТипЗнч(Идентификатор) <> Тип("Строка") Или СтрДлина(Идентификатор) > 32 Тогда
+        ВызватьИсключение "messages:invalid";
+    КонецЕсли;
+    Попытка
+        ОбъектныйИД = Число(Идентификатор);
+    Исключение
+        ВызватьИсключение "messages:invalid";
+    КонецПопытки;
+    Если ОбъектныйИД <= 0 Или Формат(ОбъектныйИД, "ЧГ=0") <> Идентификатор Тогда
+        ВызватьИсключение "messages:invalid";
+    КонецЕсли;
+    ОтборПубликации = ?(ИмяСправочника = "Виджеты", " И Кампании.Опубликован", "");
+    Запрос = Новый Запрос("ВЫБРАТЬ ПЕРВЫЕ 2 Кампании.Ссылка КАК Ссылка
+        |ИЗ Справочник." + ИмяСправочника + " КАК Кампании
+        |ГДЕ Кампании.ОбъектныйИД = &Идентификатор И НЕ Кампании.ПометкаУдаления" + ОтборПубликации);
+    Запрос.УстановитьПараметр("Идентификатор", ОбъектныйИД);
+    Найденные = Запрос.Выполнить().Выгрузить();
+    Если Найденные.Количество() <> 1 Тогда
+        ВызватьИсключение "messages:invalid";
+    КонецЕсли;
+    Возврат Найденные[0].Ссылка;
+КонецФункции
+
+Функция ОбъектПросмотра(ИмяСправочника, Код)
+    ПризнакГруппы = ?(ИмяСправочника = "Номенклатура", "Объекты.ЭтоГруппа", "ЛОЖЬ");
+    Запрос = Новый Запрос("ВЫБРАТЬ ПЕРВЫЕ 2 Объекты.Ссылка, Объекты.ПометкаУдаления, " + ПризнакГруппы + " КАК ЭтоГруппа
+        |ИЗ Справочник." + ИмяСправочника + " КАК Объекты ГДЕ Объекты.Код = &Код");
+    Запрос.УстановитьПараметр("Код", Код);
+    Выборка = Запрос.Выполнить().Выбрать();
+    Если Не Выборка.Следующий() Или Выборка.ПометкаУдаления
+        Или Выборка.ЭтоГруппа Тогда
+        ВызватьИсключение "messages:invalid";
+    КонецЕсли;
+    Ссылка = Выборка.Ссылка;
+    Если Выборка.Следующий() Тогда
+        ВызватьИсключение "messages:invalid";
+    КонецЕсли;
+    Возврат Ссылка;
+КонецФункции
+
+Функция ЗаписатьПросмотр(Событие, Сессия, Владелец, Запуски)
+    УИД = ИдентификаторПоХешу("tracker-view:" + Строка(Сессия.ИДСессии) + ":" + Событие.Идентификатор);
+    Поля = Новый Структура("eventId,type,path,objectId",
+        Событие.Идентификатор, Событие.Тип, Событие.Путь, Событие.КодОбъекта);
+    ЕстьКампания = Событие.Свойство("Кампания");
+    КодТовара = "";
+    Если ЕстьКампания И Не ПустаяСтрока(Событие.КодТовара) Тогда
+        КодТовара = Событие.КодТовара;
+        Поля.Вставить("productId", КодТовара);
+    КонецЕсли;
+    Детали = ВJSON(Поля);
+    Запрос = Новый Запрос("ВЫБРАТЬ ПЕРВЫЕ 1 Действия.ТехнологическиеДанные, Действия.ИДСессии
+        |ИЗ РегистрСведений.ДействияКлиентов КАК Действия
+        |ГДЕ Действия.Клиент = &Владелец И Действия.УИДДействия = &УИД");
+    Запрос.УстановитьПараметр("Владелец", Владелец);
+    Запрос.УстановитьПараметр("УИД", УИД);
+    Выборка = Запрос.Выполнить().Выбрать();
+    Если Выборка.Следующий() Тогда
+        Если Выборка.ИДСессии <> Сессия.ИДСессии Или ИсходныеДанныеПросмотра(Выборка.ТехнологическиеДанные, Событие.Тип) <> Детали Тогда
+            ВызватьИсключение "messages:conflict";
+        КонецЕсли;
+        Возврат Ложь;
+    КонецЕсли;
+
+    Действие = РегистрыСведений.ДействияКлиентов.СоздатьМенеджерЗаписи();
+    Действие.Клиент = Владелец;
+    Действие.Канал = Сессия.Канал;
+    Действие.ИДСессии = Сессия.ИДСессии;
+    Действие.ДатаДействия = ТекущаяДатаСеанса();
+    Действие.УИДДействия = УИД;
+    Действие.ВидДействия = Событие.Вид;
+    Действие.ОписаниеДействия = Событие.Тип;
+    ТоварПросмотра = Неопределено;
+    Если Событие.Тип = "productView" Или Не ПустаяСтрока(КодТовара) Тогда
+        ТоварПросмотра = ОбъектПросмотра("Номенклатура", ?(Событие.Тип = "productView", Событие.КодОбъекта, КодТовара));
+        Если Событие.Тип = "productView" Тогда
+            ЗафиксироватьЦенуПросмотра(Поля, ТоварПросмотра, Сессия.Клиент);
+            Детали = ВJSON(Поля);
+        КонецЕсли;
+    КонецЕсли;
+    Действие.ТехнологическиеДанные = Детали;
+    Если ЕстьКампания Тогда
+        Действие.Кампания = Событие.Кампания;
+    КонецЕсли;
+    Если Событие.Тип = "categoryView" Тогда
+        Действие.ТоварнаяКатегория = ОбъектПросмотра("ТоварныеКатегории", Событие.КодОбъекта);
+    КонецЕсли;
+    Действие.Записать(Ложь);
+    Если Событие.Тип = "productView" Или Не ПустаяСтрока(КодТовара) Тогда
+        Позиция = РегистрыСведений.ТоварныйСоставПоДействиюКлиента.СоздатьМенеджерЗаписи();
+        Позиция.УИДДействия = УИД;
+        Позиция.НомерПозиции = 1;
+        Позиция.Номенклатура = ТоварПросмотра;
+        Позиция.Количество = 1;
+        Позиция.Записать(Ложь);
+    КонецЕсли;
+    Если ЕстьКампания И ЗначениеЗаполнено(Сессия.Клиент) Тогда
+        Поставлено = КомпоновкаИРасписание_ПКМП.ЗапуститьСценарииПоКампании(Сессия.Клиент, УИД, Событие.Кампания, Событие.Вид);
+        Запуски.Добавить(Новый Структура("УИД,Тип,Поставлено", УИД, Событие.Тип, Поставлено));
+    КонецЕсли;
+    Возврат Истина;
+КонецФункции
+
+Функция ПринятьПросмотры(ИДСессии, Данные)
+    Запуски = Новый Массив;
+    НачатьТранзакцию();
+    Попытка
+        Сессия = АктивнаяСессияПросмотровПодБлокировкой(ИДСессии);
+        Если Сессия = Неопределено Тогда
+            ВызватьИсключение "messages:session";
+        КонецЕсли;
+        Сейчас = ТекущаяУниверсальнаяДата();
+        События = ПроверитьПросмотры(Данные, Сессия);
+        Владелец = ?(ЗначениеЗаполнено(Сессия.Клиент), Сессия.Клиент, Строка(Сессия.ИДУстройства));
+        Новых = 0;
+        Для Каждого Событие Из События Цикл
+            Если ЗаписатьПросмотр(Событие, Сессия, Владелец, Запуски) Тогда
+                Новых = Новых + 1;
+            КонецЕсли;
+        КонецЦикла;
+        Если Новых > 0 Тогда
+            Сессия.ДатаПоследнейАктивности = Сейчас;
+            Сессия.Записать();
+        КонецЕсли;
+        ЗафиксироватьТранзакцию();
+    Исключение
+        ОтменитьТранзакцию();
+        ВызватьИсключение;
+    КонецПопытки;
+    Для Каждого Запуск Из Запуски Цикл
+        КомпоновкаИРасписание_ПКМП.ЛогироватьСтартПоКампании(Запуск.УИД, Запуск.Тип, Запуск.Поставлено);
+    КонецЦикла;
+    Возврат Новый Структура("accepted,recorded", События.Количество(), Новых);
+КонецФункции
+
+Функция HTTPПросмотры(ТипСодержимого, Токен, Тело) Экспорт
+    ИДСессии = ИдентификаторТокенаПросмотров(Токен);
+    Если ИДСессии = Неопределено Тогда
+        Возврат HTTPОтвет(401, "{""error"":""invalid_session""}");
+    КонецЕсли;
+    Если ТипЗнч(ТипСодержимого) <> Тип("Строка")
+        Или НРег(СокрЛП(СтрРазделить(ТипСодержимого, ";")[0])) <> "application/json" Тогда
+        Возврат HTTPОтвет(415, "{""error"":""json_required""}");
+    КонецЕсли;
+    Если СтрДлина(Тело) > 32768 Тогда
+        Возврат HTTPОтвет(413, "{""error"":""batch_too_large""}");
+    КонецЕсли;
+    Попытка
+        Данные = ИзJSON(Тело);
+    Исключение
+        Возврат HTTPОтвет(400, "{""error"":""invalid_json""}");
+    КонецПопытки;
+    Попытка
+        Возврат HTTPОтвет(200, ВJSON(ПринятьПросмотры(ИДСессии, Данные)));
+    Исключение
+        Ошибка = ОписаниеОшибки();
+        Если СтрНайти(Ошибка, "messages:session") > 0 Тогда
+            Возврат HTTPОтвет(401, "{""error"":""invalid_session""}");
+        ИначеЕсли СтрНайти(Ошибка, "messages:invalid") > 0 Тогда
+            Возврат HTTPОтвет(400, "{""error"":""invalid_events""}");
+        ИначеЕсли СтрНайти(Ошибка, "messages:conflict") > 0 Тогда
+            Возврат HTTPОтвет(409, "{""error"":""event_conflict""}");
+        КонецЕсли;
+        ЗаписьЖурналаРегистрации("СообщенияИнтерфейса.Просмотры", УровеньЖурналаРегистрации.Ошибка,,, ПодробноеПредставлениеОшибки(ИнформацияОбОшибке()));
+        Возврат HTTPОтвет(500, "{""error"":""storage_error""}");
+    КонецПопытки;
+КонецФункции
+
+Функция HTTPИсторияПросмотров(Токен, Область = Неопределено, КодыСегментов = Неопределено) Экспорт
+    ИДСессии = ИдентификаторТокенаПросмотров(Токен);
+    Если ИДСессии = Неопределено Тогда
+        Возврат HTTPОтвет(401, "{""error"":""invalid_session""}");
+    КонецЕсли;
+    Если Область = Неопределено Тогда
+        Область = "session";
+    КонецЕсли;
+    Если Область <> "session" И Область <> "all" Тогда
+        Возврат HTTPОтвет(400, "{""error"":""invalid_history_scope""}");
+    КонецЕсли;
+    Сегменты = Новый Массив;
+    Если КодыСегментов <> Неопределено Тогда
+        Если СтрДлина(КодыСегментов) > 1024 Тогда
+            Возврат HTTPОтвет(400, "{""error"":""invalid_segments""}");
+        КонецЕсли;
+        Попытка
+            Сегменты = ИзJSON(КодыСегментов);
+            Если ТипЗнч(Сегменты) <> Тип("Массив") Или Сегменты.Количество() > 30 Тогда
+                ВызватьИсключение "Недопустимый список сегментов.";
+            КонецЕсли;
+            Для Каждого Код Из Сегменты Цикл
+                Если ТипЗнч(Код) <> Тип("Строка") Или ПустаяСтрока(Код) Или СтрДлина(Код) > 32 Тогда
+                    ВызватьИсключение "Недопустимый код сегмента.";
+                КонецЕсли;
+            КонецЦикла;
+        Исключение
+            Возврат HTTPОтвет(400, "{""error"":""invalid_segments""}");
+        КонецПопытки;
+    КонецЕсли;
+    НачатьТранзакцию();
+    Попытка
+        Сессия = АктивнаяСессияПросмотровПодБлокировкой(ИДСессии);
+        Если Сессия = Неопределено Тогда
+            ЗафиксироватьТранзакцию();
+            Возврат HTTPОтвет(401, "{""error"":""invalid_session""}");
+        КонецЕсли;
+        История = ИсторияПросмотровСессии(Сессия, Область = "all", Сегменты);
+        ЗафиксироватьТранзакцию();
+    Исключение
+        ОтменитьТранзакцию();
+        Ошибка = ОписаниеОшибки();
+        Если СтрНайти(Ошибка, "messages:history_segments") > 0 Тогда
+            Возврат HTTPОтвет(422, "{""error"":""history_segments_unavailable""}");
+        КонецЕсли;
+        ЗаписьЖурналаРегистрации("СообщенияИнтерфейса.ИсторияПросмотров", УровеньЖурналаРегистрации.Ошибка,,,
+            "Ошибка чтения истории просмотров");
+        Возврат HTTPОтвет(500, "{""error"":""storage_error""}");
+    КонецПопытки;
+    Если История = Неопределено Тогда
+        Возврат HTTPОтвет(422, "{""error"":""history_limit""}");
+    КонецЕсли;
+    Возврат HTTPОтвет(200, ВJSON(Новый Структура("history", История)));
+КонецФункции
+
+Функция ИсторияПросмотровСессии(Сессия, ЗаВсеВремя, КодыСегментов)
+    ОтборСессии = "";
+    Если Не ЗаВсеВремя Тогда
+        ОтборСессии = " И Действия.ИДСессии = &Сессия И Действия.ДатаДействия >= &Начало";
+    КонецЕсли;
+    Запрос = Новый Запрос("ВЫБРАТЬ ПЕРВЫЕ 501
+        |Действия.ОписаниеДействия, Действия.ДатаДействия, Действия.ТехнологическиеДанные, Состав.Номенклатура
+        |ИЗ РегистрСведений.ДействияКлиентов КАК Действия
+        |ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.ПараметрыСессийКлиентов КАК Источник
+        |ПО Источник.ИДСессии = Действия.ИДСессии И Источник.Канал = Действия.Канал
+        |ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ТоварныйСоставПоДействиюКлиента КАК Состав
+        |ПО Состав.УИДДействия = Действия.УИДДействия И Состав.НомерПозиции = 1
+        |ГДЕ Действия.Клиент = &Владелец И Действия.Канал = &Канал
+        |И Источник.Клиент = &Профиль
+        |И (НЕ &ЭтоГость ИЛИ Источник.ИДУстройства = &Устройство)
+        |И Действия.ОписаниеДействия В (""pageView"", ""productView"", ""categoryView"")" + ОтборСессии);
+    ЭтоГость = Не ЗначениеЗаполнено(Сессия.Клиент);
+    Запрос.УстановитьПараметр("Владелец", ?(ЭтоГость, Строка(Сессия.ИДУстройства), Сессия.Клиент));
+    Запрос.УстановитьПараметр("Профиль", Сессия.Клиент);
+    Запрос.УстановитьПараметр("ЭтоГость", ЭтоГость);
+    Запрос.УстановитьПараметр("Устройство", Сессия.ИДУстройства);
+    Запрос.УстановитьПараметр("Канал", Сессия.Канал);
+    Если Не ЗаВсеВремя Тогда
+        Запрос.УстановитьПараметр("Сессия", Сессия.ИДСессии);
+        Запрос.УстановитьПараметр("Начало", МестноеВремя(Сессия.ДатаНачала, ЧасовойПоясСеанса()));
+    КонецЕсли;
+    Строки = Запрос.Выполнить().Выгрузить();
+    Если Строки.Количество() > 500 Тогда
+        Возврат Неопределено;
+    КонецЕсли;
+    Принадлежность = СегментыПросмотренныхТоваров(Строки, КодыСегментов);
+    История = Новый Массив;
+    Для Каждого СтрокаПросмотра Из Строки Цикл
+        Детали = ИзJSON(СтрокаПросмотра.ТехнологическиеДанные);
+        Момент = УниверсальноеВремя(СтрокаПросмотра.ДатаДействия, ЧасовойПоясСеанса());
+        СтрокаИстории = Новый Структура("path,at,pageType", Детали.path, (Момент - Дата(1970, 1, 1)) * 1000, "page");
+        Если СтрокаПросмотра.ОписаниеДействия = "productView" Тогда
+            СтрокаИстории.pageType = "product";
+            СтрокаИстории.Вставить("productId", Детали.objectId);
+            СегментыТовара = Принадлежность.Получить(СтрокаПросмотра.Номенклатура);
+            Если СегментыТовара <> Неопределено Тогда
+                СтрокаИстории.Вставить("productSegments", СегментыТовара);
+            КонецЕсли;
+        ИначеЕсли СтрокаПросмотра.ОписаниеДействия = "categoryView" Тогда
+            СтрокаИстории.pageType = "category";
+            СтрокаИстории.Вставить("categoryId", Детали.objectId);
+        КонецЕсли;
+        История.Добавить(СтрокаИстории);
+    КонецЦикла;
+    Возврат История;
+КонецФункции
+
+Функция СегментыПросмотренныхТоваров(Строки, Коды)
+    Результат = Новый Соответствие;
+    Если Коды.Количество() = 0 Тогда
+        Возврат Результат;
+    КонецЕсли;
+    Динамические = Новый Соответствие;
+    Сохраненные = Новый Массив;
+    Имена = Новый Соответствие;
+    Для Каждого Код Из Коды Цикл
+        Ссылка = Справочники.СегментыНоменклатуры.НайтиПоРеквизиту("СистемноеИмя", Код);
+        Если Ссылка.Пустая() Или Ссылка.ПометкаУдаления Тогда
+            ВызватьИсключение "messages:history_segments";
+        КонецЕсли;
+        Если Имена.Получить(Ссылка) <> Неопределено Тогда
+            Продолжить;
+        КонецЕсли;
+        Имена.Вставить(Ссылка, Код);
+        Если Ссылка.СпособФормирования = Перечисления.СпособыФормированияСегментов.ФормироватьДинамически Тогда
+            Динамические.Вставить(Ссылка, Код);
+        Иначе
+            Сохраненные.Добавить(Ссылка);
+        КонецЕсли;
+    КонецЦикла;
+    Товары = Новый Массив;
+    Для Каждого СтрокаПросмотра Из Строки Цикл
+        Товар = СтрокаПросмотра.Номенклатура;
+        Если ЗначениеЗаполнено(Товар) И Результат.Получить(Товар) = Неопределено Тогда
+            Результат.Вставить(Товар, Новый Массив);
+            Товары.Добавить(Товар);
+        КонецЕсли;
+    КонецЦикла;
+    Если Товары.Количество() = 0 Тогда
+        Возврат Результат;
+    КонецЕсли;
+    Если Сохраненные.Количество() > 0 Тогда
+        Запрос = Новый Запрос("ВЫБРАТЬ РАЗЛИЧНЫЕ Состав.Номенклатура, Состав.Сегмент
+            |ИЗ РегистрСведений.НоменклатураСегмента КАК Состав
+            |ГДЕ Состав.Сегмент В (&Сегменты) И Состав.Номенклатура В (&Товары)");
+        Запрос.УстановитьПараметр("Сегменты", Сохраненные);
+        Запрос.УстановитьПараметр("Товары", Товары);
+        Выборка = Запрос.Выполнить().Выбрать();
+        Пока Выборка.Следующий() Цикл
+            Результат[Выборка.Номенклатура].Добавить(Имена[Выборка.Сегмент]);
+        КонецЦикла;
+    КонецЕсли;
+    Если Динамические.Количество() * Товары.Количество() > 100 Тогда
+        ВызватьИсключение "messages:history_segments";
+    КонецЕсли;
+    Для Каждого Сегмент Из Динамические Цикл
+        Для Каждого Товар Из Товары Цикл
+            Попытка
+                Входит = СегментыСервер.ВходитВСегмент(Товар, Сегмент.Ключ);
+            Исключение
+                ВызватьИсключение "messages:history_segments";
+            КонецПопытки;
+            Если Входит Тогда
+                Результат[Товар].Добавить(Сегмент.Значение);
+            КонецЕсли;
+        КонецЦикла;
+    КонецЦикла;
+    Возврат Результат;
+КонецФункции
+
+#КонецОбласти
+
+Функция HTTPГородПоказа(Токен, ТипСодержимого, Тело) Экспорт
+    ИДСессии = ИдентификаторТокенаПросмотров(Токен);
+    Если ИДСессии = Неопределено Тогда
+        Возврат HTTPОтвет(401, "{""error"":""invalid_session""}");
+    КонецЕсли;
+    Если ТипЗнч(ТипСодержимого) <> Тип("Строка")
+        Или НРег(СокрЛП(СтрРазделить(ТипСодержимого, ";")[0])) <> "application/json" Тогда
+        Возврат HTTPОтвет(415, "{""error"":""json_required""}");
+    КонецЕсли;
+    Попытка
+        Разбор = МВ_ПротоколAPI.РазобратьJSON(Тело, 512);
+        Если Не Разбор.Допустим Или Разбор.Данные.Количество() <> 1 Тогда
+            Возврат HTTPОтвет(400, "{""error"":""invalid_city""}");
+        КонецЕсли;
+        Город = Разбор.Данные.Получить("selectedCityId");
+        Если Город = Неопределено Тогда
+            ВладелецПоля = Ложь;
+            Для Каждого Поле Из Разбор.Данные Цикл
+                ВладелецПоля = Поле.Ключ = "selectedCityId";
+            КонецЦикла;
+            Если Не ВладелецПоля Тогда
+                Возврат HTTPОтвет(400, "{""error"":""invalid_city""}");
+            КонецЕсли;
+        ИначеЕсли ТипЗнч(Город) <> Тип("Строка") Или ПустаяСтрока(Город)
+            Или Город <> СокрЛП(Город) Или СтрДлина(Город) > Метаданные.Справочники.ЗоныДоставки.Реквизиты.ВнешнийИдентификаторГорода.Тип.КвалификаторыСтроки.Длина Тогда
+            Возврат HTTPОтвет(400, "{""error"":""invalid_city""}");
+        КонецЕсли;
+    Исключение
+        Возврат HTTPОтвет(400, "{""error"":""invalid_city""}");
+    КонецПопытки;
+    НачатьТранзакцию();
+    Попытка
+        Сессия = АктивнаяСессияПросмотровПодБлокировкой(ИДСессии);
+        Если Сессия = Неопределено Тогда
+            ЗафиксироватьТранзакцию();
+            Возврат HTTPОтвет(401, "{""error"":""invalid_session""}");
+        КонецЕсли;
+        Зона = ЗонаГородаПоказа(Сессия.Клиент, Город);
+        ЗафиксироватьТранзакцию();
+    Исключение
+        ОтменитьТранзакцию();
+        ЗаписьЖурналаРегистрации("СообщенияИнтерфейса.ГородПоказа", УровеньЖурналаРегистрации.Ошибка,,, "Ошибка чтения зоны");
+        Возврат HTTPОтвет(500, "{""error"":""storage_error""}");
+    КонецПопытки;
+    Возврат HTTPОтвет(200, ВJSON(Новый Структура("zoneId",
+        ?(ЗначениеЗаполнено(Зона), Строка(Зона.УникальныйИдентификатор()), Неопределено))));
+КонецФункции
+
+Функция ЗонаГородаПоказа(Клиент, Город)
+    Если Город = Неопределено Тогда
+        Если ЗначениеЗаполнено(Клиент) Тогда
+            Зона = Клиент.ЗонаДоставки;
+            Если ЗначениеЗаполнено(Зона) И Не Зона.ПометкаУдаления Тогда
+                Возврат Зона;
+            КонецЕсли;
+        КонецЕсли;
+        Возврат Неопределено;
+    КонецЕсли;
+    Запрос = Новый Запрос("ВЫБРАТЬ ПЕРВЫЕ 2 Ссылка
+        |ИЗ Справочник.ЗоныДоставки
+        |ГДЕ ВнешнийИдентификаторГорода = &Город И НЕ ПометкаУдаления");
+    Запрос.УстановитьПараметр("Город", Город);
+    Строки = Запрос.Выполнить().Выгрузить();
+    Возврат ?(Строки.Количество() = 1, Строки[0].Ссылка, Неопределено);
+КонецФункции
+
+Функция HTTPРекомендацииВиджета(Ссылка, Токен, Тело) Экспорт
+    ИДСессии = ИдентификаторТокенаПросмотров(Токен);
+    Если ИДСессии = Неопределено Тогда
+        Возврат HTTPОтвет(401, "{""error"":""invalid_session""}");
+    КонецЕсли;
+    Если Ссылка = Неопределено Тогда
+        Возврат HTTPОтвет(404, "{""error"":""unknown_widget""}");
+    КонецЕсли;
+    Разбор = МВ_ПротоколAPI.РазобратьJSON(Тело, 1024);
+    Если Не Разбор.Допустим Или Разбор.Данные.Количество() <> 2 Тогда
+        Возврат HTTPОтвет(400, "{""error"":""invalid_recommendations_request""}");
+    КонецЕсли;
+    КодТовара = Разбор.Данные.Получить("productId");
+    КодКатегории = Разбор.Данные.Получить("categoryId");
+    Для Каждого Код Из СтрРазделить("productId,categoryId", ",") Цикл
+        Значение = Разбор.Данные.Получить(Код);
+        Если ТипЗнч(Значение) <> Тип("Строка") Или СтрДлина(Значение) > 32 Или Значение <> СокрЛП(Значение) Тогда
+            Возврат HTTPОтвет(400, "{""error"":""invalid_recommendations_request""}");
+        КонецЕсли;
+    КонецЦикла;
+    Товар = Неопределено;
+    Категория = Неопределено;
+    Попытка
+        Если Не ПустаяСтрока(КодТовара) Тогда
+            Товар = ОбъектПросмотра("Номенклатура", КодТовара);
+            Категория = Товар.ТоварнаяКатегория;
+        ИначеЕсли Не ПустаяСтрока(КодКатегории) Тогда
+            Категория = ОбъектПросмотра("ТоварныеКатегории", КодКатегории);
+        КонецЕсли;
+    Исключение
+        Если СтрНайти(ОписаниеОшибки(), "messages:invalid") > 0 Тогда
+            Возврат HTTPОтвет(400, "{""error"":""unknown_product_context""}");
+        КонецЕсли;
+        ВызватьИсключение;
+    КонецПопытки;
+    НачатьТранзакцию();
+    Попытка
+        Сессия = АктивнаяСессияПросмотровПодБлокировкой(ИДСессии);
+        Если Сессия = Неопределено Тогда
+            ЗафиксироватьТранзакцию();
+            Возврат HTTPОтвет(401, "{""error"":""invalid_session""}");
+        КонецЕсли;
+        Виджет = Ссылка.ПолучитьОбъект();
+        Если Виджет = Неопределено Или Не Виджет.Опубликован Или Виджет.ПометкаУдаления
+            Или Не Справочники.Виджеты.ДинамическийСостав(Виджет) Тогда
+            ЗафиксироватьТранзакцию();
+            Возврат HTTPОтвет(404, "{""error"":""unknown_widget""}");
+        КонецЕсли;
+        Состав = ПродуктовыеРекомендацииПКМП.ДляВиджета(Виджет, Товар, Категория, Сессия.Клиент, ИДСессии);
+        Данные = Новый Структура("html,css", "", "");
+        Если Состав.Количество() > 0 Тогда
+            Комплект = Справочники.Виджеты.Сформировать(Виджет, Состав);
+            Данные.html = Комплект.HTML;
+            Данные.css = Комплект.CSS;
+        КонецЕсли;
+        ЗафиксироватьТранзакцию();
+    Исключение
+        ОтменитьТранзакцию();
+        ЗаписьЖурналаРегистрации("ТоварныеВиджеты.Рекомендации", УровеньЖурналаРегистрации.Ошибка,,, "Ошибка формирования рекомендаций");
+        Возврат HTTPОтвет(500, "{""error"":""storage_error""}");
+    КонецПопытки;
+    Возврат HTTPОтвет(200, ВJSON(Данные));
+КонецФункции
+
+Функция HTTPФактыТаргетинга(Токен, ТипСодержимого, Тело) Экспорт
+    ИДСессии = ИдентификаторТокенаПросмотров(Токен);
+    Если ИДСессии = Неопределено Тогда
+        Возврат HTTPОтвет(401, "{""error"":""invalid_session""}");
+    КонецЕсли;
+    Если ТипЗнч(ТипСодержимого) <> Тип("Строка")
+        Или НРег(СокрЛП(СтрРазделить(ТипСодержимого, ";")[0])) <> "application/json" Тогда
+        Возврат HTTPОтвет(415, "{""error"":""json_required""}");
+    КонецЕсли;
+    Попытка
+        Разбор = МВ_ПротоколAPI.РазобратьJSON(Тело, 4096);
+        Если Не Разбор.Допустим Тогда
+            ВызватьИсключение "Некорректный запрос фактов.";
+        КонецЕсли;
+        Данные = Разбор.Данные;
+        Если Данные.Количество() <> 4 Тогда
+            ВызватьИсключение "Некорректный состав запроса фактов.";
+        КонецЕсли;
+        Поля = СписокПараметровФактов(Данные.Получить("fields"), 5);
+        Для Каждого Поле Из Поля Цикл
+            Если Поле <> "cart" И Поле <> "customerSegment" И Поле <> "productSegment" И Поле <> "visits" И Поле <> "appEntries" Тогда
+                ВызватьИсключение "Недопустимый факт.";
+            КонецЕсли;
+        КонецЦикла;
+        СегментыКлиента = СписокПараметровФактов(Данные.Получить("customerSegments"), 30);
+        СегментыТоваров = СписокПараметровФактов(Данные.Получить("productSegments"), 30);
+        КодТовара = Данные.Получить("productId");
+        Если ТипЗнч(КодТовара) <> Тип("Строка") Или СтрДлина(КодТовара) > 11 Или КодТовара <> СокрЛП(КодТовара) Тогда
+            ВызватьИсключение "Недопустимый код товара.";
+        КонецЕсли;
+    Исключение
+        Возврат HTTPОтвет(400, "{""error"":""invalid_facts_request""}");
+    КонецПопытки;
+    НачатьТранзакцию();
+    Попытка
+        Сессия = АктивнаяСессияПросмотровПодБлокировкой(ИДСессии);
+        Если Сессия = Неопределено Тогда
+            ЗафиксироватьТранзакцию();
+            Возврат HTTPОтвет(401, "{""error"":""invalid_session""}");
+        КонецЕсли;
+        Владелец = ?(ЗначениеЗаполнено(Сессия.Клиент), Сессия.Клиент, Строка(Сессия.ИДУстройства));
+        Факты = ФактыПрофиляДляТаргетинга(Сессия.Клиент, КодТовара, Поля, СегментыКлиента, СегментыТоваров, Владелец);
+        Если Поля.Найти("visits") <> Неопределено Тогда
+            Факты.Вставить("visits", ЧислоВизитовДляТаргетинга(Сессия, Владелец));
+        КонецЕсли;
+        Если Поля.Найти("appEntries") <> Неопределено И МобильнаяСессия(Сессия) Тогда
+            Факты.Вставить("appEntries", ?(ЗначениеЗаполнено(Сессия.Клиент),
+                ЧислоВизитовДляТаргетинга(Сессия, Владелец, Истина), 0));
+        КонецЕсли;
+        ЗафиксироватьТранзакцию();
+    Исключение
+        ОтменитьТранзакцию();
+        ЗаписьЖурналаРегистрации("СообщенияИнтерфейса.ФактыТаргетинга", УровеньЖурналаРегистрации.Ошибка,,,
+            "Ошибка чтения фактов таргетинга");
+        Возврат HTTPОтвет(500, "{""error"":""storage_error""}");
+    КонецПопытки;
+    Возврат HTTPОтвет(200, ВJSON(Факты));
+КонецФункции
+
+Функция СписокПараметровФактов(МассивЗначений, Лимит)
+    Если ТипЗнч(МассивЗначений) <> Тип("Массив") Или МассивЗначений.Количество() > Лимит Тогда
+        ВызватьИсключение "Недопустимый список фактов.";
+    КонецЕсли;
+    Результат = Новый Массив;
+    Для Каждого ЗначениеПоля Из МассивЗначений Цикл
+        Если ТипЗнч(ЗначениеПоля) <> Тип("Строка") Или ПустаяСтрока(ЗначениеПоля)
+            Или СтрДлина(ЗначениеПоля) > 32 Или ЗначениеПоля <> СокрЛП(ЗначениеПоля) Тогда
+            ВызватьИсключение "Недопустимое значение факта.";
+        КонецЕсли;
+        Если Результат.Найти(ЗначениеПоля) = Неопределено Тогда
+            Результат.Добавить(ЗначениеПоля);
+        КонецЕсли;
+    КонецЦикла;
+    Возврат Результат;
+КонецФункции
+
+Функция МобильнаяСессия(Сессия)
+    Возврат Сессия.Канал.ВидКанала.ТипКанала = Перечисления.ТипыКаналов.Mobile;
+КонецФункции
+
+Функция ЧислоВизитовДляТаргетинга(Сессия, Владелец, ВходыВПриложение = Ложь)
+    ВидыСобытий = Новый Массив;
+    Если ВходыВПриложение Тогда
+        ВидыСобытий.Добавить("Website.CheckMobilePhoneAuthorizationCode");
+    Иначе
+        ВидыСобытий.Добавить("pageView");
+        ВидыСобытий.Добавить("productView");
+        ВидыСобытий.Добавить("categoryView");
+    КонецЕсли;
+    Запрос = Новый Запрос("ВЫБРАТЬ КОЛИЧЕСТВО(РАЗЛИЧНЫЕ Действия.ИДСессии) КАК Визитов
+        |ИЗ РегистрСведений.ДействияКлиентов КАК Действия
+        |ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.ПараметрыСессийКлиентов КАК Источник
+        |ПО Источник.ИДСессии = Действия.ИДСессии И Источник.Канал = Действия.Канал
+        |ГДЕ Действия.Клиент = &Владелец И Действия.Канал = &Канал
+        |И Источник.Клиент = &Профиль
+        |И (НЕ &ЭтоГость ИЛИ Источник.ИДУстройства = &Устройство)
+        |И Действия.ОписаниеДействия В (&ВидыСобытий)");
+    Запрос.УстановитьПараметр("ВидыСобытий", ВидыСобытий);
+    Запрос.УстановитьПараметр("Владелец", Владелец);
+    Запрос.УстановитьПараметр("Канал", Сессия.Канал);
+    Запрос.УстановитьПараметр("Профиль", Сессия.Клиент);
+    Запрос.УстановитьПараметр("ЭтоГость", Не ЗначениеЗаполнено(Сессия.Клиент));
+    Запрос.УстановитьПараметр("Устройство", Сессия.ИДУстройства);
+    Выборка = Запрос.Выполнить().Выбрать();
+    Выборка.Следующий();
+    Возврат Выборка.Визитов;
+КонецФункции
+
+// Сравнение повтора проводится только по исходным полям запроса.
+Функция ИсходныеДанныеПросмотра(Текст, ТипПросмотра)
+    Если ТипПросмотра <> "productView" Тогда Возврат Текст; КонецЕсли;
+    Поля = ИзJSON(Текст);
+    Поля.Удалить("viewPrice");
+    Поля.Удалить("viewAvailable");
+    Возврат ВJSON(Поля);
+КонецФункции
+
+Процедура ЗафиксироватьЦенуПросмотра(Поля, Товар, Клиент)
+    Зона = ЗонаГородаПоказа(Клиент, Неопределено);
+    Если Зона = Неопределено Тогда Зона = Справочники.ЗоныДоставки.ПустаяСсылка(); КонецЕсли;
+    Запрос = Новый Запрос("ВЫБРАТЬ ЕСТЬNULL(Ц.Цена, ВЫБОР КОГДА Т.ЦенаРеальная > 0 ТОГДА Т.ЦенаРеальная ИНАЧЕ Т.Цена КОНЕЦ) КАК Цена,
+        | ЕСТЬNULL(Ц.ДоступенНаСайте, Т.ДоступенНаСайте) КАК Наличие
+        |ИЗ Справочник.Номенклатура КАК Т
+        |ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ЦеныНоменклатуры КАК Ц
+        |ПО Ц.Номенклатура = Т.Ссылка И Ц.ЗонаДоставки = &Зона И Ц.ДанныеСайтаЗагружены
+        |ГДЕ Т.Ссылка = &Товар");
+    Запрос.УстановитьПараметр("Зона", Зона);
+    Запрос.УстановитьПараметр("Товар", Товар);
+    Значения = Запрос.Выполнить().Выбрать();
+    Если Значения.Следующий() Тогда
+        Если Значения.Цена > 0 Тогда Поля.Вставить("viewPrice", Значения.Цена); КонецЕсли;
+        Поля.Вставить("viewAvailable", Значения.Наличие);
+    КонецЕсли;
+КонецПроцедуры

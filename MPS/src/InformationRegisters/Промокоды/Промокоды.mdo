@@ -127,6 +127,22 @@
     <dataHistory>Use</dataHistory>
     <fillValue xsi:type="core:StringValue"/>
   </attributes>
+  <attributes uuid="d39859c2-e302-4d05-8021-acafce114ab7">
+    <name>ЗаказИспользования</name>
+    <synonym>
+      <key>ru</key>
+      <value>Заказ использования</value>
+    </synonym>
+    <type>
+      <types>DocumentRef.ЗаказКлиента</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <indexing>Index</indexing>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </attributes>
   <dimensions uuid="a955e070-b4b3-4260-9aeb-31838e85edf0">
     <name>Промокод</name>
     <synonym>

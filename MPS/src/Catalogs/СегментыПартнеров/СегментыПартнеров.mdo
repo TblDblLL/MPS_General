@@ -130,6 +130,7 @@
       <lang>ru</lang>
     </pages>
   </help>
+  <dataLockFields>Catalog.СегментыПартнеров.Attribute.СистемноеИмя</dataLockFields>
   <fullTextSearch>Use</fullTextSearch>
   <objectPresentation>
     <key>ru</key>
@@ -151,8 +152,30 @@
   <editType>InDialog</editType>
   <choiceMode>BothWays</choiceMode>
   <defaultObjectForm>Catalog.СегментыПартнеров.Form.ФормаЭлемента</defaultObjectForm>
+  <defaultFolderForm>Catalog.СегментыПартнеров.Form.ФормаГруппы</defaultFolderForm>
   <defaultListForm>Catalog.СегментыПартнеров.Form.ФормаСписка</defaultListForm>
   <defaultChoiceForm>Catalog.СегментыПартнеров.Form.ФормаВыбора</defaultChoiceForm>
+  <attributes uuid="907092a2-b168-491d-af0e-6607f4da5d78">
+    <name>СистемноеИмя</name>
+    <synonym>
+      <key>ru</key>
+      <value>Системное имя</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>100</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillChecking>ShowError</fillChecking>
+    <fillValue xsi:type="core:StringValue"/>
+    <indexing>Index</indexing>
+    <fullTextSearch>Use</fullTextSearch>
+    <use>ForFolderAndItem</use>
+    <dataHistory>Use</dataHistory>
+  </attributes>
   <attributes uuid="23a7d63e-7848-4067-9e0a-0ac30a11bb84">
     <name>ДатаОчистки</name>
     <synonym>
@@ -409,6 +432,15 @@
     <synonym>
       <key>ru</key>
       <value>Разблокирование реквизитов</value>
+    </synonym>
+    <usePurposes>PersonalComputer</usePurposes>
+    <usePurposes>MobileDevice</usePurposes>
+  </forms>
+  <forms uuid="1135f18e-7756-4940-a8df-386483b2b4a7">
+    <name>ФормаГруппы</name>
+    <synonym>
+      <key>ru</key>
+      <value>Форма группы</value>
     </synonym>
     <usePurposes>PersonalComputer</usePurposes>
     <usePurposes>MobileDevice</usePurposes>

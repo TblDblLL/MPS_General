@@ -774,7 +774,6 @@
           <dataPath xsi:type="form:DataPath">
             <segments>Объект.Code</segments>
           </dataPath>
-          <skipOnInput>true</skipOnInput>
           <extendedTooltip>
             <name>КодРасширеннаяПодсказка</name>
             <id>37</id>
@@ -791,7 +790,6 @@
             <autoFill>true</autoFill>
           </contextMenu>
           <type>InputField</type>
-          <readOnly>true</readOnly>
           <editMode>Enter</editMode>
           <showInHeader>true</showInHeader>
           <headerHorizontalAlign>Left</headerHorizontalAlign>

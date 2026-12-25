@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Enum xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="f642ebbc-399a-4987-9a0b-15dbc8244725">
+  <producedTypes>
+    <refType typeId="6ca415c8-526e-4952-accd-96ad5f53e44d" valueTypeId="e4f09e55-3d56-4ce6-821f-b954464c6c56"/>
+    <listType typeId="65b34e30-d776-4c77-88db-695baa92af0e" valueTypeId="8febc4a6-5155-4d26-b72c-0a15e1b680d0"/>
+    <managerType typeId="832f14cd-009c-4aad-bd40-0b48ce5af8e7" valueTypeId="7e4cf887-cfbe-46be-9acd-69593b5b4325"/>
+  </producedTypes>
+  <name>ЕдиницыОграниченийАрбитража</name>
+  <synonym>
+    <key>ru</key>
+    <value>Единицы ограничений арбитража</value>
+  </synonym>
+  <standardAttributes>
+    <dataHistory>Use</dataHistory>
+    <name>Order</name>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+  </standardAttributes>
+  <standardAttributes>
+    <dataHistory>Use</dataHistory>
+    <name>Ref</name>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+  </standardAttributes>
+  <quickChoice>true</quickChoice>
+  <choiceMode>BothWays</choiceMode>
+  <enumValues uuid="5ef67c6c-7b5c-4c90-b8b3-254c1e2560bc">
+    <name>Рубли</name>
+    <synonym>
+      <key>ru</key>
+      <value>Рубли</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="7b182cee-3e7e-421d-b591-acaa2769679c">
+    <name>Проценты</name>
+    <synonym>
+      <key>ru</key>
+      <value>Проценты</value>
+    </synonym>
+  </enumValues>
+</mdclass:Enum>

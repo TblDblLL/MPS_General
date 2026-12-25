@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Enum xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="c2a528ce-b96c-4b16-9554-00767c83890f">
+  <producedTypes>
+    <refType typeId="f940b77e-5750-4c20-98e4-e85dd5d7ea95" valueTypeId="cc934830-4f6a-45ef-8241-a5648ca3d6a5"/>
+    <listType typeId="e6f5a0b3-555d-4695-8a40-e9be8227ac66" valueTypeId="d82ed09b-4eb7-4f6f-bea9-2de0d211f701"/>
+    <managerType typeId="9875ea83-3b2f-4efa-a4e5-051f6b4d43c7" valueTypeId="1495c29b-ff7b-4a66-85fd-4f3b46c1bb8d"/>
+  </producedTypes>
+  <name>ПравилаГруппАрбитража</name>
+  <synonym>
+    <key>ru</key>
+    <value>Правила групп арбитража</value>
+  </synonym>
+  <standardAttributes>
+    <dataHistory>Use</dataHistory>
+    <name>Order</name>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+  </standardAttributes>
+  <standardAttributes>
+    <dataHistory>Use</dataHistory>
+    <name>Ref</name>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+  </standardAttributes>
+  <quickChoice>true</quickChoice>
+  <choiceMode>BothWays</choiceMode>
+  <enumValues uuid="ca676e6e-c773-4807-a32c-3adf281c3847">
+    <name>Последовательно</name>
+    <synonym>
+      <key>ru</key>
+      <value>Последовательное применение</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="9fb3cf28-9c32-4dee-8101-3bccc8f6dd8c">
+    <name>Суммирование</name>
+    <synonym>
+      <key>ru</key>
+      <value>Суммирование</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="651d753d-11c6-4e8a-8fa8-2487f5a7855e">
+    <name>НесовместимоПоТовару</name>
+    <synonym>
+      <key>ru</key>
+      <value>Несовместимость на уровне продукта</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="ed043600-1142-4990-8cb8-1857d6105d77">
+    <name>НесовместимоПоЗаказу</name>
+    <synonym>
+      <key>ru</key>
+      <value>Несовместимость на уровне заказа</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="971887fd-5af4-41a2-acc8-c677d584ecd8">
+    <name>МаксимальнаяВыгода</name>
+    <synonym>
+      <key>ru</key>
+      <value>Максимальная выгода</value>
+    </synonym>
+  </enumValues>
+</mdclass:Enum>

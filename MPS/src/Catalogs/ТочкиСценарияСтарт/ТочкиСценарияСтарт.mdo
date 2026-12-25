@@ -231,7 +231,7 @@
       <type>
         <types>String</types>
         <stringQualifiers>
-          <length>50</length>
+          <length>64</length>
         </stringQualifiers>
       </type>
       <minValue xsi:type="core:UndefinedValue"/>
@@ -257,7 +257,7 @@
           <scale>2</scale>
         </numberQualifiers>
         <stringQualifiers>
-          <length>10</length>
+          <length>50</length>
         </stringQualifiers>
         <dateQualifiers>
           <dateFractions>Date</dateFractions>

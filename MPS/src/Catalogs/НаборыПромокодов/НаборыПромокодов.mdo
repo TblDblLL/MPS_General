@@ -15,8 +15,10 @@
   <useStandardCommands>true</useStandardCommands>
   <inputByString>Catalog.НаборыПромокодов.StandardAttribute.Code</inputByString>
   <inputByString>Catalog.НаборыПромокодов.StandardAttribute.Description</inputByString>
+  <inputByString>Catalog.НаборыПромокодов.Attribute.СистемноеИмя</inputByString>
   <fullTextSearchOnInputByString>DontUse</fullTextSearchOnInputByString>
   <createOnInput>Use</createOnInput>
+  <dataLockFields>Catalog.НаборыПромокодов.Attribute.СистемноеИмя</dataLockFields>
   <dataLockControlMode>Managed</dataLockControlMode>
   <fullTextSearch>Use</fullTextSearch>
   <levelCount>2</levelCount>
@@ -216,6 +218,26 @@
     <fillValue xsi:type="core:NumberValue">
       <value>1</value>
     </fillValue>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <attributes uuid="27391a94-aa28-4958-9c40-83252c674fa0">
+    <name>СистемноеИмя</name>
+    <synonym>
+      <key>ru</key>
+      <value>Системное имя</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>150</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillChecking>ShowError</fillChecking>
+    <fillValue xsi:type="core:StringValue"/>
+    <indexing>Index</indexing>
     <fullTextSearch>Use</fullTextSearch>
     <dataHistory>Use</dataHistory>
   </attributes>

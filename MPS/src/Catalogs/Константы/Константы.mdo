@@ -16,6 +16,7 @@
   <inputByString>Catalog.Константы.StandardAttribute.Code</inputByString>
   <fullTextSearchOnInputByString>DontUse</fullTextSearchOnInputByString>
   <createOnInput>Use</createOnInput>
+  <dataLockFields>Catalog.Константы.Attribute.СистемноеИмя</dataLockFields>
   <dataLockFields>Catalog.Константы.StandardAttribute.Code</dataLockFields>
   <dataLockControlMode>Managed</dataLockControlMode>
   <fullTextSearch>Use</fullTextSearch>
@@ -33,6 +34,27 @@
   <defaultFolderForm>Catalog.Константы.Form.ФормаЭлемента</defaultFolderForm>
   <defaultListForm>Catalog.Константы.Form.ФормаСписка</defaultListForm>
   <choiceHistoryOnInput>DontUse</choiceHistoryOnInput>
+  <attributes uuid="060be356-8eec-4c50-bf6c-e5ae36119dad">
+    <name>СистемноеИмя</name>
+    <synonym>
+      <key>ru</key>
+      <value>Системное имя</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>50</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillChecking>ShowError</fillChecking>
+    <fillValue xsi:type="core:StringValue"/>
+    <indexing>Index</indexing>
+    <fullTextSearch>Use</fullTextSearch>
+    <use>ForFolderAndItem</use>
+    <dataHistory>Use</dataHistory>
+  </attributes>
   <attributes uuid="75c1c54b-a86b-405e-b825-e2d5adbe8b70">
     <name>Значение</name>
     <synonym>

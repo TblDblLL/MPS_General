@@ -999,76 +999,649 @@
     </extInfo>
   </items>
   <items xsi:type="form:FormGroup">
-    <name>ГруппаТаргетинг</name>
-    <id>1489</id>
-    <items xsi:type="form:Decoration">
-      <name>ПодсказкаГруппТаргетинга</name>
-      <id>1491</id>
-      <title>
-        <key>ru</key>
-        <value>Выберите группу и добавьте вложенное условие или группу. Корневые строки соединяются через И.</value>
-      </title>
-      <visible>true</visible>
-      <enabled>true</enabled>
-      <userVisible>
-        <common>true</common>
-      </userVisible>
-      <extendedTooltip>
-        <name>ПодсказкаГруппТаргетингаРасширеннаяПодсказка</name>
-        <id>1493</id>
-        <type>Label</type>
-        <autoMaxWidth>true</autoMaxWidth>
-        <autoMaxHeight>true</autoMaxHeight>
-        <extInfo xsi:type="form:LabelDecorationExtInfo">
-          <horizontalAlign>Left</horizontalAlign>
-        </extInfo>
-      </extendedTooltip>
-      <contextMenu>
-        <name>ПодсказкаГруппТаргетингаКонтекстноеМеню</name>
-        <id>1492</id>
-        <autoFill>true</autoFill>
-      </contextMenu>
-      <type>Label</type>
-      <autoMaxWidth>true</autoMaxWidth>
-      <autoMaxHeight>true</autoMaxHeight>
-      <extInfo xsi:type="form:LabelDecorationExtInfo">
-        <horizontalAlign>Left</horizontalAlign>
-      </extInfo>
-    </items>
-    <items xsi:type="form:Table">
-      <name>ТаблицаТаргетинга</name>
-      <id>1540</id>
-      <visible>true</visible>
-      <enabled>true</enabled>
-      <userVisible>
-        <common>true</common>
-      </userVisible>
-      <dataPath xsi:type="form:DataPath">
-        <segments>СтрокиТаргетинга</segments>
-      </dataPath>
-      <titleLocation>None</titleLocation>
-      <items xsi:type="form:FormField">
-        <name>ТаргетингЛогика</name>
-        <id>1553</id>
+    <name>ОбщиеНастройкиПубликации</name>
+    <id>1593</id>
+    <items xsi:type="form:FormGroup">
+      <name>ГруппаТаргетинг</name>
+      <id>1489</id>
+      <items xsi:type="form:Decoration">
+        <name>ПодсказкаГруппТаргетинга</name>
+        <id>1491</id>
         <title>
           <key>ru</key>
-          <value>Группа</value>
+          <value>Выберите группу и добавьте вложенное условие или группу. Корневые строки соединяются через И.</value>
         </title>
         <visible>true</visible>
         <enabled>true</enabled>
         <userVisible>
           <common>true</common>
         </userVisible>
+        <extendedTooltip>
+          <name>ПодсказкаГруппТаргетингаРасширеннаяПодсказка</name>
+          <id>1493</id>
+          <type>Label</type>
+          <autoMaxWidth>true</autoMaxWidth>
+          <autoMaxHeight>true</autoMaxHeight>
+          <extInfo xsi:type="form:LabelDecorationExtInfo">
+            <horizontalAlign>Left</horizontalAlign>
+          </extInfo>
+        </extendedTooltip>
+        <contextMenu>
+          <name>ПодсказкаГруппТаргетингаКонтекстноеМеню</name>
+          <id>1492</id>
+          <autoFill>true</autoFill>
+        </contextMenu>
+        <type>Label</type>
+        <autoMaxWidth>true</autoMaxWidth>
+        <autoMaxHeight>true</autoMaxHeight>
+        <extInfo xsi:type="form:LabelDecorationExtInfo">
+          <horizontalAlign>Left</horizontalAlign>
+        </extInfo>
+      </items>
+      <items xsi:type="form:Table">
+        <name>ТаблицаТаргетинга</name>
+        <id>1540</id>
+        <visible>true</visible>
+        <enabled>true</enabled>
+        <userVisible>
+          <common>true</common>
+        </userVisible>
         <dataPath xsi:type="form:DataPath">
-          <segments>СтрокиТаргетинга.Логика</segments>
+          <segments>СтрокиТаргетинга</segments>
         </dataPath>
+        <titleLocation>None</titleLocation>
+        <items xsi:type="form:FormField">
+          <name>ТаргетингЛогика</name>
+          <id>1553</id>
+          <title>
+            <key>ru</key>
+            <value>Группа</value>
+          </title>
+          <visible>true</visible>
+          <enabled>true</enabled>
+          <userVisible>
+            <common>true</common>
+          </userVisible>
+          <dataPath xsi:type="form:DataPath">
+            <segments>СтрокиТаргетинга.Логика</segments>
+          </dataPath>
+          <handlers>
+            <event>OnChange</event>
+            <name>НастройкаТаргетингаИзменена</name>
+          </handlers>
+          <extendedTooltip>
+            <name>ТаргетингЛогикаРасширеннаяПодсказка</name>
+            <id>1555</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <contextMenu>
+            <name>ТаргетингЛогикаКонтекстноеМеню</name>
+            <id>1554</id>
+            <autoFill>true</autoFill>
+          </contextMenu>
+          <type>InputField</type>
+          <editMode>Enter</editMode>
+          <showInHeader>true</showInHeader>
+          <headerHorizontalAlign>Left</headerHorizontalAlign>
+          <showInFooter>true</showInFooter>
+          <extInfo xsi:type="form:InputFieldExtInfo">
+            <width>8</width>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <wrap>true</wrap>
+            <listChoiceMode>true</listChoiceMode>
+            <chooseType>true</chooseType>
+            <typeDomainEnabled>true</typeDomainEnabled>
+            <textEdit>true</textEdit>
+            <choiceList>
+              <presentation>
+                <key>ru</key>
+                <value>И</value>
+              </presentation>
+              <value xsi:type="core:StringValue">
+                <value>И</value>
+              </value>
+            </choiceList>
+            <choiceList>
+              <presentation>
+                <key>ru</key>
+                <value>ИЛИ</value>
+              </presentation>
+              <value xsi:type="core:StringValue">
+                <value>ИЛИ</value>
+              </value>
+            </choiceList>
+            <choiceList>
+              <presentation>
+                <key>ru</key>
+                <value>НЕ</value>
+              </presentation>
+              <value xsi:type="core:StringValue">
+                <value>НЕ</value>
+              </value>
+            </choiceList>
+          </extInfo>
+        </items>
+        <items xsi:type="form:FormField">
+          <name>Таргетинг_Условие</name>
+          <id>1556</id>
+          <title>
+            <key>ru</key>
+            <value>Условие</value>
+          </title>
+          <visible>true</visible>
+          <enabled>true</enabled>
+          <userVisible>
+            <common>true</common>
+          </userVisible>
+          <dataPath xsi:type="form:DataPath">
+            <segments>СтрокиТаргетинга.Условие</segments>
+          </dataPath>
+          <handlers>
+            <event>OnChange</event>
+            <name>ВидУсловияТаргетингаИзменен</name>
+          </handlers>
+          <extendedTooltip>
+            <name>Таргетинг_УсловиеРасширеннаяПодсказка</name>
+            <id>1558</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <contextMenu>
+            <name>Таргетинг_УсловиеКонтекстноеМеню</name>
+            <id>1557</id>
+            <autoFill>true</autoFill>
+          </contextMenu>
+          <type>InputField</type>
+          <editMode>Enter</editMode>
+          <showInHeader>true</showInHeader>
+          <headerHorizontalAlign>Left</headerHorizontalAlign>
+          <showInFooter>true</showInFooter>
+          <extInfo xsi:type="form:InputFieldExtInfo">
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <wrap>true</wrap>
+            <listChoiceMode>true</listChoiceMode>
+            <chooseType>true</chooseType>
+            <typeDomainEnabled>true</typeDomainEnabled>
+            <textEdit>true</textEdit>
+            <choiceList>
+              <presentation>
+                <key>ru</key>
+                <value>URL текущей страницы</value>
+              </presentation>
+              <value xsi:type="core:StringValue">
+                <value>url</value>
+              </value>
+            </choiceList>
+            <choiceList>
+              <presentation>
+                <key>ru</key>
+                <value>Страница продукта</value>
+              </presentation>
+              <value xsi:type="core:StringValue">
+                <value>productPage</value>
+              </value>
+            </choiceList>
+            <choiceList>
+              <presentation>
+                <key>ru</key>
+                <value>Страница категории</value>
+              </presentation>
+              <value xsi:type="core:StringValue">
+                <value>categoryPage</value>
+              </value>
+            </choiceList>
+            <choiceList>
+              <presentation>
+                <key>ru</key>
+                <value>ID продукта</value>
+              </presentation>
+              <value xsi:type="core:StringValue">
+                <value>productId</value>
+              </value>
+            </choiceList>
+            <choiceList>
+              <presentation>
+                <key>ru</key>
+                <value>ID категории</value>
+              </presentation>
+              <value xsi:type="core:StringValue">
+                <value>categoryId</value>
+              </value>
+            </choiceList>
+            <choiceList>
+              <presentation>
+                <key>ru</key>
+                <value>Категория</value>
+              </presentation>
+              <value xsi:type="core:StringValue">
+                <value>category</value>
+              </value>
+            </choiceList>
+            <choiceList>
+              <presentation>
+                <key>ru</key>
+                <value>Сегмент продукта</value>
+              </presentation>
+              <value xsi:type="core:StringValue">
+                <value>productSegment</value>
+              </value>
+            </choiceList>
+            <choiceList>
+              <presentation>
+                <key>ru</key>
+                <value>Сегмент клиента</value>
+              </presentation>
+              <value xsi:type="core:StringValue">
+                <value>customerSegment</value>
+              </value>
+            </choiceList>
+            <choiceList>
+              <presentation>
+                <key>ru</key>
+                <value>Город показа</value>
+              </presentation>
+              <value xsi:type="core:StringValue">
+                <value>displayCity</value>
+              </value>
+            </choiceList>
+            <choiceList>
+              <presentation>
+                <key>ru</key>
+                <value>CSS-элемент на странице</value>
+              </presentation>
+              <value xsi:type="core:StringValue">
+                <value>selector</value>
+              </value>
+            </choiceList>
+            <choiceList>
+              <presentation>
+                <key>ru</key>
+                <value>Тип устройства</value>
+              </presentation>
+              <value xsi:type="core:StringValue">
+                <value>device</value>
+              </value>
+            </choiceList>
+            <choiceList>
+              <presentation>
+                <key>ru</key>
+                <value>Число визитов</value>
+              </presentation>
+              <value xsi:type="core:StringValue">
+                <value>visits</value>
+              </value>
+            </choiceList>
+            <choiceList>
+              <presentation>
+                <key>ru</key>
+                <value>Продукты в корзине</value>
+              </presentation>
+              <value xsi:type="core:StringValue">
+                <value>cart</value>
+              </value>
+            </choiceList>
+            <choiceList>
+              <presentation>
+                <key>ru</key>
+                <value>Посещённые страницы</value>
+              </presentation>
+              <value xsi:type="core:StringValue">
+                <value>history</value>
+              </value>
+            </choiceList>
+            <choiceList>
+              <presentation>
+                <key>ru</key>
+                <value>Посещения: период</value>
+              </presentation>
+              <value xsi:type="core:StringValue">
+                <value>visitsPeriod</value>
+              </value>
+            </choiceList>
+            <choiceList>
+              <presentation>
+                <key>ru</key>
+                <value>Посещения: URL</value>
+              </presentation>
+              <value xsi:type="core:StringValue">
+                <value>visitedUrl</value>
+              </value>
+            </choiceList>
+            <choiceList>
+              <presentation>
+                <key>ru</key>
+                <value>Посещения: страница продукта</value>
+              </presentation>
+              <value xsi:type="core:StringValue">
+                <value>visitedProductPage</value>
+              </value>
+            </choiceList>
+            <choiceList>
+              <presentation>
+                <key>ru</key>
+                <value>Посещения: страница категории</value>
+              </presentation>
+              <value xsi:type="core:StringValue">
+                <value>visitedCategoryPage</value>
+              </value>
+            </choiceList>
+            <choiceList>
+              <presentation>
+                <key>ru</key>
+                <value>Посещения: ID продукта</value>
+              </presentation>
+              <value xsi:type="core:StringValue">
+                <value>visitedProductId</value>
+              </value>
+            </choiceList>
+            <choiceList>
+              <presentation>
+                <key>ru</key>
+                <value>Посещения: ID категории</value>
+              </presentation>
+              <value xsi:type="core:StringValue">
+                <value>visitedCategoryId</value>
+              </value>
+            </choiceList>
+            <choiceList>
+              <presentation>
+                <key>ru</key>
+                <value>Посещения: категория</value>
+              </presentation>
+              <value xsi:type="core:StringValue">
+                <value>visitedCategory</value>
+              </value>
+            </choiceList>
+            <choiceList>
+              <presentation>
+                <key>ru</key>
+                <value>Посещения: сегмент продукта</value>
+              </presentation>
+              <value xsi:type="core:StringValue">
+                <value>visitedProductSegment</value>
+              </value>
+            </choiceList>
+            <choiceList>
+              <presentation>
+                <key>ru</key>
+                <value>Корзина: сегмент продукта</value>
+              </presentation>
+              <value xsi:type="core:StringValue">
+                <value>cartSegment</value>
+              </value>
+            </choiceList>
+          </extInfo>
+        </items>
+        <items xsi:type="form:FormField">
+          <name>Таргетинг_Представление</name>
+          <id>1590</id>
+          <title>
+            <key>ru</key>
+            <value>Представление</value>
+          </title>
+          <visible>true</visible>
+          <enabled>true</enabled>
+          <userVisible>
+            <common>true</common>
+          </userVisible>
+          <dataPath xsi:type="form:DataPath">
+            <segments>СтрокиТаргетинга.ПредставлениеЗначения</segments>
+          </dataPath>
+          <extendedTooltip>
+            <name>Таргетинг_ПредставлениеРасширеннаяПодсказка</name>
+            <id>1592</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <contextMenu>
+            <name>Таргетинг_ПредставлениеКонтекстноеМеню</name>
+            <id>1591</id>
+            <autoFill>true</autoFill>
+          </contextMenu>
+          <type>InputField</type>
+          <editMode>Enter</editMode>
+          <showInHeader>true</showInHeader>
+          <headerHorizontalAlign>Left</headerHorizontalAlign>
+          <showInFooter>true</showInFooter>
+          <extInfo xsi:type="form:InputFieldExtInfo">
+            <handlers>
+              <event>StartChoice</event>
+              <name>ПредставлениеТаргетингаНачалоВыбора</name>
+            </handlers>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <horizontalStretch>true</horizontalStretch>
+            <wrap>true</wrap>
+            <choiceButton>true</choiceButton>
+            <chooseType>true</chooseType>
+            <typeDomainEnabled>true</typeDomainEnabled>
+          </extInfo>
+        </items>
+        <commandBarLocation>Top</commandBarLocation>
+        <autoCommandBar>
+          <name>ТаблицаТаргетингаКоманднаяПанель</name>
+          <id>1542</id>
+          <items xsi:type="form:Button">
+            <name>ДобавитьУсловиеДерева</name>
+            <id>1580</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <extendedTooltip>
+              <name>ДобавитьУсловиеДереваРасширеннаяПодсказка</name>
+              <id>1581</id>
+              <type>Label</type>
+              <autoMaxWidth>true</autoMaxWidth>
+              <autoMaxHeight>true</autoMaxHeight>
+              <extInfo xsi:type="form:LabelDecorationExtInfo">
+                <horizontalAlign>Left</horizontalAlign>
+              </extInfo>
+            </extendedTooltip>
+            <commandName>Form.Command.ДобавитьУсловиеДерева</commandName>
+            <representation>Auto</representation>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <placementArea>UserCmds</placementArea>
+            <representationInContextMenu>Auto</representationInContextMenu>
+          </items>
+          <items xsi:type="form:Button">
+            <name>ДобавитьГруппуИ</name>
+            <id>1582</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <extendedTooltip>
+              <name>ДобавитьГруппуИРасширеннаяПодсказка</name>
+              <id>1583</id>
+              <type>Label</type>
+              <autoMaxWidth>true</autoMaxWidth>
+              <autoMaxHeight>true</autoMaxHeight>
+              <extInfo xsi:type="form:LabelDecorationExtInfo">
+                <horizontalAlign>Left</horizontalAlign>
+              </extInfo>
+            </extendedTooltip>
+            <commandName>Form.Command.ДобавитьГруппуИ</commandName>
+            <representation>Auto</representation>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <placementArea>UserCmds</placementArea>
+            <representationInContextMenu>Auto</representationInContextMenu>
+          </items>
+          <items xsi:type="form:Button">
+            <name>ДобавитьГруппуИЛИ</name>
+            <id>1584</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <extendedTooltip>
+              <name>ДобавитьГруппуИЛИРасширеннаяПодсказка</name>
+              <id>1585</id>
+              <type>Label</type>
+              <autoMaxWidth>true</autoMaxWidth>
+              <autoMaxHeight>true</autoMaxHeight>
+              <extInfo xsi:type="form:LabelDecorationExtInfo">
+                <horizontalAlign>Left</horizontalAlign>
+              </extInfo>
+            </extendedTooltip>
+            <commandName>Form.Command.ДобавитьГруппуИЛИ</commandName>
+            <representation>Auto</representation>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <placementArea>UserCmds</placementArea>
+            <representationInContextMenu>Auto</representationInContextMenu>
+          </items>
+          <items xsi:type="form:Button">
+            <name>ДобавитьГруппуНЕ</name>
+            <id>1586</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <extendedTooltip>
+              <name>ДобавитьГруппуНЕРасширеннаяПодсказка</name>
+              <id>1587</id>
+              <type>Label</type>
+              <autoMaxWidth>true</autoMaxWidth>
+              <autoMaxHeight>true</autoMaxHeight>
+              <extInfo xsi:type="form:LabelDecorationExtInfo">
+                <horizontalAlign>Left</horizontalAlign>
+              </extInfo>
+            </extendedTooltip>
+            <commandName>Form.Command.ДобавитьГруппуНЕ</commandName>
+            <representation>Auto</representation>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <placementArea>UserCmds</placementArea>
+            <representationInContextMenu>Auto</representationInContextMenu>
+          </items>
+          <items xsi:type="form:Button">
+            <name>УдалитьУзелДерева</name>
+            <id>1588</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <extendedTooltip>
+              <name>УдалитьУзелДереваРасширеннаяПодсказка</name>
+              <id>1589</id>
+              <type>Label</type>
+              <autoMaxWidth>true</autoMaxWidth>
+              <autoMaxHeight>true</autoMaxHeight>
+              <extInfo xsi:type="form:LabelDecorationExtInfo">
+                <horizontalAlign>Left</horizontalAlign>
+              </extInfo>
+            </extendedTooltip>
+            <commandName>Form.Command.УдалитьУзелДерева</commandName>
+            <representation>Auto</representation>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <placementArea>UserCmds</placementArea>
+            <representationInContextMenu>Auto</representationInContextMenu>
+          </items>
+          <horizontalAlign>Left</horizontalAlign>
+          <autoFill>true</autoFill>
+        </autoCommandBar>
         <handlers>
           <event>OnChange</event>
           <name>НастройкаТаргетингаИзменена</name>
         </handlers>
+        <searchStringAddition>
+          <name>ТаблицаТаргетингаСтрокаПоиска</name>
+          <id>1544</id>
+          <extendedTooltip>
+            <name>ТаблицаТаргетингаСтрокаПоискаРасширеннаяПодсказка</name>
+            <id>1546</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <contextMenu>
+            <name>ТаблицаТаргетингаСтрокаПоискаКонтекстноеМеню</name>
+            <id>1545</id>
+            <autoFill>true</autoFill>
+          </contextMenu>
+          <source>ТаблицаТаргетинга</source>
+          <extInfo xsi:type="form:SearchStringAdditionExtInfo">
+            <autoMaxWidth>true</autoMaxWidth>
+          </extInfo>
+        </searchStringAddition>
+        <viewStatusAddition>
+          <name>ТаблицаТаргетингаСостояниеПросмотра</name>
+          <id>1547</id>
+          <extendedTooltip>
+            <name>ТаблицаТаргетингаСостояниеПросмотраРасширеннаяПодсказка</name>
+            <id>1549</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <contextMenu>
+            <name>ТаблицаТаргетингаСостояниеПросмотраКонтекстноеМеню</name>
+            <id>1548</id>
+            <autoFill>true</autoFill>
+          </contextMenu>
+          <type>ViewStatusAddition</type>
+          <source>ТаблицаТаргетинга</source>
+          <extInfo xsi:type="form:ViewStatusAdditionExtInfo">
+            <autoMaxWidth>true</autoMaxWidth>
+          </extInfo>
+        </viewStatusAddition>
+        <searchControlAddition>
+          <name>ТаблицаТаргетингаУправлениеПоиском</name>
+          <id>1550</id>
+          <extendedTooltip>
+            <name>ТаблицаТаргетингаУправлениеПоискомРасширеннаяПодсказка</name>
+            <id>1552</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <contextMenu>
+            <name>ТаблицаТаргетингаУправлениеПоискомКонтекстноеМеню</name>
+            <id>1551</id>
+            <autoFill>true</autoFill>
+          </contextMenu>
+          <type>SearchControlAddition</type>
+          <source>ТаблицаТаргетинга</source>
+          <extInfo xsi:type="form:SearchControlAdditionExtInfo">
+            <autoMaxWidth>true</autoMaxWidth>
+          </extInfo>
+        </searchControlAddition>
         <extendedTooltip>
-          <name>ТаргетингЛогикаРасширеннаяПодсказка</name>
-          <id>1555</id>
+          <name>ТаблицаТаргетингаРасширеннаяПодсказка</name>
+          <id>1543</id>
           <type>Label</type>
           <autoMaxWidth>true</autoMaxWidth>
           <autoMaxHeight>true</autoMaxHeight>
@@ -1077,559 +1650,45 @@
           </extInfo>
         </extendedTooltip>
         <contextMenu>
-          <name>ТаргетингЛогикаКонтекстноеМеню</name>
-          <id>1554</id>
+          <name>ТаблицаТаргетингаКонтекстноеМеню</name>
+          <id>1541</id>
           <autoFill>true</autoFill>
         </contextMenu>
-        <type>InputField</type>
-        <editMode>Enter</editMode>
-        <showInHeader>true</showInHeader>
-        <headerHorizontalAlign>Left</headerHorizontalAlign>
-        <showInFooter>true</showInFooter>
-        <extInfo xsi:type="form:InputFieldExtInfo">
-          <width>8</width>
-          <autoMaxWidth>true</autoMaxWidth>
-          <autoMaxHeight>true</autoMaxHeight>
-          <wrap>true</wrap>
-          <listChoiceMode>true</listChoiceMode>
-          <chooseType>true</chooseType>
-          <typeDomainEnabled>true</typeDomainEnabled>
-          <textEdit>true</textEdit>
-          <choiceList>
-            <presentation>
-              <key>ru</key>
-              <value>И</value>
-            </presentation>
-            <value xsi:type="core:StringValue">
-              <value>И</value>
-            </value>
-          </choiceList>
-          <choiceList>
-            <presentation>
-              <key>ru</key>
-              <value>ИЛИ</value>
-            </presentation>
-            <value xsi:type="core:StringValue">
-              <value>ИЛИ</value>
-            </value>
-          </choiceList>
-          <choiceList>
-            <presentation>
-              <key>ru</key>
-              <value>НЕ</value>
-            </presentation>
-            <value xsi:type="core:StringValue">
-              <value>НЕ</value>
-            </value>
-          </choiceList>
-        </extInfo>
+        <representation>Tree</representation>
+        <autoMaxWidth>true</autoMaxWidth>
+        <autoMaxHeight>true</autoMaxHeight>
+        <heightInTableRows>6</heightInTableRows>
+        <autoMaxRowsCount>true</autoMaxRowsCount>
+        <selectionMode>MultiRow</selectionMode>
+        <header>true</header>
+        <headerHeight>1</headerHeight>
+        <footerHeight>1</footerHeight>
+        <horizontalScrollBar>AutoUse</horizontalScrollBar>
+        <verticalScrollBar>AutoUse</verticalScrollBar>
+        <horizontalLines>true</horizontalLines>
+        <verticalLines>true</verticalLines>
+        <searchOnInput>Auto</searchOnInput>
+        <initialListView>Auto</initialListView>
+        <initialTreeView>ExpandTopLevel</initialTreeView>
+        <horizontalStretch>true</horizontalStretch>
+        <verticalStretch>true</verticalStretch>
+        <fileDragMode>AsFileRef</fileDragMode>
+        <rowPictureDataPath xsi:type="form:DataPath">
+          <segments>СтрокиТаргетинга.Значок</segments>
+        </rowPictureDataPath>
       </items>
-      <items xsi:type="form:FormField">
-        <name>Таргетинг_Условие</name>
-        <id>1556</id>
-        <title>
-          <key>ru</key>
-          <value>Условие</value>
-        </title>
-        <visible>true</visible>
-        <enabled>true</enabled>
-        <userVisible>
-          <common>true</common>
-        </userVisible>
-        <dataPath xsi:type="form:DataPath">
-          <segments>СтрокиТаргетинга.Условие</segments>
-        </dataPath>
-        <handlers>
-          <event>OnChange</event>
-          <name>ВидУсловияТаргетингаИзменен</name>
-        </handlers>
-        <extendedTooltip>
-          <name>Таргетинг_УсловиеРасширеннаяПодсказка</name>
-          <id>1558</id>
-          <type>Label</type>
-          <autoMaxWidth>true</autoMaxWidth>
-          <autoMaxHeight>true</autoMaxHeight>
-          <extInfo xsi:type="form:LabelDecorationExtInfo">
-            <horizontalAlign>Left</horizontalAlign>
-          </extInfo>
-        </extendedTooltip>
-        <contextMenu>
-          <name>Таргетинг_УсловиеКонтекстноеМеню</name>
-          <id>1557</id>
-          <autoFill>true</autoFill>
-        </contextMenu>
-        <type>InputField</type>
-        <editMode>Enter</editMode>
-        <showInHeader>true</showInHeader>
-        <headerHorizontalAlign>Left</headerHorizontalAlign>
-        <showInFooter>true</showInFooter>
-        <extInfo xsi:type="form:InputFieldExtInfo">
-          <autoMaxWidth>true</autoMaxWidth>
-          <autoMaxHeight>true</autoMaxHeight>
-          <wrap>true</wrap>
-          <listChoiceMode>true</listChoiceMode>
-          <chooseType>true</chooseType>
-          <typeDomainEnabled>true</typeDomainEnabled>
-          <textEdit>true</textEdit>
-          <choiceList>
-            <presentation>
-              <key>ru</key>
-              <value>URL текущей страницы</value>
-            </presentation>
-            <value xsi:type="core:StringValue">
-              <value>url</value>
-            </value>
-          </choiceList>
-          <choiceList>
-            <presentation>
-              <key>ru</key>
-              <value>Страница продукта</value>
-            </presentation>
-            <value xsi:type="core:StringValue">
-              <value>productPage</value>
-            </value>
-          </choiceList>
-          <choiceList>
-            <presentation>
-              <key>ru</key>
-              <value>Страница категории</value>
-            </presentation>
-            <value xsi:type="core:StringValue">
-              <value>categoryPage</value>
-            </value>
-          </choiceList>
-          <choiceList>
-            <presentation>
-              <key>ru</key>
-              <value>ID продукта</value>
-            </presentation>
-            <value xsi:type="core:StringValue">
-              <value>productId</value>
-            </value>
-          </choiceList>
-          <choiceList>
-            <presentation>
-              <key>ru</key>
-              <value>ID категории</value>
-            </presentation>
-            <value xsi:type="core:StringValue">
-              <value>categoryId</value>
-            </value>
-          </choiceList>
-          <choiceList>
-            <presentation>
-              <key>ru</key>
-              <value>Категория</value>
-            </presentation>
-            <value xsi:type="core:StringValue">
-              <value>category</value>
-            </value>
-          </choiceList>
-          <choiceList>
-            <presentation>
-              <key>ru</key>
-              <value>Сегмент продукта</value>
-            </presentation>
-            <value xsi:type="core:StringValue">
-              <value>productSegment</value>
-            </value>
-          </choiceList>
-          <choiceList>
-            <presentation>
-              <key>ru</key>
-              <value>Сегмент клиента</value>
-            </presentation>
-            <value xsi:type="core:StringValue">
-              <value>customerSegment</value>
-            </value>
-          </choiceList>
-          <choiceList>
-            <presentation>
-              <key>ru</key>
-              <value>CSS-элемент на странице</value>
-            </presentation>
-            <value xsi:type="core:StringValue">
-              <value>selector</value>
-            </value>
-          </choiceList>
-          <choiceList>
-            <presentation>
-              <key>ru</key>
-              <value>Тип устройства</value>
-            </presentation>
-            <value xsi:type="core:StringValue">
-              <value>device</value>
-            </value>
-          </choiceList>
-          <choiceList>
-            <presentation>
-              <key>ru</key>
-              <value>Число визитов</value>
-            </presentation>
-            <value xsi:type="core:StringValue">
-              <value>visits</value>
-            </value>
-          </choiceList>
-          <choiceList>
-            <presentation>
-              <key>ru</key>
-              <value>Продукты в корзине</value>
-            </presentation>
-            <value xsi:type="core:StringValue">
-              <value>cart</value>
-            </value>
-          </choiceList>
-          <choiceList>
-            <presentation>
-              <key>ru</key>
-              <value>Посещённые страницы</value>
-            </presentation>
-            <value xsi:type="core:StringValue">
-              <value>history</value>
-            </value>
-          </choiceList>
-          <choiceList>
-            <presentation>
-              <key>ru</key>
-              <value>Посещения: период</value>
-            </presentation>
-            <value xsi:type="core:StringValue">
-              <value>visitsPeriod</value>
-            </value>
-          </choiceList>
-          <choiceList>
-            <presentation>
-              <key>ru</key>
-              <value>Посещения: URL</value>
-            </presentation>
-            <value xsi:type="core:StringValue">
-              <value>visitedUrl</value>
-            </value>
-          </choiceList>
-          <choiceList>
-            <presentation>
-              <key>ru</key>
-              <value>Посещения: страница продукта</value>
-            </presentation>
-            <value xsi:type="core:StringValue">
-              <value>visitedProductPage</value>
-            </value>
-          </choiceList>
-          <choiceList>
-            <presentation>
-              <key>ru</key>
-              <value>Посещения: страница категории</value>
-            </presentation>
-            <value xsi:type="core:StringValue">
-              <value>visitedCategoryPage</value>
-            </value>
-          </choiceList>
-          <choiceList>
-            <presentation>
-              <key>ru</key>
-              <value>Посещения: ID продукта</value>
-            </presentation>
-            <value xsi:type="core:StringValue">
-              <value>visitedProductId</value>
-            </value>
-          </choiceList>
-          <choiceList>
-            <presentation>
-              <key>ru</key>
-              <value>Посещения: ID категории</value>
-            </presentation>
-            <value xsi:type="core:StringValue">
-              <value>visitedCategoryId</value>
-            </value>
-          </choiceList>
-          <choiceList>
-            <presentation>
-              <key>ru</key>
-              <value>Посещения: категория</value>
-            </presentation>
-            <value xsi:type="core:StringValue">
-              <value>visitedCategory</value>
-            </value>
-          </choiceList>
-          <choiceList>
-            <presentation>
-              <key>ru</key>
-              <value>Посещения: сегмент продукта</value>
-            </presentation>
-            <value xsi:type="core:StringValue">
-              <value>visitedProductSegment</value>
-            </value>
-          </choiceList>
-          <choiceList>
-            <presentation>
-              <key>ru</key>
-              <value>Корзина: сегмент продукта</value>
-            </presentation>
-            <value xsi:type="core:StringValue">
-              <value>cartSegment</value>
-            </value>
-          </choiceList>
-        </extInfo>
-      </items>
-      <items xsi:type="form:FormField">
-        <name>Таргетинг_Представление</name>
-        <id>1590</id>
-        <title>
-          <key>ru</key>
-          <value>Представление</value>
-        </title>
-        <visible>true</visible>
-        <enabled>true</enabled>
-        <userVisible>
-          <common>true</common>
-        </userVisible>
-        <dataPath xsi:type="form:DataPath">
-          <segments>СтрокиТаргетинга.ПредставлениеЗначения</segments>
-        </dataPath>
-        <extendedTooltip>
-          <name>Таргетинг_ПредставлениеРасширеннаяПодсказка</name>
-          <id>1592</id>
-          <type>Label</type>
-          <autoMaxWidth>true</autoMaxWidth>
-          <autoMaxHeight>true</autoMaxHeight>
-          <extInfo xsi:type="form:LabelDecorationExtInfo">
-            <horizontalAlign>Left</horizontalAlign>
-          </extInfo>
-        </extendedTooltip>
-        <contextMenu>
-          <name>Таргетинг_ПредставлениеКонтекстноеМеню</name>
-          <id>1591</id>
-          <autoFill>true</autoFill>
-        </contextMenu>
-        <type>InputField</type>
-        <editMode>Enter</editMode>
-        <showInHeader>true</showInHeader>
-        <headerHorizontalAlign>Left</headerHorizontalAlign>
-        <showInFooter>true</showInFooter>
-        <extInfo xsi:type="form:InputFieldExtInfo">
-          <handlers>
-            <event>StartChoice</event>
-            <name>ПредставлениеТаргетингаНачалоВыбора</name>
-          </handlers>
-          <autoMaxWidth>true</autoMaxWidth>
-          <autoMaxHeight>true</autoMaxHeight>
-          <horizontalStretch>true</horizontalStretch>
-          <wrap>true</wrap>
-          <choiceButton>true</choiceButton>
-          <chooseType>true</chooseType>
-          <typeDomainEnabled>true</typeDomainEnabled>
-        </extInfo>
-      </items>
-      <commandBarLocation>Top</commandBarLocation>
-      <autoCommandBar>
-        <name>ТаблицаТаргетингаКоманднаяПанель</name>
-        <id>1542</id>
-        <items xsi:type="form:Button">
-          <name>ДобавитьУсловиеДерева</name>
-          <id>1580</id>
-          <visible>true</visible>
-          <enabled>true</enabled>
-          <userVisible>
-            <common>true</common>
-          </userVisible>
-          <extendedTooltip>
-            <name>ДобавитьУсловиеДереваРасширеннаяПодсказка</name>
-            <id>1581</id>
-            <type>Label</type>
-            <autoMaxWidth>true</autoMaxWidth>
-            <autoMaxHeight>true</autoMaxHeight>
-            <extInfo xsi:type="form:LabelDecorationExtInfo">
-              <horizontalAlign>Left</horizontalAlign>
-            </extInfo>
-          </extendedTooltip>
-          <commandName>Form.Command.ДобавитьУсловиеДерева</commandName>
-          <representation>Auto</representation>
-          <autoMaxWidth>true</autoMaxWidth>
-          <autoMaxHeight>true</autoMaxHeight>
-          <placementArea>UserCmds</placementArea>
-          <representationInContextMenu>Auto</representationInContextMenu>
-        </items>
-        <items xsi:type="form:Button">
-          <name>ДобавитьГруппуИ</name>
-          <id>1582</id>
-          <visible>true</visible>
-          <enabled>true</enabled>
-          <userVisible>
-            <common>true</common>
-          </userVisible>
-          <extendedTooltip>
-            <name>ДобавитьГруппуИРасширеннаяПодсказка</name>
-            <id>1583</id>
-            <type>Label</type>
-            <autoMaxWidth>true</autoMaxWidth>
-            <autoMaxHeight>true</autoMaxHeight>
-            <extInfo xsi:type="form:LabelDecorationExtInfo">
-              <horizontalAlign>Left</horizontalAlign>
-            </extInfo>
-          </extendedTooltip>
-          <commandName>Form.Command.ДобавитьГруппуИ</commandName>
-          <representation>Auto</representation>
-          <autoMaxWidth>true</autoMaxWidth>
-          <autoMaxHeight>true</autoMaxHeight>
-          <placementArea>UserCmds</placementArea>
-          <representationInContextMenu>Auto</representationInContextMenu>
-        </items>
-        <items xsi:type="form:Button">
-          <name>ДобавитьГруппуИЛИ</name>
-          <id>1584</id>
-          <visible>true</visible>
-          <enabled>true</enabled>
-          <userVisible>
-            <common>true</common>
-          </userVisible>
-          <extendedTooltip>
-            <name>ДобавитьГруппуИЛИРасширеннаяПодсказка</name>
-            <id>1585</id>
-            <type>Label</type>
-            <autoMaxWidth>true</autoMaxWidth>
-            <autoMaxHeight>true</autoMaxHeight>
-            <extInfo xsi:type="form:LabelDecorationExtInfo">
-              <horizontalAlign>Left</horizontalAlign>
-            </extInfo>
-          </extendedTooltip>
-          <commandName>Form.Command.ДобавитьГруппуИЛИ</commandName>
-          <representation>Auto</representation>
-          <autoMaxWidth>true</autoMaxWidth>
-          <autoMaxHeight>true</autoMaxHeight>
-          <placementArea>UserCmds</placementArea>
-          <representationInContextMenu>Auto</representationInContextMenu>
-        </items>
-        <items xsi:type="form:Button">
-          <name>ДобавитьГруппуНЕ</name>
-          <id>1586</id>
-          <visible>true</visible>
-          <enabled>true</enabled>
-          <userVisible>
-            <common>true</common>
-          </userVisible>
-          <extendedTooltip>
-            <name>ДобавитьГруппуНЕРасширеннаяПодсказка</name>
-            <id>1587</id>
-            <type>Label</type>
-            <autoMaxWidth>true</autoMaxWidth>
-            <autoMaxHeight>true</autoMaxHeight>
-            <extInfo xsi:type="form:LabelDecorationExtInfo">
-              <horizontalAlign>Left</horizontalAlign>
-            </extInfo>
-          </extendedTooltip>
-          <commandName>Form.Command.ДобавитьГруппуНЕ</commandName>
-          <representation>Auto</representation>
-          <autoMaxWidth>true</autoMaxWidth>
-          <autoMaxHeight>true</autoMaxHeight>
-          <placementArea>UserCmds</placementArea>
-          <representationInContextMenu>Auto</representationInContextMenu>
-        </items>
-        <items xsi:type="form:Button">
-          <name>УдалитьУзелДерева</name>
-          <id>1588</id>
-          <visible>true</visible>
-          <enabled>true</enabled>
-          <userVisible>
-            <common>true</common>
-          </userVisible>
-          <extendedTooltip>
-            <name>УдалитьУзелДереваРасширеннаяПодсказка</name>
-            <id>1589</id>
-            <type>Label</type>
-            <autoMaxWidth>true</autoMaxWidth>
-            <autoMaxHeight>true</autoMaxHeight>
-            <extInfo xsi:type="form:LabelDecorationExtInfo">
-              <horizontalAlign>Left</horizontalAlign>
-            </extInfo>
-          </extendedTooltip>
-          <commandName>Form.Command.УдалитьУзелДерева</commandName>
-          <representation>Auto</representation>
-          <autoMaxWidth>true</autoMaxWidth>
-          <autoMaxHeight>true</autoMaxHeight>
-          <placementArea>UserCmds</placementArea>
-          <representationInContextMenu>Auto</representationInContextMenu>
-        </items>
-        <horizontalAlign>Left</horizontalAlign>
-        <autoFill>true</autoFill>
-      </autoCommandBar>
-      <handlers>
-        <event>OnChange</event>
-        <name>НастройкаТаргетингаИзменена</name>
-      </handlers>
-      <searchStringAddition>
-        <name>ТаблицаТаргетингаСтрокаПоиска</name>
-        <id>1544</id>
-        <extendedTooltip>
-          <name>ТаблицаТаргетингаСтрокаПоискаРасширеннаяПодсказка</name>
-          <id>1546</id>
-          <type>Label</type>
-          <autoMaxWidth>true</autoMaxWidth>
-          <autoMaxHeight>true</autoMaxHeight>
-          <extInfo xsi:type="form:LabelDecorationExtInfo">
-            <horizontalAlign>Left</horizontalAlign>
-          </extInfo>
-        </extendedTooltip>
-        <contextMenu>
-          <name>ТаблицаТаргетингаСтрокаПоискаКонтекстноеМеню</name>
-          <id>1545</id>
-          <autoFill>true</autoFill>
-        </contextMenu>
-        <source>ТаблицаТаргетинга</source>
-        <extInfo xsi:type="form:SearchStringAdditionExtInfo">
-          <autoMaxWidth>true</autoMaxWidth>
-        </extInfo>
-      </searchStringAddition>
-      <viewStatusAddition>
-        <name>ТаблицаТаргетингаСостояниеПросмотра</name>
-        <id>1547</id>
-        <extendedTooltip>
-          <name>ТаблицаТаргетингаСостояниеПросмотраРасширеннаяПодсказка</name>
-          <id>1549</id>
-          <type>Label</type>
-          <autoMaxWidth>true</autoMaxWidth>
-          <autoMaxHeight>true</autoMaxHeight>
-          <extInfo xsi:type="form:LabelDecorationExtInfo">
-            <horizontalAlign>Left</horizontalAlign>
-          </extInfo>
-        </extendedTooltip>
-        <contextMenu>
-          <name>ТаблицаТаргетингаСостояниеПросмотраКонтекстноеМеню</name>
-          <id>1548</id>
-          <autoFill>true</autoFill>
-        </contextMenu>
-        <type>ViewStatusAddition</type>
-        <source>ТаблицаТаргетинга</source>
-        <extInfo xsi:type="form:ViewStatusAdditionExtInfo">
-          <autoMaxWidth>true</autoMaxWidth>
-        </extInfo>
-      </viewStatusAddition>
-      <searchControlAddition>
-        <name>ТаблицаТаргетингаУправлениеПоиском</name>
-        <id>1550</id>
-        <extendedTooltip>
-          <name>ТаблицаТаргетингаУправлениеПоискомРасширеннаяПодсказка</name>
-          <id>1552</id>
-          <type>Label</type>
-          <autoMaxWidth>true</autoMaxWidth>
-          <autoMaxHeight>true</autoMaxHeight>
-          <extInfo xsi:type="form:LabelDecorationExtInfo">
-            <horizontalAlign>Left</horizontalAlign>
-          </extInfo>
-        </extendedTooltip>
-        <contextMenu>
-          <name>ТаблицаТаргетингаУправлениеПоискомКонтекстноеМеню</name>
-          <id>1551</id>
-          <autoFill>true</autoFill>
-        </contextMenu>
-        <type>SearchControlAddition</type>
-        <source>ТаблицаТаргетинга</source>
-        <extInfo xsi:type="form:SearchControlAdditionExtInfo">
-          <autoMaxWidth>true</autoMaxWidth>
-        </extInfo>
-      </searchControlAddition>
+      <visible>true</visible>
+      <enabled>true</enabled>
+      <userVisible>
+        <common>true</common>
+      </userVisible>
+      <title>
+        <key>ru</key>
+        <value>Таргетинг</value>
+      </title>
       <extendedTooltip>
-        <name>ТаблицаТаргетингаРасширеннаяПодсказка</name>
-        <id>1543</id>
+        <name>ГруппаТаргетингРасширеннаяПодсказка</name>
+        <id>1490</id>
         <type>Label</type>
         <autoMaxWidth>true</autoMaxWidth>
         <autoMaxHeight>true</autoMaxHeight>
@@ -1637,33 +1696,18 @@
           <horizontalAlign>Left</horizontalAlign>
         </extInfo>
       </extendedTooltip>
-      <contextMenu>
-        <name>ТаблицаТаргетингаКонтекстноеМеню</name>
-        <id>1541</id>
-        <autoFill>true</autoFill>
-      </contextMenu>
-      <representation>Tree</representation>
-      <autoMaxWidth>true</autoMaxWidth>
-      <autoMaxHeight>true</autoMaxHeight>
-      <heightInTableRows>6</heightInTableRows>
-      <autoMaxRowsCount>true</autoMaxRowsCount>
-      <selectionMode>MultiRow</selectionMode>
-      <header>true</header>
-      <headerHeight>1</headerHeight>
-      <footerHeight>1</footerHeight>
-      <horizontalScrollBar>AutoUse</horizontalScrollBar>
-      <verticalScrollBar>AutoUse</verticalScrollBar>
-      <horizontalLines>true</horizontalLines>
-      <verticalLines>true</verticalLines>
-      <searchOnInput>Auto</searchOnInput>
-      <initialListView>Auto</initialListView>
-      <initialTreeView>ExpandTopLevel</initialTreeView>
-      <horizontalStretch>true</horizontalStretch>
-      <verticalStretch>true</verticalStretch>
-      <fileDragMode>AsFileRef</fileDragMode>
-      <rowPictureDataPath xsi:type="form:DataPath">
-        <segments>СтрокиТаргетинга.Значок</segments>
-      </rowPictureDataPath>
+      <type>UsualGroup</type>
+      <extInfo xsi:type="form:UsualGroupExtInfo">
+        <group>Vertical</group>
+        <behavior>Auto</behavior>
+        <controlRepresentation>Picture</controlRepresentation>
+        <representation>WeakSeparation</representation>
+        <showLeftMargin>true</showLeftMargin>
+        <united>true</united>
+        <showTitle>true</showTitle>
+        <throughAlign>Auto</throughAlign>
+        <currentRowUse>Auto</currentRowUse>
+      </extInfo>
     </items>
     <visible>true</visible>
     <enabled>true</enabled>
@@ -1672,11 +1716,15 @@
     </userVisible>
     <title>
       <key>ru</key>
-      <value>Таргетинг</value>
+      <value>Настройки</value>
     </title>
+    <toolTip>
+      <key>ru</key>
+      <value>Общие настройки публикации</value>
+    </toolTip>
     <extendedTooltip>
-      <name>ГруппаТаргетингРасширеннаяПодсказка</name>
-      <id>1490</id>
+      <name>ОбщиеНастройкиПубликацииРасширеннаяПодсказка</name>
+      <id>1594</id>
       <type>Label</type>
       <autoMaxWidth>true</autoMaxWidth>
       <autoMaxHeight>true</autoMaxHeight>
@@ -1686,10 +1734,9 @@
     </extendedTooltip>
     <type>UsualGroup</type>
     <extInfo xsi:type="form:UsualGroupExtInfo">
-      <group>Vertical</group>
+      <group>AlwaysHorizontal</group>
       <behavior>Collapsible</behavior>
-      <collapsed>true</collapsed>
-      <representation>WeakSeparation</representation>
+      <controlRepresentation>Picture</controlRepresentation>
       <showLeftMargin>true</showLeftMargin>
       <united>true</united>
       <showTitle>true</showTitle>

@@ -582,6 +582,34 @@
           </extInfo>
         </items>
         <items xsi:type="form:FormGroup">
+          <name>ЗапрошенКодПодтвержденияТелефона_Страница</name>
+          <id>501</id>
+          <visible>true</visible>
+          <enabled>true</enabled>
+          <userVisible>
+            <common>true</common>
+          </userVisible>
+          <title>
+            <key>ru</key>
+            <value>Запрошен код подтверждения телефона</value>
+          </title>
+          <extendedTooltip>
+            <name>ЗапрошенКодПодтвержденияТелефона_СтраницаРасширеннаяПодсказка</name>
+            <id>502</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <type>Page</type>
+          <extInfo xsi:type="form:PageGroupExtInfo">
+            <group>Vertical</group>
+            <showTitle>true</showTitle>
+          </extInfo>
+        </items>
+        <items xsi:type="form:FormGroup">
           <name>ЗапрошенКодАвторизацииВОперации_Страница</name>
           <id>128</id>
           <items xsi:type="form:Decoration">

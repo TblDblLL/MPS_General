@@ -1,14 +1,14 @@
 #Область Формирование
 
 // Принимает объект справочника, в том числе полученный из данных формы.
-Функция Сформировать(Виджет) Экспорт
+Функция Сформировать(Виджет, Товары = Неопределено) Экспорт
     ПроверитьНастройки(Виджет);
     КлючВиджета = КлючОбъекта(Виджет);
     КорневойИД = "pw-" + ?(ПустаяСтрока(КлючВиджета), "preview", КлючВиджета);
     Группы = Новый Соответствие;
     Количество = 0;
     Карточки = "";
-    Для Каждого Товар Из Виджет.Товары Цикл
+    Для Каждого Товар Из ?(Товары = Неопределено, Виджет.Товары, Товары) Цикл
         Если Не Товар.Показывать Тогда
             Продолжить;
         КонецЕсли;
@@ -66,7 +66,9 @@
     КонецЕсли;
     Ссылка = БезопасныйURL(Товар.СсылкаНаСайт);
     Картинка = БезопасныйURL(Товар.URLИзображения);
+    КодТовара = ?(ЗначениеЗаполнено(Товар.Номенклатура), Товар.Номенклатура.Код, "");
     HTML = "<article class=""pw-card"" data-product-id=""" + Экранировать(Идентификатор)
+        + """ data-mps-product-code=""" + Экранировать(КодТовара)
         + """ data-name=""" + Экранировать(Товар.Название) + """ data-price=""" + ЧислоCSS(Товар.Цена)
         + """ data-url=""" + Экранировать(Ссылка) + """ data-group=""" + Экранировать(ГруппаТовара) + """>";
     HTML = HTML + "<div class=""pw-labels"">";
@@ -523,12 +525,19 @@
     Размещение = Новый Структура("mode,selector,position", Виджет.СпособРазмещения,
         Виджет.СелекторРазмещения, Виджет.МестоРазмещения);
     Таргетинг = СообщенияИнтерфейсаПКМП.ПравилаТаргетинга(Виджет.ТаргетингJSON, "web");
-    Данные = Новый Структура("key,placement,html,css,targeting", КлючОбъекта(Виджет), Размещение, Комплект.HTML, Комплект.CSS, Таргетинг);
+    Динамический = ДинамическийСостав(Виджет);
+    Данные = Новый Структура("key,placement,html,css,targeting,recommendations", КлючОбъекта(Виджет), Размещение,
+        ?(Динамический, "", Комплект.HTML), ?(Динамический, "", Комплект.CSS), Таргетинг, Динамический);
     Запись = Новый ЗаписьJSON;
     Запись.УстановитьСтроку();
     ЗаписатьJSON(Запись, Данные);
     Возврат СообщенияИнтерфейсаПКМП.КодОбработчикаТаргетинга() + Символы.ПС
         + СтрЗаменить(ШаблонСкриптаРазмещения(), "__WIDGET_DATA__", Запись.Закрыть());
+КонецФункции
+
+Функция ДинамическийСостав(Виджет) Экспорт
+    Возврат ЗначениеЗаполнено(Виджет.ПродуктоваяРекомендация)
+        И Виджет.ПродуктоваяРекомендация <> Справочники.ПродуктовыеРекомендации.ФиксированныйСписок;
 КонецФункции
 
 Функция ШаблонСкриптаРазмещения()
@@ -574,11 +583,15 @@
 |      && !['HTML', 'HEAD', 'BODY', 'SCRIPT', 'STYLE', 'LINK', 'META', 'TITLE', 'IFRAME', 'OBJECT'].includes(node.tagName));
 |  }
 |  const processing = window.MPSProcessing;
-|  let observer, deadline, scheduled, poll, pending = false, stopped = false, restore;
+|  let observer, visibility, deadline, scheduled, poll, pending = false, stopped = false, restore;
+|  let renderedKey, attemptedKey;
 |  const allowed = () => processing.eligible(data.targeting, undefined, 'widget:' + data.key);
+|  const requestKey = () => data.recommendations
+|    ? JSON.stringify([processing.viewContext(), window.MPSMessages?.widgetSessionVersion()]) : '';
 |  function update() {
-|    if (record.host && (!record.host.isConnected || !allowed())) {
+|    if (record.host && (!record.host.isConnected || !allowed() || renderedKey !== requestKey())) {
 |      restore?.(); record.host = null; restore = undefined;
+|      attemptedKey = undefined;
 |    }
 |    mount();
 |  }
@@ -589,10 +602,18 @@
 |  async function mount() {
 |    if (pending || stopped || record.host?.isConnected) return;
 |    if (!target() || !allowed()) return;
+|    const key = requestKey();
+|    if (data.recommendations && (attemptedKey === key || !window.MPSMessages?.widgetRecommendations)) return;
 |    pending = true;
 |    try {
+|      let contentData = data;
+|      if (data.recommendations) {
+|        attemptedKey = key;
+|        contentData = await window.MPSMessages.widgetRecommendations(data.key, processing.viewContext());
+|        if (!contentData?.html || key !== requestKey()) return;
+|      }
 |      const api = await runtime();
-|      if (stopped || !allowed()) return;
+|      if (stopped || !allowed() || key !== requestKey()) return;
 |      const anchor = target();
 |      if (!anchor) return;
 |      const host = document.createElement('div');
@@ -600,9 +621,9 @@
 |      for (const [name, value] of Object.entries({display: 'block', width: 'calc(100% - 20px)',
 |        margin: '10px', 'box-sizing': 'border-box', 'min-width': '0'})) host.style.setProperty(name, value, 'important');
 |      const style = document.createElement('style');
-|      style.textContent = data.css;
+|      style.textContent = contentData.css;
 |      const content = document.createElement('div');
-|      content.innerHTML = data.html;
+|      content.innerHTML = contentData.html;
 |      host.append(style, content);
 |      const position = data.placement.mode === 'marker' ? 'append' : data.placement.position;
 |      let previous;
@@ -620,12 +641,29 @@
 |        throw error;
 |      }
 |      record.host = host;
+|      renderedKey = key;
+|      const show = () => window.MPSMessages?.widgetEvent?.('shown', data.key);
+|      if (typeof IntersectionObserver === 'function') {
+|        visibility = new IntersectionObserver(entries => {
+|          if (record.host !== host || !host.isConnected || !entries.some(entry => entry.isIntersecting)) return;
+|          visibility.disconnect();
+|          show();
+|        });
+|        visibility.observe(host);
+|      } else show();
+|      host.addEventListener('click', event => {
+|        const link = event.target.closest('a.pw-picture, a.pw-name');
+|        const card = link?.closest('.pw-card');
+|        if (card && host.contains(card)) window.MPSMessages?.widgetEvent?.('click', data.key, card.dataset.mpsProductCode);
+|      });
 |      restore = () => {
+|        visibility?.disconnect();
 |        if (!host.isConnected) return;
 |        if (position === 'replace') host.replaceWith(anchor);
 |        else { host.remove(); if (previous && anchor.isConnected) anchor.append(previous); }
 |      };
 |    } catch (_) {
+|      if (data.recommendations) { fail('recommendations_unavailable'); return; }
 |      stop(); state.delete(data.key); fail('runtime_unavailable');
 |    } finally { pending = false; }
 |  }
@@ -634,7 +672,7 @@
 |    scheduled = setTimeout(() => { scheduled = null; update(); }, 100);
 |  });
 |  observer.observe(document.documentElement, {childList: true, subtree: true, attributes: true, attributeFilter: ['id', 'class', 'data-mps-processing-embed']});
-|  if (data.targeting.length) poll = setInterval(update, 500);
+|  if (data.targeting.length || data.recommendations) poll = setInterval(update, 500);
 |  else deadline = setTimeout(() => {
 |    stop();
 |    if (!record.host?.isConnected) { state.delete(data.key); fail('target_unavailable'); }

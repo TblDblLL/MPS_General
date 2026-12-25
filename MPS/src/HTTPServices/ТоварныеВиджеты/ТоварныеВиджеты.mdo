@@ -22,5 +22,10 @@
       </synonym>
       <handler>ПолучитьФайл</handler>
     </methods>
+    <methods uuid="933345cf-c2f7-4a80-ac05-f4805fd3ecde">
+      <name>POST</name>
+      <httpMethod>POST</httpMethod>
+      <handler>ПолучитьРекомендации</handler>
+    </methods>
   </urlTemplates>
 </mdclass:HTTPService>

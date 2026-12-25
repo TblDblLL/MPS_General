@@ -18,6 +18,10 @@
           <segments>Объект.Description</segments>
         </dataPath>
         <titleLocation>Left</titleLocation>
+        <handlers>
+          <event>OnChange</event>
+          <name>НаименованиеПриИзменении</name>
+        </handlers>
         <extendedTooltip>
           <name>НаименованиеРасширеннаяПодсказка</name>
           <id>197</id>
@@ -41,6 +45,50 @@
         <extInfo xsi:type="form:InputFieldExtInfo">
           <maxWidth>30</maxWidth>
           <autoMaxHeight>true</autoMaxHeight>
+          <chooseType>true</chooseType>
+          <typeDomainEnabled>true</typeDomainEnabled>
+          <textEdit>true</textEdit>
+        </extInfo>
+      </items>
+      <items xsi:type="form:FormField">
+        <name>СистемноеИмя</name>
+        <id>229</id>
+        <visible>true</visible>
+        <enabled>true</enabled>
+        <userVisible>
+          <common>true</common>
+        </userVisible>
+        <dataPath xsi:type="form:DataPath">
+          <segments>Объект.СистемноеИмя</segments>
+        </dataPath>
+        <handlers>
+          <event>OnChange</event>
+          <name>СистемноеИмяПриИзменении</name>
+        </handlers>
+        <extendedTooltip>
+          <name>СистемноеИмяРасширеннаяПодсказка</name>
+          <id>231</id>
+          <type>Label</type>
+          <autoMaxWidth>true</autoMaxWidth>
+          <autoMaxHeight>true</autoMaxHeight>
+          <extInfo xsi:type="form:LabelDecorationExtInfo">
+            <horizontalAlign>Left</horizontalAlign>
+          </extInfo>
+        </extendedTooltip>
+        <contextMenu>
+          <name>СистемноеИмяКонтекстноеМеню</name>
+          <id>230</id>
+          <autoFill>true</autoFill>
+        </contextMenu>
+        <type>InputField</type>
+        <editMode>Enter</editMode>
+        <showInHeader>true</showInHeader>
+        <headerHorizontalAlign>Left</headerHorizontalAlign>
+        <showInFooter>true</showInFooter>
+        <extInfo xsi:type="form:InputFieldExtInfo">
+          <autoMaxWidth>true</autoMaxWidth>
+          <autoMaxHeight>true</autoMaxHeight>
+          <wrap>true</wrap>
           <chooseType>true</chooseType>
           <typeDomainEnabled>true</typeDomainEnabled>
           <textEdit>true</textEdit>
@@ -1145,6 +1193,19 @@
     </title>
     <id>11</id>
     <valueType/>
+    <view>
+      <common>true</common>
+    </view>
+    <edit>
+      <common>true</common>
+    </edit>
+  </attributes>
+  <attributes>
+    <name>СистемноеИмяВручную</name>
+    <id>12</id>
+    <valueType>
+      <types>Boolean</types>
+    </valueType>
     <view>
       <common>true</common>
     </view>

@@ -156,6 +156,13 @@
         <value></value>
       </code>
     </items>
+    <items id="2a145cc9-aa01-445f-974e-4254c849c578">
+      <name>ЗапрошенКодПодтвержденияТелефона</name>
+      <description>Запрошен код подтверждения телефона</description>
+      <code xsi:type="core:StringValue">
+        <value></value>
+      </code>
+    </items>
     <items id="2ab3e554-841f-47f9-a176-82d21d38f297">
       <name>ИзменениеEmail</name>
       <description>Изменение Email</description>

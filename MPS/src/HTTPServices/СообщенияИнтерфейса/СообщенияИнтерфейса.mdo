@@ -56,4 +56,52 @@
       <handler>События</handler>
     </methods>
   </urlTemplates>
+  <urlTemplates uuid="fb3722f2-4eab-4c29-a942-7b6dc5481248">
+    <name>Просмотры</name>
+    <template>/views</template>
+    <methods uuid="0c413978-37a0-4c80-a89c-985a5dccc221">
+      <name>POST</name>
+      <httpMethod>POST</httpMethod>
+      <handler>Просмотры</handler>
+    </methods>
+  </urlTemplates>
+  <urlTemplates uuid="876695ec-4798-4d05-b2e1-9cb48109b0aa">
+    <name>ИсторияПросмотров</name>
+    <template>/view-history</template>
+    <methods uuid="4a169ddd-3ec9-4c44-9090-3c660abf4230">
+      <name>GET</name>
+      <handler>ИсторияПросмотров</handler>
+    </methods>
+  </urlTemplates>
+  <urlTemplates uuid="019df4d2-56d1-7c85-a881-427c0062331a">
+    <name>ГородПоказа</name>
+    <template>/display-city</template>
+    <methods uuid="019df4d2-56d1-7c85-a881-427c0062331b">
+      <name>POST</name>
+      <httpMethod>POST</httpMethod>
+      <handler>ГородПоказа</handler>
+    </methods>
+  </urlTemplates>
+  <urlTemplates uuid="019df4d2-56d1-7c85-a881-427c0062332a">
+    <name>ФактыТаргетинга</name>
+    <template>/targeting-facts</template>
+    <methods uuid="019df4d2-56d1-7c85-a881-427c0062332b">
+      <name>POST</name>
+      <httpMethod>POST</httpMethod>
+      <handler>ФактыТаргетинга</handler>
+    </methods>
+  </urlTemplates>
+  <urlTemplates uuid="f008b551-9dee-502c-be8c-a143af595d39">
+    <name>ПодтверждениеПочты</name>
+    <template>/confirm-email</template>
+    <methods uuid="81587614-db67-5b06-a65d-b4282b0e795a">
+      <name>GET</name>
+      <handler>СтраницаПодтвержденияПочты</handler>
+    </methods>
+    <methods uuid="2bcf39e5-a603-5527-a681-0381e7501f99">
+      <name>POST</name>
+      <httpMethod>POST</httpMethod>
+      <handler>ПодтверждениеПочты</handler>
+    </methods>
+  </urlTemplates>
 </mdclass:HTTPService>

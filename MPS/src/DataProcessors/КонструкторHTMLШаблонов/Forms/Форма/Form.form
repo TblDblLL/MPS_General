@@ -571,6 +571,19 @@
       <common>true</common>
     </edit>
   </attributes>
+  <attributes>
+    <name>ИзРассылки</name>
+    <id>301</id>
+    <valueType>
+      <types>Boolean</types>
+    </valueType>
+    <view>
+      <common>true</common>
+    </view>
+    <edit>
+      <common>true</common>
+    </edit>
+  </attributes>
   <formCommands>
     <name>ОткрытьРедактор</name>
     <title>
@@ -632,6 +645,19 @@
     <name>НастройкиШаблона</name>
     <valueType>
       <types>CatalogRef.НастройкиШаблонов</types>
+    </valueType>
+  </parameters>
+  <parameters>
+    <name>ДляПисьма</name>
+    <valueType>
+      <types>Boolean</types>
+    </valueType>
+  </parameters>
+  <parameters>
+    <name>МакетРассылки</name>
+    <valueType>
+      <types>String</types>
+      <stringQualifiers/>
     </valueType>
   </parameters>
   <commandInterface>

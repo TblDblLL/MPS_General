@@ -49,4 +49,32 @@
       <value>Push — отправка очереди</value>
     </synonym>
   </enumValues>
+  <enumValues uuid="3bd11fbd-0ca1-411b-ad22-11c3792ac463">
+    <name>СтартСценарияПоРасписанию</name>
+    <synonym>
+      <key>ru</key>
+      <value>Старт сценария по расписанию</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="d107b863-8dc4-40ef-914b-652993e43e93">
+    <name>ВозобновлениеСценариев</name>
+    <synonym>
+      <key>ru</key>
+      <value>Возобновление сценариев</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="5b8ebfb4-5704-41ac-8e6e-5e1af35a67c2">
+    <name>ОтправкаEmail</name>
+    <synonym>
+      <key>ru</key>
+      <value>Email — отправка очереди</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="67ffaad0-ec4f-4ff4-8cc2-9cf6b1457ea0">
+    <name>ОтправкаВебхуков</name>
+    <synonym>
+      <key>ru</key>
+      <value>Вебхуки — отправка очереди</value>
+    </synonym>
+  </enumValues>
 </mdclass:Enum>

@@ -192,7 +192,7 @@
             <id>115</id>
             <title>
               <key>ru</key>
-              <value>Телефон подтвержден картинка</value>
+              <value>Статус подтверждения почты</value>
             </title>
             <visible>true</visible>
             <enabled>true</enabled>
@@ -201,7 +201,7 @@
             </userVisible>
             <toolTip>
               <key>ru</key>
-              <value>не подтверждена</value>
+              <value>Нет данных о подтверждении почты</value>
             </toolTip>
             <extendedTooltip>
               <name>ПочтаПодтвержденаРасширеннаяПодсказка</name>
@@ -225,10 +225,6 @@
             <horizontalStretch>false</horizontalStretch>
             <verticalStretch>false</verticalStretch>
             <extInfo xsi:type="form:PictureDecorationExtInfo">
-              <handlers>
-                <event>Click</event>
-                <name>КопироватьТелефонКартинкаНажатие</name>
-              </handlers>
               <picture xsi:type="core:PictureRef">
                 <picture>CommonPicture.ВосклицательныйЗнакСерый</picture>
               </picture>
@@ -3117,10 +3113,6 @@
     <handlers>
       <event>OnReadAtServer</event>
       <name>ПриЧтенииНаСервере</name>
-    </handlers>
-    <handlers>
-      <event>BeforeWrite</event>
-      <name>ПередЗаписью</name>
     </handlers>
     <handlers>
       <event>BeforeWriteAtServer</event>

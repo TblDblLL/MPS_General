@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:InformationRegister xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="8066fa7c-c447-4b97-ac4f-cfa832d58db5">
+  <producedTypes>
+    <selectionType typeId="955cb24f-de3c-40ee-83e3-c4cff0b0f876" valueTypeId="bd46badf-446c-42b9-95c5-71998c70ff92"/>
+    <listType typeId="1311a7e8-c804-416a-b5c6-1b02b2d914a9" valueTypeId="d8548daa-59e7-43cc-bf02-fda607b81d72"/>
+    <managerType typeId="d87bf473-44ee-4fe2-96f5-e67d69b04754" valueTypeId="a4c5cd3e-483b-4186-a079-dc0cecb272b8"/>
+    <recordSetType typeId="aa40e9ec-31e5-426a-b99c-4825087fb633" valueTypeId="1efd8d67-121d-47c2-b83f-c791bf7d8c30"/>
+    <recordKeyType typeId="5115d174-ddbe-4cb3-a0d3-e96120546636" valueTypeId="bcca966c-49e8-4e27-8a2e-379430eb0e51"/>
+    <recordType typeId="eb59f67a-92e0-4fff-8e8e-f31936c1055c" valueTypeId="3b2a6788-32ac-4594-a4ab-58757b4251db"/>
+    <recordManagerType typeId="3989265e-dd46-4113-aab1-c49c69c9527f" valueTypeId="6a0df1bb-7a47-4004-bdd1-2b653a885f9c"/>
+  </producedTypes>
+  <name>ПримененияАкцийПоЗаказам</name>
+  <synonym>
+    <key>ru</key>
+    <value>Применения акций по заказам</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <editType>InDialog</editType>
+  <standardAttributes>
+    <dataHistory>Use</dataHistory>
+    <name>Active</name>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+  </standardAttributes>
+  <standardAttributes>
+    <dataHistory>Use</dataHistory>
+    <name>LineNumber</name>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+  </standardAttributes>
+  <standardAttributes>
+    <dataHistory>Use</dataHistory>
+    <name>Recorder</name>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+  </standardAttributes>
+  <standardAttributes>
+    <dataHistory>Use</dataHistory>
+    <name>Period</name>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+  </standardAttributes>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <fullTextSearch>Use</fullTextSearch>
+  <resources uuid="b9b285e7-14d2-433f-b397-762231299046">
+    <name>Сумма</name>
+    <synonym>
+      <key>ru</key>
+      <value>Сумма</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>18</precision>
+        <scale>2</scale>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:NumberValue">
+      <value>0</value>
+    </fillValue>
+  </resources>
+  <attributes uuid="96a405d8-5a6e-43c2-b3a8-f4c3e459a457">
+    <name>Клиент</name>
+    <synonym>
+      <key>ru</key>
+      <value>Клиент</value>
+    </synonym>
+    <type>
+      <types>CatalogRef.Клиенты</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </attributes>
+  <attributes uuid="962f6276-741f-46dc-8df3-9f55053602d2">
+    <name>ДатаПрименения</name>
+    <synonym>
+      <key>ru</key>
+      <value>Дата применения</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers/>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </attributes>
+  <dimensions uuid="ca931d85-a98b-4ce5-a107-dfe553f81594">
+    <name>ПрограммаАкций</name>
+    <synonym>
+      <key>ru</key>
+      <value>Программа акций</value>
+    </synonym>
+    <type>
+      <types>CatalogRef.ПрограммыАкций</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <denyIncompleteValues>true</denyIncompleteValues>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <mainFilter>true</mainFilter>
+  </dimensions>
+  <dimensions uuid="b6319f6d-a950-4c12-8c53-1e9c5e92a232">
+    <name>Заказ</name>
+    <synonym>
+      <key>ru</key>
+      <value>Заказ</value>
+    </synonym>
+    <type>
+      <types>DocumentRef.ЗаказКлиента</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <denyIncompleteValues>true</denyIncompleteValues>
+    <indexing>Index</indexing>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </dimensions>
+</mdclass:InformationRegister>

@@ -126,6 +126,7 @@
     <fullTextSearch>Use</fullTextSearch>
     <dataHistory>Use</dataHistory>
     <fillValue xsi:type="core:UndefinedValue"/>
+    <indexing>Index</indexing>
   </resources>
   <dimensions uuid="60420627-a888-4259-8a7b-552f6408fb05">
     <name>ИДСессии</name>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:ScheduledJob xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="9dc9b80f-768f-464e-9a43-945e3b3111a9">
+  <name>ОтправкаEmailПКМП</name>
+  <synonym>
+    <key>ru</key>
+    <value>Отправка очереди email</value>
+  </synonym>
+  <methodName>CommonModule.КомпоновкаИРасписание_ПКМП.ВыполнитьОтправкуОчередиEmail</methodName>
+  <predefined>true</predefined>
+  <restartIntervalOnFailure>10</restartIntervalOnFailure>
+</mdclass:ScheduledJob>

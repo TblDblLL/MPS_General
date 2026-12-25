@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:InformationRegister xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="0177897b-ae56-46ef-a01a-5cdffa2a8bf9">
+  <producedTypes>
+    <selectionType typeId="f060d446-965d-40ee-b604-5fb124362e4e" valueTypeId="641dde83-5b96-4f60-9dba-13cbad462c30"/>
+    <listType typeId="3d84ac6b-cd5f-4e92-9621-2a63b86fba50" valueTypeId="62c01b10-64ae-4013-a95b-a4584b4f66ef"/>
+    <managerType typeId="1c4b2c88-a37c-42fc-9222-665f08c34570" valueTypeId="2de66a70-9ae3-43fa-a32f-7c60f6edc17b"/>
+    <recordSetType typeId="886c478e-769f-40fd-b469-2495956b6556" valueTypeId="e1aa22a3-24d1-48c9-bd77-31dc67548907"/>
+    <recordKeyType typeId="c302f87b-4710-41e4-b516-73297ae406b5" valueTypeId="36b99dfb-4b83-4504-a501-6accb521035f"/>
+    <recordType typeId="55254be6-1ebb-45ff-8126-0c3ebd08f59e" valueTypeId="e7cbc630-e659-4b89-b3c2-2c2ab57f5a26"/>
+    <recordManagerType typeId="e396e68a-97a9-4d66-a408-e3176f98fe4a" valueTypeId="33ef75fa-b5fb-497e-819a-2cd830ae7de1"/>
+  </producedTypes>
+  <name>ВерсииДереваАрбитража</name>
+  <synonym>
+    <key>ru</key>
+    <value>Версии дерева арбитража</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <editType>InDialog</editType>
+  <standardAttributes>
+    <dataHistory>Use</dataHistory>
+    <name>Active</name>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+  </standardAttributes>
+  <standardAttributes>
+    <dataHistory>Use</dataHistory>
+    <name>LineNumber</name>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+  </standardAttributes>
+  <standardAttributes>
+    <dataHistory>Use</dataHistory>
+    <name>Recorder</name>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+  </standardAttributes>
+  <standardAttributes>
+    <dataHistory>Use</dataHistory>
+    <name>Period</name>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+  </standardAttributes>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <fullTextSearch>Use</fullTextSearch>
+  <resources uuid="59502a66-aab0-451c-90d3-78c77ad556f7">
+    <name>АктивнаяВерсия</name>
+    <synonym>
+      <key>ru</key>
+      <value>Активная версия</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>36</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:StringValue"/>
+  </resources>
+  <resources uuid="00cd855b-2955-4b2e-8757-efba5b9c8f5c">
+    <name>РевизияЧерновика</name>
+    <synonym>
+      <key>ru</key>
+      <value>Ревизия черновика</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>36</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:StringValue"/>
+  </resources>
+  <resources uuid="1e974dce-6fa8-46ff-afe0-a2407ae4b56c">
+    <name>НомерРодителя</name>
+    <synonym>
+      <key>ru</key>
+      <value>НомерРодителя</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>6</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:NumberValue">
+      <value>0</value>
+    </fillValue>
+  </resources>
+  <resources uuid="430245e8-1b46-414c-bcaf-e59be556e5dc">
+    <name>МаксимумСкидки</name>
+    <synonym>
+      <key>ru</key>
+      <value>Максимальная скидка группы</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>15</precision>
+        <scale>2</scale>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:NumberValue">
+      <value>0</value>
+    </fillValue>
+  </resources>
+  <resources uuid="c61f9724-b6e5-4c99-ac01-e705b501d779">
+    <name>ЕдиницаМаксимума</name>
+    <synonym>
+      <key>ru</key>
+      <value>Единица максимальной скидки</value>
+    </synonym>
+    <type>
+      <types>EnumRef.ЕдиницыОграниченийАрбитража</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="c709a49c-4a7b-411a-a21a-73d95f2b4e07">
+    <name>МинимумЦены</name>
+    <synonym>
+      <key>ru</key>
+      <value>Минимальная цена товара</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>15</precision>
+        <scale>2</scale>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:NumberValue">
+      <value>0</value>
+    </fillValue>
+  </resources>
+  <resources uuid="514669ff-2f01-4286-9bc3-9d54a8da4a1c">
+    <name>ЕдиницаМинимума</name>
+    <synonym>
+      <key>ru</key>
+      <value>Единица минимальной цены</value>
+    </synonym>
+    <type>
+      <types>EnumRef.ЕдиницыОграниченийАрбитража</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="049d1bd2-30d6-4c3e-ab66-5a5995a11d0e">
+    <name>Режим</name>
+    <synonym>
+      <key>ru</key>
+      <value>Режим</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>24</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:StringValue"/>
+  </resources>
+  <resources uuid="b3ee2b80-6d58-4bb6-856f-6ca69310ce27">
+    <name>ПрограммаАкций</name>
+    <synonym>
+      <key>ru</key>
+      <value>Программа акций</value>
+    </synonym>
+    <type>
+      <types>CatalogRef.ПрограммыАкций</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <dimensions uuid="5cdc5dd2-2b6b-49bc-b3eb-98b4f2c67124">
+    <name>Версия</name>
+    <synonym>
+      <key>ru</key>
+      <value>Версия</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>36</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:StringValue"/>
+  </dimensions>
+  <dimensions uuid="43503108-eeb5-4b13-bf3c-d3e8193139aa">
+    <name>НомерУзла</name>
+    <synonym>
+      <key>ru</key>
+      <value>Номер узла</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>6</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:NumberValue">
+      <value>0</value>
+    </fillValue>
+  </dimensions>
+</mdclass:InformationRegister>

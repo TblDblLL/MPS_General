@@ -5,6 +5,16 @@
 Процедура ПриСозданииНаСервере(Отказ, СтандартнаяОбработка)
     Параметры.Свойство("ПредметныйРаздел", ПредметныйРаздел);
     Параметры.Свойство("НастройкиШаблона", НастройкиШаблона);
+    ИзРассылки = Параметры.ДляПисьма;
+    Если ИзРассылки Тогда
+        ИсходныйJSON = Параметры.МакетРассылки;
+        ПредметныйРаздел = Перечисления.ПредметныеРазделыПКМП.EmailОтправка;
+        НастройкиШаблона = Справочники.НастройкиШаблонов.ПустаяСсылка();
+        Элементы.Настройки.Видимость = Ложь;
+        Элементы.ПолеНаименование.Видимость = Ложь;
+        Команды.Сохранить.Заголовок = "Применить к рассылке";
+        Элементы.СохранитьКнопка.Заголовок = Команды.Сохранить.Заголовок;
+    КонецЕсли;
     РазделЗаданПриОткрытии = ЗначениеЗаполнено(ПредметныйРаздел);
     Элементы.ПолеРаздел.Доступность = Не РазделЗаданПриОткрытии;
     Если РазделЗаданПриОткрытии Или ЗначениеЗаполнено(НастройкиШаблона) Тогда
@@ -23,7 +33,10 @@
 
 &НаСервере
 Процедура ОткрытьРедакторНаСервере()
-    Если ЗначениеЗаполнено(НастройкиШаблона) Тогда
+    Если ИзРассылки И Не ПустаяСтрока(ИсходныйJSON) Тогда
+        ОткрытыйРаздел = ПредметныйРаздел;
+        ОбновитьПредпросмотрНаСервере(ИсходныйJSON);
+    ИначеЕсли ЗначениеЗаполнено(НастройкиШаблона) Тогда
         Данные = НастройкиШаблона.ПолучитьОбъект();
         Если Данные = Неопределено Или Данные.ПометкаУдаления Тогда
             ВызватьИсключение "Настройки шаблона недоступны.";
@@ -46,9 +59,36 @@
     КонецЕсли;
     ОткрытыйРаздел = ПредметныйРаздел;
     ОткрытыеНастройки = НастройкиШаблона;
+    ДоступныеСписки = Новый Массив;
+    Подборки = Новый Массив;
+    Если ПредметныйРаздел = Перечисления.ПредметныеРазделыПКМП.EmailОтправка Тогда
+        ПараметрыПисьма = Справочники.ПараметрыШаблонов.ПараметрыРаздела(ПредметныйРаздел);
+        Для Каждого Вариант Из Справочники.ПараметрыШаблонов.ПодборкиДляШаблона(ПараметрыПисьма) Цикл
+            Если СтрНайти(Вариант.Источник, ":") > 0 Тогда
+                ТипОсновы = СтрРазделить(Вариант.Источник, ":")[0];
+                Источник = ?(ТипОсновы = "Состав", "Заказ", ?(ТипОсновы = "Строка", "Позиция заказа", "Товар события"));
+                Подборки.Добавить(Новый Структура("prefix,title", Вариант.Основа, Источник + " · " + Вариант.Имя));
+            ИначеЕсли Вариант.Ключ = "Recipient.ProductViews" Или Вариант.Источник = "Рейтинг" Или Вариант.Ключ = "Products.GetBySegment" Тогда
+                Подборки.Добавить(Новый Структура("prefix,title", Вариант.Основа, Вариант.Имя));
+            КонецЕсли;
+        КонецЦикла;
+        Если ПараметрыПисьма.Найти("Recipient.GetProductList", "КлючОбработчика") <> Неопределено Тогда
+            Для Каждого Список Из Справочники.ПараметрыШаблонов.СпискиДляШаблона() Цикл
+                ДоступныеСписки.Добавить(Новый Структура("id,title", Список.СистемноеИмя, Список.Наименование));
+            КонецЦикла;
+        КонецЕсли;
+    КонецЕсли;
+    СпискиJSON = МВ_ПротоколAPI.ЗаписатьJSONОтвета(ДоступныеСписки);
+    Списки64 = Base64Строка(ПолучитьДвоичныеДанныеИзСтроки(СпискиJSON, КодировкаТекста.UTF8));
+    Списки64 = СтрЗаменить(СтрЗаменить(Списки64, Символы.ПС, ""), Символы.ВК, "");
     ДанныеBase64 = Base64Строка(ПолучитьДвоичныеДанныеИзСтроки(ИсходныйJSON, КодировкаТекста.UTF8));
     ДанныеBase64 = СтрЗаменить(СтрЗаменить(ДанныеBase64, Символы.ПС, ""), Символы.ВК, "");
     HTMLРедактор = СтрЗаменить(СтраницаРедактора(), "__INITIAL_STATE_BASE64__", ДанныеBase64);
+    HTMLРедактор = СтрЗаменить(HTMLРедактор, "__PRODUCT_LISTS__", Списки64);
+    Подборки64 = Base64Строка(ПолучитьДвоичныеДанныеИзСтроки(МВ_ПротоколAPI.ЗаписатьJSONОтвета(Подборки), КодировкаТекста.UTF8));
+    HTMLРедактор = СтрЗаменить(HTMLРедактор, "__COLLECTIONS__", СтрЗаменить(СтрЗаменить(Подборки64, Символы.ПС, ""), Символы.ВК, ""));
+    HTMLРедактор = СтрЗаменить(HTMLРедактор, "__ORDER_ROWS__",
+        ?(ПредметныйРаздел = Перечисления.ПредметныеРазделыПКМП.EmailОтправка, "1", "0"));
     HTMLРедактор = СтрЗаменить(HTMLРедактор, "__NATIVE_FILES__", ?(ОбщегоНазначения.ЭтоВебКлиент(), "0", "1"));
     Элементы.КомандыРедактора.Видимость = Истина;
     Элементы.ПанелиШаблона.Видимость = Истина;
@@ -123,7 +163,7 @@
 
 &НаСервереБезКонтекста
 Функция ДокументПредпросмотра(HTML)
-    Возврат "<!doctype html><html lang=""ru""><meta charset=""utf-8""><body>" + HTML + "</body></html>";
+    Возврат "<!doctype html><html lang=""ru""><meta charset=""utf-8""><body>" + Справочники.НастройкиШаблонов.ПредпросмотрПисьма(HTML) + "</body></html>";
 КонецФункции
 
 &НаКлиенте
@@ -167,7 +207,10 @@
 КонецПроцедуры
 
 &НаСервере
-Функция СохранитьНаСервере(JSONНастроек)
+Функция СохранитьНаСервере(JSONНастроек) Экспорт
+    Если ИзРассылки Тогда
+        Возврат Справочники.НастройкиШаблонов.СоздатьМакетПисьма(JSONНастроек).НастройкиJSON;
+    КонецЕсли;
     Возврат Справочники.НастройкиШаблонов.СохранитьШаблон(
         НаименованиеШаблона, ОткрытыйРаздел, JSONНастроек, ОткрытыеНастройки, ИсходныйJSON, ИсходноеНаименование);
 КонецФункции
@@ -229,6 +272,13 @@
     |<header>
     |  <label>Ширина документа, px <input id=""document-width"" type=""number"" min=""1"" max=""4000""></label>
     |  <button type=""button"" id=""add-row"">Добавить строку</button>
+    |  <button type=""button"" id=""add-items"" hidden>Товары заказа</button>
+    |  <span id=""collections""></span>
+    |  <span id=""related-tools"" hidden><select id=""related-source"" aria-label=""Источник и алгоритм"" style=""max-width:275px""></select> <button type=""button"" id=""add-related"">Добавить подборку</button></span>
+    |  <span id=""list-tools"" hidden>
+    |    <select id=""item-list"" aria-label=""Список продуктов""></select>
+    |    <button type=""button"" id=""add-list"">Товары списка</button>
+    |  </span>
     |  Добавить область в выбранную строку
     |  <button type=""button"" data-add=""text"">Текст</button>
     |  <button type=""button"" data-add=""button"">Кнопка</button>
@@ -308,6 +358,81 @@
     |    var encoded = ""__INITIAL_STATE_BASE64__"";
     |    var layout = JSON.parse(decodeURIComponent(escape(atob(encoded))));
     |    var rows = layout.rows;
+    |    var email = ""__ORDER_ROWS__"" === ""1"";
+    |    var lists = JSON.parse(decodeURIComponent(escape(atob(""__PRODUCT_LISTS__""))));
+    |    var collections = JSON.parse(decodeURIComponent(escape(atob(""__COLLECTIONS__""))));
+    |    var related = document.getElementById(""related-source"");
+    |    if (email) collections.forEach(function (item) {
+    |        if (item.prefix.indexOf(""Recipient."") !== 0) {
+    |            var choice = create(""option"", related, item.title);
+    |            choice.value = item.prefix;
+    |            return;
+    |        }
+    |        var label = item.prefix === ""Recipient.ProductViews"" ? ""Просмотренные товары"" : ""Рекомендации"";
+    |        var button = action(document.getElementById(""collections""), label, function () { addProductRow(item.prefix); });
+    |        button.title = item.title + (item.prefix === ""Recipient.ProductViews"" ? "" · до 12 товаров"" : "" · по умолчанию 12 товаров"");
+    |    });
+    |    if (email && related.options.length) {
+    |        document.getElementById(""related-tools"").hidden = false;
+    |        document.getElementById(""add-related"").onclick = function () { addProductRow(related.value); };
+    |    }
+    |    var picker = document.getElementById(""item-list"");
+    |    document.getElementById(""list-tools"").hidden = !email || !lists.length;
+    |    lists.forEach(function (list) {
+    |        var option = create(""option"", picker, list.title + "" ("" + list.id + "")"");
+    |        option.value = list.id;
+    |        option.selected = list.id === ""Korzina"";
+    |    });
+    |    function listPrefix(id) { return 'Recipient.GetProductList(""' + id + '"")'; }
+    |    function rowSource(row) {
+    |        for (var index = 0; index < row.length; index++) {
+    |            var block = row[index];
+    |            var content = [block.text, block.src, block.href, (block.runs || []).map(function (r) { return r.text; }).join("""")].join("" "");
+    |            var match = content.match(/\{Recipient\.GetProductList\(""([^""]+)""\)/);
+    |            if (match) return match[1];
+    |            var segment = content.match(/\{(Products\.GetBySegment\(""[^""]+""\))[.}]/);
+    |            if (segment) return ""@"" + segment[1];
+    |            var source = content.match(/\{(Recipient\.(?:ProductViews|Recommendations|GetProductActions)(?:\(""[^""]+""\))?)[.}]/);
+    |            if (source) return ""@"" + source[1];
+    |            var contextual = content.match(/\{((?:(?:Order\.Items\.|OrderItem\.)?Product\.(?:Categories\.)?Recommendations)(?:\(""[^""]+""\))?)[.}]/);
+    |            if (contextual) return ""@"" + contextual[1];
+    |            if (/\{Order(Item|\.Items)\./.test(content)) return """";
+    |        }
+    |        return null;
+    |    }
+    |    function isRecommendation(row) {
+    |        var source = rowSource(row);
+    |        return source && source.charAt(0) === ""@"" && (source.indexOf("".Recommendations"") >= 0 || source.indexOf(""@Products.GetBySegment("") === 0);
+    |    }
+    |    function rowLabel(row) {
+    |        var id = rowSource(row);
+    |        if (id === null) return ""Повтор"";
+    |        if (!id) return ""Товары заказа"";
+    |        if (id.charAt(0) === ""@"" && id.indexOf(""@Recipient."") !== 0) {
+    |            var entry = collections.filter(function (c) { return c.prefix === id.slice(1); })[0];
+    |            return entry ? entry.title : ""Рекомендации к товару"";
+    |        }
+    |        if (id.charAt(0) === ""@"") return id.indexOf(""ПопулярныеПродукты"") >= 0 || id === ""@Recipient.Recommendations"" ? ""Популярные товары"" : ""Просмотренные товары"";
+    |        var list = lists.filter(function (entry) { return entry.id === id; })[0];
+    |        return list ? list.title : id;
+    |    }
+    |    function currentPrefix() {
+    |        var id = rowSource(rows[activeRow]);
+    |        if (id && id.charAt(0) === ""@"") return id.slice(1);
+    |        return id ? listPrefix(id) : ""OrderItem"";
+    |    }
+    |    var itemButton = document.getElementById(""add-items"");
+    |    itemButton.hidden = !email;
+    |    rows.forEach(function (row, index) {
+    |        row.repeatItems = email && (layout.repeatRows || []).indexOf(index + 1) >= 0;
+    |    });
+    |    if (email) (layout.rowMemory || []).forEach(function (item) {
+    |        var row = rows[item.row - 1];
+    |        if (!row || !row.repeatItems) return;
+    |        row.memorize = item.memorize;
+    |        row.skipMemorized = item.skipMemorized;
+    |        row.recommendationCount = item.recommendationCount;
+    |    });
     |    if (!rows.length) rows.push([]);
     |    var activeRow = 0;
     |    var selected = rows[0][0];
@@ -335,10 +460,21 @@
     |    }
     |
     |    function commit() {
-    |        stateField.value = pendingUploads ? """" : JSON.stringify({
-    |            width: layout.width,
-    |            rows: rows.filter(function (row) { return row.length > 0; })
+    |        var saved = {width: layout.width, rows: []};
+    |        var repeat = [], memory = [];
+    |        rows.forEach(function (row) {
+    |            if (!row.length) return;
+    |            saved.rows.push(row);
+    |            if (row.repeatItems) {
+    |                repeat.push(saved.rows.length);
+    |                var count = isRecommendation(row) ? row.recommendationCount : undefined;
+    |                if (row.memorize !== undefined || row.skipMemorized !== undefined || count !== undefined)
+    |                    memory.push({row:saved.rows.length,memorize:row.memorize,skipMemorized:row.skipMemorized,recommendationCount:count});
+    |            }
     |        });
+    |        if (repeat.length) saved.repeatRows = repeat;
+    |        if (memory.length) saved.rowMemory = memory;
+    |        stateField.value = pendingUploads ? """" : JSON.stringify(saved);
     |        canInsert.value = textInput ? ""1"" : ""0"";
     |        updateDimensions();
     |        renderPreview();
@@ -439,10 +575,16 @@
     |            var widths = rowWidths(row);
     |            var width = widths.reduce(function (sum, item) { return sum + item; }, 0);
     |            var height = rowHeight(row);
-    |            action(preview, ""Строка "" + (rowIndex + 1), function () { select(rowIndex, row[0]); })
+    |            action(preview, ""Строка "" + (rowIndex + 1) + (row.repeatItems ? "" · "" + rowLabel(row) : """"), function () { select(rowIndex, row[0]); })
     |                .setAttribute(""aria-pressed"", rowIndex === activeRow ? ""true"" : ""false"");
     |            if (width > layout.width) {
     |                create(""span"", preview, ""Ширина областей "" + width + "" px превышает ширину документа."").className = ""row-note"";
+    |            }
+    |            if (row.repeatItems && (row.memorize || row.skipMemorized)) {
+    |                var info = [];
+    |                if (row.skipMemorized) info.push(""Пропустить · "" + row.skipMemorized);
+    |                if (row.memorize) info.push(""Запомнить · "" + row.memorize);
+    |                create(""small"", preview, info.join("" / "")).style.overflowWrap = ""anywhere"";
     |            }
     |            var line = create(""div"", preview);
     |            line.className = ""layout-row"" + (rowIndex === activeRow ? "" active"" : """") + (width > layout.width ? "" over-width"" : """");
@@ -460,7 +602,7 @@
     |        card.style.width = width + ""px"";
     |        card.style.height = height + ""px"";
     |        card.onclick = function () { if (selected !== block) select(rowIndex, block); };
-    |        var element = create(isImage(block) && block.src ? ""img"" : ""div"", card);
+    |        var element = create(isImage(block) && block.src && block.src.charAt(0) !== ""{"" ? ""img"" : ""div"", card);
     |        element.className = ""region"";
     |        var css = element.style;
     |        if (block.kind === ""text"") {
@@ -497,7 +639,7 @@
     |                element.alt = labels[block.kind];
     |                element.src = block.src;
     |            } else {
-    |                element.textContent = block.kind === ""icon"" ? ""◇"" : ""Укажите источник картинки"";
+    |                element.textContent = block.src && block.src.charAt(0) === ""{"" ? ""Фото товара"" : block.kind === ""icon"" ? ""◇"" : ""Укажите источник картинки"";
     |            }
     |        }
     |    }
@@ -835,6 +977,47 @@
     |            return;
     |        }
     |        var index = row.indexOf(block);
+    |        if (email) {
+    |            toggle(heading, ""Повторять для каждой товарной позиции"", row.repeatItems, function (enabled) {
+    |                row.repeatItems = enabled;
+    |                renderProperties();
+    |            });
+    |            if (row.repeatItems) {
+    |                if (isRecommendation(row)) {
+    |                    var qty = number(heading, ""Количество рекомендаций"", row.recommendationCount || 12, 1, 100,
+    |                        function (value) { row.recommendationCount = value; });
+    |                    qty.setAttribute(""aria-label"", ""Количество рекомендаций"");
+    |                    qty.oninput = function () {
+    |                        var value = Number(qty.value);
+    |                        if (value >= 1 && value <= 100 && value === Math.floor(value)) {
+    |                            row.recommendationCount = value;
+    |                            commit();
+    |                        }
+    |                    };
+    |                    create(""small"", heading, ""После исключения повторов блок дополняется следующими товарами из этой же подборки."");
+    |                }
+    |                var group = create(""fieldset"", heading);
+    |                group.className = ""font-settings"";
+    |                create(""legend"", group, ""Повторы между блоками"");
+    |                function memoryControl(field, caption, keyCaption, method) {
+    |                    var toggleButton = toggle(group, caption, row[field] !== undefined, function (enabled) {
+    |                        row[field] = enabled ? ""default"" : undefined;
+    |                        renderProperties();
+    |                    });
+    |                    toggleButton.title = method;
+    |                    if (row[field] === undefined) return;
+    |                    var input = option(group, keyCaption, ""text"", row[field], function (value) { row[field] = value; });
+    |                    input.maxLength = 64;
+    |                    input.style.width = ""100%"";
+    |                    input.setAttribute(""aria-label"", keyCaption);
+    |                    input.oninput = function () { row[field] = input.value; commit(); };
+    |                }
+    |                memoryControl(""skipMemorized"", ""Пропустить запомненные товары"", ""Ключ исключения"", ""SkipMemorized"");
+    |                memoryControl(""memorize"", ""Запомнить показанные товары"", ""Ключ запоминания"", ""Memorize"");
+    |                create(""small"", group, ""Для связанных блоков задайте одинаковый ключ. Учитываются только товары из блоков выше в этом письме."");
+    |                create(""p"", heading, ""В строке можно использовать товары из одного источника. Если товаров нет, строка скрывается."");
+    |            }
+    |        }
     |        action(heading, ""Удалить область"", function () {
     |            row.splice(index, 1);
     |            select(activeRow, row[Math.min(index, row.length - 1)]);
@@ -962,6 +1145,10 @@
     |
     |    function renderLink(block) {
     |        option(properties, ""Ссылка при нажатии"", ""url"", block.href, function (v) { block.href = v; });
+    |        if (rows[activeRow].repeatItems) action(properties, ""Ссылка на товар"", function () {
+    |            block.href = ""{"" + currentPrefix() + "".Product.Url}"";
+    |            select(activeRow, block);
+    |        });
     |    }
     |
     |    function renderImageSource(block) {
@@ -999,6 +1186,10 @@
     |                renderFileInput(fields, block, source);
     |                return;
     |            }
+    |            if (rows[activeRow].repeatItems) action(fields, ""Фото товара из заказа"", function () {
+    |                source.url = block.src = ""{"" + currentPrefix() + "".Product.PictureUrl}"";
+    |                select(activeRow, block);
+    |            });
     |            option(fields, ""URL изображения"", ""url"", source.url, function (value) {
     |                source.url = value;
     |                block.src = value;
@@ -1080,6 +1271,43 @@
     |        documentWidth.value = layout.width;
     |        renderProperties();
     |        commit();
+    |    };
+    |    itemButton.onclick = function () { addProductRow(""OrderItem""); };
+    |    document.getElementById(""add-list"").onclick = function () {
+    |        if (picker.value) addProductRow(listPrefix(picker.value));
+    |    };
+    |    function addProductRow(prefix) {
+    |        var picture = ""{"" + prefix + "".Product.PictureUrl}"";
+    |        var productUrl = ""{"" + prefix + "".Product.Url}"";
+    |        if (!email) return;
+    |        var row = [];
+    |        row.repeatItems = true;
+    |        var info = newBlock(""text"", layout.width);
+    |        info.fullWidth = true;
+    |        info.verticalAlign = ""middle"";
+    |        var text = ""{"" + prefix + "".Product.Name}\nКоличество: {"" + prefix + "".Count}"";
+    |        if (prefix === ""OrderItem"") text = ""{OrderItem.Product.Name}\n{OrderItem.Count} × {OrderItem.Price} ₽"";
+    |        else if (prefix.indexOf(""Recipient.GetProductList("") !== 0) text = ""{"" + prefix + "".Product.Name}\n{"" + prefix + "".Product.Price}"";
+    |        else if (picker.value === ""Korzina"") text += ""   {"" + prefix + "".PriceOfLine}"";
+    |        info.runs = [{text: text, style: info.style}];
+    |        if (layout.width >= 300) {
+    |            var photo = newBlock(""image"", 80);
+    |            photo.src = picture;
+    |            photo.href = productUrl;
+    |            row.push(photo);
+    |        }
+    |        row.push(info);
+    |        if (layout.width >= 480) {
+    |            var button = newBlock(""button"", 120);
+    |            button.text = ""К товару"";
+    |            button.href = productUrl;
+    |            button.verticalAlign = ""middle"";
+    |            button.fullHeight = true;
+    |            row.push(button);
+    |        }
+    |        var target = activeRow + (rows[activeRow].length ? 1 : 0);
+    |        rows.splice(target, target === activeRow ? 1 : 0, row);
+    |        select(target, info);
     |    };
     |    document.getElementById(""add-row"").onclick = function () {
     |        rows.splice(activeRow + 1, 0, []);

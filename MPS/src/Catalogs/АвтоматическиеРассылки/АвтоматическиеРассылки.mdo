@@ -13,7 +13,6 @@
     <value>Автоматические рассылки</value>
   </synonym>
   <useStandardCommands>true</useStandardCommands>
-  <inputByString>Catalog.АвтоматическиеРассылки.StandardAttribute.Code</inputByString>
   <inputByString>Catalog.АвтоматическиеРассылки.StandardAttribute.Description</inputByString>
   <fullTextSearchOnInputByString>DontUse</fullTextSearchOnInputByString>
   <createOnInput>Use</createOnInput>
@@ -21,13 +20,19 @@
   <fullTextSearch>Use</fullTextSearch>
   <levelCount>2</levelCount>
   <foldersOnTop>true</foldersOnTop>
-  <codeLength>9</codeLength>
   <descriptionLength>25</descriptionLength>
   <codeType>String</codeType>
   <codeAllowedLength>Variable</codeAllowedLength>
-  <checkUnique>true</checkUnique>
-  <autonumbering>true</autonumbering>
   <defaultPresentation>AsDescription</defaultPresentation>
+  <predefined>
+    <items id="a6f2ba2b-de2f-4dc3-8180-73d0f675c9fd">
+      <name>УведомлениеОСтатусеЗаказа</name>
+      <description>SMS о статусе заказа</description>
+      <code xsi:type="core:StringValue">
+        <value></value>
+      </code>
+    </items>
+  </predefined>
   <editType>InDialog</editType>
   <choiceMode>BothWays</choiceMode>
   <defaultObjectForm>Catalog.АвтоматическиеРассылки.Form.ФормаЭлемента</defaultObjectForm>
@@ -235,7 +240,7 @@
     <type>
       <types>String</types>
       <stringQualifiers>
-        <length>150</length>
+        <length>1000</length>
       </stringQualifiers>
     </type>
     <minValue xsi:type="core:UndefinedValue"/>

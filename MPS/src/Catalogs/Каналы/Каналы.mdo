@@ -16,9 +16,13 @@
   <inputByString>Catalog.Каналы.StandardAttribute.Description</inputByString>
   <fullTextSearchOnInputByString>DontUse</fullTextSearchOnInputByString>
   <createOnInput>Use</createOnInput>
+  <dataLockFields>Catalog.Каналы.Attribute.СистемноеИмя</dataLockFields>
   <dataLockControlMode>Managed</dataLockControlMode>
   <fullTextSearch>Use</fullTextSearch>
-  <levelCount>2</levelCount>
+  <hierarchical>true</hierarchical>
+  <hierarchyType>HierarchyOfItems</hierarchyType>
+  <limitLevelCount>true</limitLevelCount>
+  <levelCount>4</levelCount>
   <foldersOnTop>true</foldersOnTop>
   <codeLength>10</codeLength>
   <descriptionLength>150</descriptionLength>
@@ -28,6 +32,27 @@
   <defaultPresentation>AsDescription</defaultPresentation>
   <editType>InDialog</editType>
   <choiceMode>BothWays</choiceMode>
+  <defaultObjectForm>Catalog.Каналы.Form.ФормаЭлемента</defaultObjectForm>
+  <attributes uuid="e9dc0496-d7ed-40a0-bbf7-23410e1eba4f">
+    <name>СистемноеИмя</name>
+    <synonym>
+      <key>ru</key>
+      <value>Системное имя</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>220</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillChecking>ShowError</fillChecking>
+    <fillValue xsi:type="core:StringValue"/>
+    <indexing>Index</indexing>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
   <attributes uuid="e60aebaa-5326-4206-ae9a-839b9ee2ffbb">
     <name>ВидКанала</name>
     <synonym>
@@ -107,6 +132,21 @@
     <fullTextSearch>Use</fullTextSearch>
     <dataHistory>Use</dataHistory>
   </attributes>
+  <attributes uuid="516efd43-12e7-471c-8d9e-2b80c40f3a6c">
+    <name>РодительИмпорта</name>
+    <synonym>
+      <key>ru</key>
+      <value>Родитель импорта</value>
+    </synonym>
+    <type>
+      <types>CatalogRef.Каналы</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
   <attributes uuid="ef17ead4-50b9-4f19-9687-9d75f8f4ca17">
     <name>ВнешнийИдентификаторИмпорта</name>
     <synonym>
@@ -126,21 +166,6 @@
     <fullTextSearch>Use</fullTextSearch>
     <dataHistory>Use</dataHistory>
   </attributes>
-  <attributes uuid="516efd43-12e7-471c-8d9e-2b80c40f3a6c">
-    <name>РодительИмпорта</name>
-    <synonym>
-      <key>ru</key>
-      <value>Родитель импорта</value>
-    </synonym>
-    <type>
-      <types>CatalogRef.Каналы</types>
-    </type>
-    <minValue xsi:type="core:UndefinedValue"/>
-    <maxValue xsi:type="core:UndefinedValue"/>
-    <fillValue xsi:type="core:UndefinedValue"/>
-    <fullTextSearch>Use</fullTextSearch>
-    <dataHistory>Use</dataHistory>
-  </attributes>
   <attributes uuid="1a741898-c5f4-435b-805e-85f2445a9630">
     <name>КомментарийИмпорта</name>
     <synonym>
@@ -151,6 +176,87 @@
       <types>String</types>
       <stringQualifiers>
         <length>256</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:StringValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <attributes uuid="ba1848d3-c11d-5771-ba16-62f5bcd5d448">
+    <name>ПодтверждатьПочту</name>
+    <synonym>
+      <key>ru</key>
+      <value>Подтверждать почту</value>
+    </synonym>
+    <type>
+      <types>Boolean</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:BooleanValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <attributes uuid="538fe01b-a50b-5020-9e3e-12f5f32f86b7">
+    <name>РазрешитьИмпортПодтвержденийEmail</name>
+    <synonym>
+      <key>ru</key>
+      <value>Разрешить импорт подтверждений email</value>
+    </synonym>
+    <type>
+      <types>Boolean</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:BooleanValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <attributes uuid="92b59d0d-5f34-5986-97e4-d7403b2295d4">
+    <name>ДвойноеПодтверждениеEmail</name>
+    <synonym>
+      <key>ru</key>
+      <value>Подтверждать подписку по ссылке (DOI)</value>
+    </synonym>
+    <type>
+      <types>Boolean</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:BooleanValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <attributes uuid="c2404665-ff93-5ef9-bd93-9fc460417a59">
+    <name>АдресПодтвержденияEmail</name>
+    <synonym>
+      <key>ru</key>
+      <value>HTTPS-адрес подтверждения email</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>512</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:StringValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <attributes uuid="3b731826-d49f-5644-8066-9582b4a099a9">
+    <name>АдресВозвратаEmail</name>
+    <synonym>
+      <key>ru</key>
+      <value>HTTPS-адрес после подтверждения email</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>512</length>
       </stringQualifiers>
     </type>
     <minValue xsi:type="core:UndefinedValue"/>
@@ -193,4 +299,13 @@
     </attributes>
     <lineNumberLength>9</lineNumberLength>
   </tabularSections>
+  <forms uuid="7b8a7169-65e0-45a6-ae64-d9785c925e95">
+    <name>ФормаЭлемента</name>
+    <synonym>
+      <key>ru</key>
+      <value>Форма элемента</value>
+    </synonym>
+    <usePurposes>PersonalComputer</usePurposes>
+    <usePurposes>MobileDevice</usePurposes>
+  </forms>
 </mdclass:Catalog>

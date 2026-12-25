@@ -224,6 +224,13 @@
         </code>
       </content>
     </items>
+    <items id="8cbba932-6396-4233-b636-da4be0336818">
+      <name>ГотоваКВыдаче</name>
+      <description>Готова к выдаче</description>
+      <code xsi:type="core:StringValue">
+        <value></value>
+      </code>
+    </items>
   </predefined>
   <editType>InDialog</editType>
   <quickChoice>true</quickChoice>
